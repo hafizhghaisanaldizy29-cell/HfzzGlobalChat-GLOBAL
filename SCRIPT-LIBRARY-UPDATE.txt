@@ -1,0 +1,11 @@
+HFZZGLOBALCHAT — ROBLOX SCRIPT LIBRARY UPDATE
+
+Added sidebar menu: Script Library.
+Users can upload Roblox LuaU scripts with title, description and code.
+Scripts are displayed as plain text only; they are never executed by this web app.
+Users can search, copy, and delete only scripts they uploaded themselves.
+Firestore collection: robloxScripts.
+
+IMPORTANT: Deploy the updated firestore.rules to Firebase before testing uploads/deletes.
+Rules: active authenticated users can read, create their own script docs; updates are blocked;
+delete is allowed only when the document uid matches the authenticated user's UID.

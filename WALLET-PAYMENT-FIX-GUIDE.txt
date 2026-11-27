@@ -1,0 +1,23 @@
+HFZZGLOBALCHAT — WALLET PAYMENT RULE FIX
+
+Perubahan:
+- Memperbaiki aturan Firestore untuk pembelian Wallet.
+- Pembelian Wallet tetap memakai transaksi atomic pada users + walletPurchases.
+- Saldo hanya boleh berkurang jika walletPurchases yang dibuat pada transaksi yang sama valid.
+- Harga Badge, Role Reseller, dan Badge Reseller divalidasi oleh Firestore Rules.
+- Benefit pembelian (badge/role) harus cocok dengan produk yang dibayar.
+- Pembelian tidak dapat mengubah saldo menjadi lebih besar.
+- Aturan fitur lama tetap dipertahankan.
+
+CARA DEPLOY:
+1. Buka Firebase Console -> Firestore Database -> Rules.
+2. Ganti SELURUH isi Rules dengan isi file firestore.rules dari paket ini.
+3. Klik Publish.
+4. Hard refresh website / tutup-buka kembali.
+5. Login kembali.
+6. Pastikan saldo Wallet cukup.
+7. Coba Badge Shop -> Beli badge -> Bayar Wallet.
+
+Jika masih gagal:
+- Buka browser console dan lihat error "Wallet purchase error".
+- Pesan error tersebut akan menunjukkan apakah masalahnya permission-denied atau data/profil.

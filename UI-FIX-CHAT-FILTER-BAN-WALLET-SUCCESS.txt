@@ -1,0 +1,11 @@
+HFZZGLOBALCHAT — UI FIX
+
+Perubahan:
+1. Menu OWNER Chat Filter sekarang memiliki halaman pengelolaan kata filter: tambah, hapus, dan muat ulang. Daftar kata disimpan pada settings/globalChatModeration.
+2. Saat akun terkena ban, website menampilkan layar penuh "AKUN ANDA TERKENA BAN" beserta detail masa ban dan tombol "SILAHKAN KEMBALI". Tombol menutup layar ban dan menampilkan halaman Login.
+3. Saat saldo Wallet kurang, website menampilkan layar penuh "SALDO ANDA TIDAK CUKUP" dan tombol "SILAHKAN ISI ULANG" yang membuka Wallet.
+4. Setelah pembelian Wallet berhasil, website menampilkan layar penuh "BERHASIL" dan detail produk yang aktif.
+
+Catatan:
+- Pastikan Firestore Rules yang sesuai sudah dipublikasikan agar OWNER dapat membaca/menulis settings/globalChatModeration.
+- Auto-moderasi berbasis browser tetap dapat dimodifikasi oleh pengguna yang ahli. Untuk penegakan ban anti-bypass, validasi pesan dan ban perlu dipindahkan ke Cloud Functions/backend tepercaya.

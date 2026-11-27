@@ -1,0 +1,12 @@
+HFZZGLOBALCHAT REDESIGN V4
+
+Base: HfzzGlobalChat-PROFESSIONAL-UI-V3
+
+Perubahan:
+- Dashboard Home dirancang ulang mengikuti referensi visual: latar hitam, kartu plum/ungu gelap, tombol rounded, kartu profil, wallet, now playing, global chat preview, special update, quick action, shop/bug, redeem, dan story.
+- Sidebar menjadi drawer tersembunyi yang dibuka melalui tombol hamburger. Semua menu dan navigasi fitur V3 dipertahankan.
+- Fungsi Firebase, autentikasi, chat, profil, story, wallet, badge, reseller, settings, dan panel owner dari V3 tetap berada di project.
+
+Catatan:
+- Tombol Daily Login dan Donasi saat ini mengarahkan ke halaman Wallet karena project V3 tidak memiliki implementasi terpisah untuk kedua aksi tersebut.
+- Tampilan dan sintaks JavaScript telah diperiksa secara statis. Koneksi Firebase dan seluruh alur fitur tetap perlu diuji pada domain/deployment milik pengguna.

@@ -1,0 +1,9 @@
+HFZZGLOBALCHAT — BAN LOGIN INLINE NOTICE UPDATE
+
+Perubahan:
+- Saat akun yang masih diblokir mencoba login, layar ban penuh tidak ditampilkan.
+- Pengguna langsung dikembalikan ke halaman Login standar.
+- Informasi pemblokiran ditampilkan sebagai teks biasa di bawah keterangan form Login.
+- Teks pemberitahuan berbeda dari contoh screenshot dan memuat alasan/status serta waktu pemulihan bila tersedia.
+- Perilaku yang sama diterapkan untuk ban OWNER dan auto-ban moderasi Global Chat.
+- Fitur lain dan tampilan utama Login tetap dipertahankan.

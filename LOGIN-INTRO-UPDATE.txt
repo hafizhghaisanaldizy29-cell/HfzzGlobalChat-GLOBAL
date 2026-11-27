@@ -1,0 +1,14 @@
+HFZZGLOBALCHAT — LOGIN & WELCOME INTRO UPDATE
+
+Perubahan:
+1. Nama HfzzGlobalChat ditampilkan di atas video pada halaman login.
+2. Setelah login berhasil dan PIN keamanan lolos, video sambutan tampil fullscreen.
+3. Audio video diaktifkan (unmuted, volume 100%).
+4. Tombol Skip tersedia setiap saat.
+5. Jika browser/perangkat memblokir autoplay bersuara, tombol “Putar video dengan suara” akan muncul. Pengguna dapat mengetuknya untuk memulai audio.
+6. Setelah video selesai atau tombol Skip ditekan, dashboard dibuka.
+
+Video yang digunakan: assets/dashboard-video.mp4 (video bawaan paket, memiliki audio AAC).
+Semua file dan fitur project sebelumnya tetap disertakan.
+
+Catatan: browser mobile dapat membatasi autoplay dengan suara. Karena itu disediakan tombol mulai suara sebagai fallback.

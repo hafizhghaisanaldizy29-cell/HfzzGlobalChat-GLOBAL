@@ -1,0 +1,56 @@
+HFZZGLOBALCHAT UPDATE - STORY / ANNOUNCEMENT / FRIENDS / SHOP
+
+FILE:
+- index.html: frontend + Cloudinary unsigned upload configuration.
+- firestore.rules: publish ke Firebase Console > Firestore Database > Rules.
+
+CLOUDINARY STORY:
+- Cloud Name: exygtmbo
+- Upload Preset: hfzzglobalchat_story
+- Signing Mode wajib Unsigned.
+- Pastikan preset aktif. Batasi allowed formats ke jpg,jpeg,png,webp,mp4,mov dan max file size 20 MB bila opsi tersedia.
+- Jangan pernah memasukkan API Secret ke index.html.
+
+DEPLOY:
+1. Extract ZIP.
+2. Upload isi folder HfzzGlobalChat ke project Vercel (index.html harus berada di root deployment).
+3. Deploy.
+4. Salin seluruh isi firestore.rules ke Firebase Console > Firestore Database > Rules, lalu Publish.
+5. Tes login user biasa dan OWNER.
+
+PENTING / BATASAN IMPLEMENTASI:
+- Story ditampilkan selama 24 jam berdasarkan expiresAt. Dokumen lama tidak otomatis terhapus dari Firestore dan file media tidak otomatis dihapus dari Cloudinary. Penghapusan fisik media memerlukan backend terjadwal/server-side Cloudinary API; jangan menaruh API Secret di browser.
+- Penghapusan Story dari UI menghapus dokumen Firestore, bukan file Cloudinary.
+- Cloudinary unsigned preset dapat disalahgunakan bila preset tidak dibatasi. Atur format dan ukuran upload pada preset.
+- Permintaan teman memakai koleksi friendRequests; daftar teman memakai friendships. Jika Firestore meminta composite index untuk query incoming requests, ikuti tautan Create Index pada error Firebase.
+- Verifikasi pembayaran tetap manual oleh OWNER. Koleksi transaksi lama tetap badgeOrders, tetapi panel Badge hanya menampilkan productType badge (dokumen lama tanpa productType dianggap badge), panel Reseller menampilkan reseller_role/reseller_badge.
+- Bukti pembayaran masih disimpan sebagai data URL di Firestore sesuai implementasi lama.
+- Aturan akses OWNER memakai email yang sudah tertanam di rules dan kode asli proyek. Jangan ubah kecuali memang mengganti akun OWNER.
+
+TES MINIMUM:
+1. Login OWNER, buat announcement, pindah halaman; bar harus tetap terlihat.
+2. Login user biasa, pastikan tidak ada form announcement/gift/verifikasi OWNER.
+3. Upload story foto dan video, buka dari akun lain, pastikan tampil.
+4. Kirim permintaan teman dari Discover Users, terima dari akun penerima, cek daftar teman dan tombol Chat.
+5. Buat transaksi badge dan reseller; cek masing-masing panel verifikasi OWNER.
+6. Gift badge/role reseller dari OWNER dan pastikan perubahan pada akun penerima.
+
+=== WALLET + STATUS UPDATE ===
+- Dashboard sekarang memiliki Status/Story strip seperti aplikasi sosial: Tambah + story pengguna aktif 24 jam.
+- Foto profil/avatar di Global Chat dan Private Chat tetap membuka Story pengguna.
+- Menu Wallet ditambahkan.
+- Deposit Wallet minimal Rp1.000 dan wajib kelipatan Rp1.000.
+- Deposit menggunakan QRIS HfzzStore dan bukti pembayaran, lalu OWNER melakukan verifikasi.
+- Jika saldo Wallet mencukupi, Badge Shop dan Reseller Shop dapat dibayar langsung dari Wallet.
+- Pembelian Wallet memakai transaksi atomik Firestore; saldo berkurang bersamaan dengan pemberian benefit.
+- Badge yang dibeli dengan Wallet langsung masuk ke akun.
+- Role Reseller yang dibeli dengan Wallet langsung aktif.
+- QRIS manual lama tetap tersedia sebagai alternatif pembayaran.
+- Asset assets/qris-hfzzstore.jpg diganti menggunakan QRIS yang diberikan pada update terbaru.
+
+UPDATE DAILY LOGIN + REDEEM CODE
+1. Deploy seluruh file dari ZIP terbaru.
+2. Buka Firebase Console > Firestore Database > Rules.
+3. Ganti rules dengan isi firestore.rules dari ZIP terbaru, lalu klik Publish.
+4. Daily Login reset pukul 00.00 WIB dan memberi 500P per hari (field users/{uid}.points). Hari ke-5 khusus role premium.
+5. OWNER membuat kode melalui Dashboard > Redeem Code. Pilih hadiah Badge, Role, atau Wallet. Kode hanya dapat digunakan satu kali per akun.

@@ -1,0 +1,13 @@
+HFZZGLOBALCHAT V10.1 — UX PATCH
+
+Perubahan:
+1. Panel notifikasi dibuat lebih fleksibel dan dapat di-scroll di bagian daftar.
+2. Judul dan isi notifikasi panjang membungkus baris agar tidak terpotong.
+3. Tombol "Lihat semua" Stories di Dashboard sekarang memakai event delegation, sehingga tetap berfungsi meskipun konten Dashboard dibuat ulang secara dinamis.
+4. Ukuran font dan tombol dirapikan ke ukuran sedang, terutama pada layar HP.
+5. Tombol memiliki efek tekan yang lebih halus dan indikator fokus keyboard.
+
+Catatan:
+- Ini patch frontend pada sumber V10 yang diberikan.
+- Tidak mengubah konfigurasi Firebase maupun Firestore Rules.
+- Tetap lakukan pengujian di Preview deployment sebelum mengganti situs aktif.

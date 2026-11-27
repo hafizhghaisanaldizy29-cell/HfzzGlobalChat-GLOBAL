@@ -1,0 +1,10 @@
+HFZZGLOBALCHAT V9 - VIDEO INTRO UPDATE
+
+Video setelah login berhasil sekarang menggunakan file:
+assets/welcome-intro.mp4
+
+File video login/hero sebelum login tetap menggunakan:
+assets/dashboard-video.mp4
+
+Dengan demikian video intro setelah login tidak lagi memakai video sebelumnya.
+Audio intro tetap diaktifkan (volume 100%) dengan fallback tombol "Putar video dengan suara" apabila browser memblokir autoplay bersuara. Tombol Skip tetap tersedia.

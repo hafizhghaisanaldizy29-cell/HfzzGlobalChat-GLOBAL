@@ -1,0 +1,11 @@
+HfzzGlobalChat - PIN LOGIN UPDATE
+
+- Login now uses 2 steps: Firebase email/password, then 6-digit app PIN.
+- Registration asks for a 6-digit PIN and stores a salted SHA-256 PIN hash in users/{uid}.
+- Existing accounts without a PIN are asked to create a PIN after password login once.
+- Wrong PIN: maximum 5 attempts, then the Firebase session is signed out.
+- PIN gate blocks the app UI until verification succeeds.
+- Existing features, Limited Badges, Wallet, Ban and timed-ban remain included.
+- Firestore Rules do not need a new PIN-specific rule because the user's own profile update already permits non-ban profile fields.
+
+Important: this PIN is an application-level second gate after Firebase password authentication; it is not Firebase MFA.

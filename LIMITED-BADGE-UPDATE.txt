@@ -1,0 +1,23 @@
+HfzzGlobalChat - Limited Badge Collection Update
+
+Added 14 Limited Badges:
+ECLIPSE 10K
+NOVA 15K
+PHANTOM 20K
+VANGUARD 25K
+OMEGA 30K
+APEX 40K
+ZENITH 50K
+INFINITY 60K
+CELESTIAL 70K
+VOIDWALKER 75K
+ASCENDANT 80K
+AURELIS 85K
+ETERNAL 90K
+SOVEREIGN 100K
+
+Benefits include animated badge glow and animated display-name effects when equipped.
+Wallet purchase uses the existing Firebase walletPurchase flow.
+QRIS purchase uses the existing badge order + OWNER verification flow.
+Existing badges and features are preserved.
+OWNER automatically receives all Limited Badges.

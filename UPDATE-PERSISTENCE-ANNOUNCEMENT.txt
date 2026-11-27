@@ -1,0 +1,18 @@
+HFZZGLOBALCHAT V10 — PERSISTENCE UPDATE
+
+1) Global Announcement banner
+- Banner ditampilkan satu kali per ID pengumuman pada browser/perangkat ini.
+- Setelah ditampilkan, banner tidak muncul lagi pada kunjungan berikutnya untuk pengumuman yang sama.
+- Pengumuman baru (ID baru) akan tampil satu kali.
+- Daftar notifikasi pada tombol lonceng tetap tersedia.
+
+2) Login dan PIN
+- Setelah PIN berhasil diverifikasi, UID disimpan sebagai sesi tepercaya pada localStorage.
+- Saat halaman dimuat ulang atau website dibuka kembali di browser/perangkat yang sama, pengguna tidak diminta login/PIN lagi selama Firebase Auth masih menyimpan sesi.
+- Tombol Log out menghapus sesi tepercaya dan mengakhiri sesi Firebase.
+- Perilaku ini berlaku pada browser/perangkat yang sama; browser lain/perangkat lain tetap perlu login.
+
+CATATAN KEAMANAN
+- Jangan gunakan opsi ini pada perangkat umum/bersama. Orang yang dapat membuka browser yang masih login dapat mengakses akun.
+- Untuk keluar, gunakan tombol Log out, bukan hanya menutup tab.
+- Ini tidak mengubah Firebase Auth persistence default; sesi bergantung pada browser dan pengaturan penyimpanan perangkat.

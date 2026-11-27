@@ -1,0 +1,17 @@
+HFZZGLOBALCHAT — ROLE SHOP / GIFT ROLE / SCRIPT ACCESS / DEPOSIT NOTICE UPDATE
+
+Added:
+- Script Library copy gate: Free scripts are copyable for Free/Premium; Premium-gated scripts redirect Free users to Role Shop.
+- Script upload supports access tier; optional thumbnail support remains.
+- Role Shop page with default prices: Premium 1000, Admin 2000, Super Admin 2500, Ethereal 3000, Abyssal 5000 wallet units.
+- Owner Role Shop configuration UI: prices, benefits and enable/disable switches; saved in settings/roleShop.
+- Owner-only Gift Role menu, gift target UID and selectable role; gift log written to roleGiftLogs.
+- Deposit submission success screen: DEPOSIT BERHASIL, wait for Owner confirmation, button to Dashboard.
+- Shared purchase screen text: SALDO TIDAK CUKUP / ISI SALDO SEKARANG and PEMBELIAN BERHASIL / KEMBALI KE MENU.
+- Firestore rules updated to allow optional Script Library image/access fields and Role Shop default-price purchase validation.
+
+Important:
+- Firestore Rules must be published in Firebase Console before these changes work online.
+- Role Shop purchases are validated against the default price schedule in Firestore Rules. Owner custom price changes currently affect the UI configuration but custom prices require corresponding Rules/backend validation to safely authorize purchases; do not rely on custom price changes until rules/backend are updated.
+- Firebase security rules cannot be fully emulator-tested here; no Firebase project credentials/emulator were available.
+- Admin/Super Admin/Ethereal/Abyssal in this UI are account roles and do not grant Owner email privileges.

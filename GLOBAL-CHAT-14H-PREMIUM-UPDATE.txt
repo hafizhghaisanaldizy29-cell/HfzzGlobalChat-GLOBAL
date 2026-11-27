@@ -1,0 +1,28 @@
+HFZZGLOBALCHAT — GLOBAL CHAT 14 JAM + PREMIUM UNLOCK
+
+PERUBAHAN
+- Pengguna baru dapat membaca Global Chat, tetapi tidak dapat mengirim pesan selama 14 jam sejak akun dibuat.
+- Countdown ditampilkan dalam format JAM:MENIT:DETIK.
+- Saat hitung mundur selesai, kolom pesan otomatis terbuka tanpa perlu logout/login.
+- Akun dengan role "premium" langsung dapat mengirim pesan.
+- OWNER tetap dapat mengirim pesan kapan saja.
+- Pemeriksaan akses juga diterapkan di Firestore Rules, bukan hanya menyembunyikan kolom pesan di browser.
+- Pengguna tidak dapat mengubah role sendiri atau mengatur ulang createdAt melalui update profil.
+
+AKTIFKAN PREMIUM
+Pada dokumen Firestore:
+  users/{UID_PENGGUNA}
+set field:
+  role: "premium"
+
+Hanya OWNER yang dapat mengubah role melalui Firestore Rules ini. Integrasi pembayaran Premium otomatis belum ditambahkan karena ZIP sumber tidak memiliki alur pembelian membership Premium yang dapat dipakai; badge Premium berbeda dari role membership Premium.
+
+PENTING — FIRESTORE RULES
+Setelah deploy website, buka Firebase Console > Firestore Database > Rules.
+Salin isi file firestore.rules dari ZIP ini, lalu klik Publish.
+Tanpa memperbarui Rules, penguncian hanya pada tampilan website dan pengguna masih dapat mencoba menulis langsung ke Firestore.
+
+CATATAN
+- Durasi 14 jam dihitung dari field users/{uid}.createdAt yang dibuat saat pendaftaran menggunakan serverTimestamp().
+- Akun lama yang sudah melewati 14 jam akan tetap dapat chat.
+- Perubahan aplikasi hanya menyentuh index.html dan firestore.rules. Fitur lain tidak sengaja diubah.

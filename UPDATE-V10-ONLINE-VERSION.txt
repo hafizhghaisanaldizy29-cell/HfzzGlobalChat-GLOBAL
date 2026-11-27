@@ -1,0 +1,9 @@
+HFZZGLOBALCHAT V10 UPDATE
+
+- Dashboard menampilkan total akun terdaftar dari koleksi Firestore users.
+- Dashboard menampilkan jumlah akun online berdasarkan heartbeat presence.
+- Status online diperbarui setiap 30 detik saat halaman aktif dan dianggap offline jika heartbeat lebih lama dari 90 detik.
+- Label APP VERSION V10 ditampilkan pada header dan dashboard.
+
+Catatan Firebase:
+Fitur statistik membutuhkan izin baca koleksi users dan izin pengguna untuk memperbarui field online serta lastSeenAt pada dokumen profilnya sendiri. Total akun dihitung menggunakan Firestore count aggregation.

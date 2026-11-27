@@ -1,0 +1,18 @@
+HFZZGLOBALCHAT — GLOBAL CHAT PREMIUM SHOP (500P)
+
+UPDATE
+- Menambahkan produk Global Chat Premium di Badge Shop.
+- Harga 500P, dibayar dari saldo Wallet.
+- Pembelian memotong 500 dari walletBalance dan mengaktifkan users/{uid}.role = premium dalam satu transaksi Firestore.
+- Role Premium langsung membuka akses Global Chat tanpa menunggu 14 jam.
+- Produk tidak ditawarkan ulang setelah role Premium aktif.
+- OWNER tetap tidak perlu membayar.
+
+PENTING
+1. Deploy file website dari ZIP ini.
+2. Firebase Console > Firestore Database > Rules.
+3. Publish seluruh isi firestore.rules dari ZIP ini.
+4. Uji dengan akun baru yang memiliki saldo minimal 500.
+
+CATATAN SALDO
+Harga produk disimpan sebagai 500 unit Wallet (ditampilkan 500P). Jika UI Wallet kamu memakai label Rp, saldo tetap dipotong sebesar 500 sesuai permintaan produk 500P.

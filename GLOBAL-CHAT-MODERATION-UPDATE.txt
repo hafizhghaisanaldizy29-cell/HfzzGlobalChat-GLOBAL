@@ -1,0 +1,26 @@
+HFZZGLOBALCHAT — GLOBAL CHAT MODERATION UPDATE
+
+FITUR:
+1. Filter kata kasar pada Global Chat. Daftar kata yang diblokir ada di GLOBAL_CHAT_BAD_WORDS dalam index.html dan dapat disesuaikan OWNER.
+2. Jika pesan berisi kata yang terdeteksi, sistem mencoba memberi auto-ban 1 hari pada akun pengirim.
+3. Cooldown 5 detik setelah pesan berhasil dikirim. UI menampilkan hitung mundur dan tombol kirim dinonaktifkan selama cooldown.
+4. Cooldown juga diperiksa oleh Firestore Rules melalui lastGlobalChatAt, sehingga pengiriman cepat yang melewati UI ditolak.
+
+PENTING: auto-ban kata kasar saat ini dipicu oleh pemeriksaan JavaScript pada klien. Rules mengizinkan akun hanya memban dirinya sendiri selama 1 hari, tetapi klien yang dimodifikasi dapat melewati pemeriksaan kata kasar. Untuk moderasi anti-bypass yang benar-benar kuat, pasang Firebase Cloud Function/server tepercaya untuk memeriksa setiap pesan dan menerapkan ban. Jangan menganggap filter sisi klien sebagai perlindungan anti-tamper penuh.
+
+PASANG:
+- Deploy isi folder hfzz_work ke Vercel.
+- Firebase Console > Firestore Database > Rules: publish isi firestore.rules dari ZIP ini.
+- Uji dengan akun biasa: kirim pesan, pastikan cooldown 5 detik. Uji kata terlarang di akun uji: pastikan ban tercatat 1 hari.
+
+Daftar kata kasar disetel secara moderat untuk bahasa Indonesia dan Inggris. Filter menggunakan pencocokan kata utuh setelah normalisasi sederhana; variasi ejaan yang sangat kreatif mungkin tidak semuanya tertangkap.
+
+
+UPDATE TAMBAHAN — OWNER CHAT FILTER
+- Menu OWNER baru: Chat Filter.
+- OWNER dapat menambahkan dan menghapus kata/frasa filter tambahan.
+- Daftar tambahan disimpan pada Firestore: settings/globalChatModeration, field blockedWords.
+- Kata bawaan sistem tetap aktif.
+- OWNER dikecualikan dari pemeriksaan kata kasar dan auto-ban saat mengirim pesan Global Chat.
+- Firestore Rules membatasi perubahan konfigurasi filter hanya untuk OWNER.
+Catatan: pemeriksaan kata dan auto-ban masih berjalan di sisi browser. Untuk perlindungan anti-bypass penuh, validasi pesan dan ban harus dipindahkan ke backend tepercaya (misalnya Cloud Functions).

@@ -1,0 +1,17 @@
+HFZZGLOBALCHAT - GLOBAL NOTIFICATION UPDATE
+
+Perubahan:
+1. Global Announcement tetap dibuat Owner di satu tempat saja: Dashboard.
+2. Form "OWNER • Buat Global Announcement" tidak lagi muncul di menu lain.
+3. Ditambahkan tombol 🔔 Notifikasi di topbar utama, sehingga tombol yang sama tersedia di seluruh menu/halaman dalam website.
+4. Notifikasi mengambil data announcement langsung dari Cloud Firestore collection "announcements" secara realtime.
+5. Maksimal 20 announcement terbaru ditampilkan di panel notifikasi.
+6. Badge angka menunjukkan jumlah announcement yang belum dibaca.
+7. Klik notifikasi menandainya sudah dibaca pada browser/perangkat tersebut.
+8. Tombol "Tandai semua dibaca" tersedia di panel.
+9. Tidak ada perubahan Firestore Rules yang diperlukan karena sistem membaca collection "announcements" yang sudah ada.
+10. Fitur lama tidak dihapus.
+
+Catatan:
+- Ini adalah notifikasi di dalam website (in-app notification), seperti ikon notifikasi pada aplikasi.
+- Browser/OS push notification belum diaktifkan pada update ini karena memerlukan permission browser dan service worker.

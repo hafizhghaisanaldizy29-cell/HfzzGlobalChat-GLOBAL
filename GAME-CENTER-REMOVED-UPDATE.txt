@@ -1,0 +1,3 @@
+GAME CENTER REMOVED
+
+Game Center navigation and game runtime have been removed from index.html. Legacy route requests to games redirect to Dashboard. No game code remains active. Other application features are preserved.

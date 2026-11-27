@@ -1,0 +1,15 @@
+HFZZGLOBALCHAT V7 UPDATE — DAILY LOGIN WALLET
+
+Perubahan:
+- Hadiah Daily Login 500P langsung menambah field walletBalance pada dokumen users/{uid}.
+- Tidak lagi menambah field points.
+- Tampilan Daily Login menampilkan saldo Wallet saat ini.
+- Pesan sukses menyatakan saldo Wallet bertambah.
+- Aturan harian, reset pukul 00.00 WIB, streak, dan syarat Premium hari ke-5 tetap dipertahankan.
+
+Contoh:
+Saldo Wallet sebelum klaim: 1.000
+Hadiah Daily Login: 500P
+Saldo Wallet setelah klaim: 1.500
+
+Catatan: Nominal P ditambahkan ke walletBalance sesuai skema saldo Wallet project yang sudah ada. Tidak ada perubahan pada sistem redeem code atau transaksi wallet lainnya.

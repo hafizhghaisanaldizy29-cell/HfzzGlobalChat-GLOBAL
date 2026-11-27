@@ -1,0 +1,12 @@
+HFZZGLOBALCHAT — PIN LOGIN + GLOBAL ANNOUNCEMENT FIX
+
+1. Login flow is now: Email -> Password -> mandatory 6-digit PIN -> Dashboard.
+2. Existing accounts without a PIN are asked to create one after password.
+3. New registrations create their PIN after account creation.
+4. PIN is stored as salted SHA-256 hash in users/{uid}.
+5. Maximum 5 incorrect PIN attempts.
+6. Global Announcement listener is persistent across page navigation.
+7. Page cleanup no longer unsubscribes the global notification listener.
+8. Announcement query avoids orderBy index dependency and sorts client-side.
+9. Notification loading errors are shown instead of staying on “Memuat notifikasi…”.
+10. Existing Wallet, Ban, Limited Badge and other features are preserved.

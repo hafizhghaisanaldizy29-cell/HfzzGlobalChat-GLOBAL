@@ -1,0 +1,7 @@
+GLOBAL ANNOUNCEMENT BANNER UPDATE
+
+- Banner tampil setiap kali website dibuka dan data pengumuman tersedia.
+- Banner hanya hilang jika pengguna menekan tombol silang (×).
+- Setelah ditutup, banner tidak muncul lagi saat berpindah menu selama halaman masih terbuka.
+- Saat website dimuat ulang atau dibuka kembali, banner muncul lagi.
+- Status tutup tidak disimpan permanen di localStorage.

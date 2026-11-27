@@ -1,0 +1,17 @@
+HFZZGLOBALCHAT V10 — OWNER ONLINE USERS UPDATE
+
+Fitur baru:
+- Menu "Online Users" hanya ditampilkan pada akun OWNER.
+- OWNER dapat melihat daftar nama, email, UID, dan status online pengguna.
+- Status diperbarui berkala (heartbeat 30 detik).
+- Pengguna dianggap offline jika heartbeat lebih dari 90 detik.
+- Status ditulis ke koleksi Firestore `presence` dengan satu dokumen per UID.
+- Firestore Rules membatasi pembacaan/list koleksi `presence` hanya untuk OWNER.
+- Pengguna hanya dapat membuat/memperbarui dokumen presence miliknya sendiri.
+
+PENTING:
+1. Deploy file aplikasi dari ZIP ini.
+2. Firebase Console > Firestore Database > Rules: terapkan isi `firestore.rules` dari ZIP ini. Tanpa rules terbaru, fitur OWNER-only tidak akan berfungsi sebagaimana dimaksud.
+3. Pastikan email OWNER di rules sama dengan akun OWNER yang digunakan aplikasi.
+4. Status online bersifat perkiraan. Jika browser ditutup paksa atau perangkat kehilangan jaringan, status dapat tetap terlihat online sampai batas heartbeat 90 detik berlalu.
+5. Uji dengan dua akun: akun member biasa tidak boleh dapat membaca `presence`; akun OWNER dapat membuka menu Online Users.
