@@ -553,7 +553,6 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.65)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where, getDocs, updateDoc, arrayUnion, deleteDoc, runTransaction, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
 // Firebase Web configuration for HfzzGlobalChat.
 // Web config is intended for client apps; protect data with Firestore Security Rules.
@@ -1356,8 +1355,19 @@ if(configured){
   app=initializeApp(firebaseConfig);
   auth=getAuth(app);
   db=getFirestore(app);
-const functions=getFunctions(app,"us-central1");
-const updateCustomIdCall=httpsCallable(functions,"updateCustomId");
+const updateCustomIdCall = async (payload) => {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Silakan login terlebih dahulu.");
+  const idToken = await user.getIdToken();
+  const response = await fetch("/api/updateCustomId", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${idToken}` },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Gagal memperbarui Custom ID.");
+  return { data };
+};
 
   onAuthStateChanged(auth,async user=>{
     if(!user){
