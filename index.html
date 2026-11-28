@@ -1085,22 +1085,46 @@ async function openStoryForUser(uid){
  const old=$('storyViewerModal');if(old)old.remove();
  try{
   const snap=await getDocs(query(collection(db,'stories'),where('uid','==',uid),limit(50)));
-  const now=Date.now();
-  const stories=[];snap.forEach(d=>{const x=d.data(),expires=getStoryExpiryMillis(x.expiresAt);if(expires>now)stories.push({id:d.id,...x})});
-  stories.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
-  if(!stories.length){toast('Pengguna ini belum memiliki Story aktif.');return}
+  const now=Date.now(),stories=[];
+  snap.forEach(d=>{
+   const x=d.data()||{};
+   const created=getStoryExpiryMillis(x.createdAt)||Number(x.createdAtMs||0)||0;
+   let expires=getStoryExpiryMillis(x.expiresAt);
+   // Older story records may not contain expiresAt; use the 24-hour lifetime from creation.
+   if(!expires&&created)expires=created+86400000;
+   const media=x.mediaURL||x.url||x.storyURL||x.videoURL||x.imageURL||x.secure_url||'';
+   if(x.uid&&media&&expires>now)stories.push({id:d.id,...x,_mediaURL:media,_created:created,_expires:expires});
+  });
+  stories.sort((a,b)=>a._created-b._created);
+  if(!stories.length){toast('Story aktif tidak ditemukan atau media Story belum tersedia.');return}
   const userSnap=await getDoc(doc(db,'users',uid));
   const u=userSnap.exists()?userSnap.data():{displayName:stories[0].displayName||'Pengguna',photoURL:stories[0].photoURL||''};
   let index=stories.length-1;
   const modal=document.createElement('div');modal.id='storyViewerModal';modal.className='story-viewer-modal';
-  modal.innerHTML=`<div class="story-viewer-card"><div class="story-viewer-head">${avatarHTML(u.photoURL||stories[index].photoURL,u.displayName||stories[index].displayName)}<div class="story-user"><strong>${esc(u.displayName||stories[index].displayName||'Pengguna')}</strong><small id="storyViewerTime">Story aktif · ${stories.length} story</small></div><button class="story-close" id="closeStoryViewer" aria-label="Tutup">×</button></div><div class="story-viewer-body" id="storyViewerBody"></div><div class="story-nav"><button id="storyPrev" aria-label="Story sebelumnya"></button><button id="storyNext" aria-label="Story berikutnya"></button></div><div class="story-viewer-count" id="storyViewerCount"></div></div>`;
+  modal.innerHTML=`<div class="story-viewer-card"><div class="story-viewer-head">${avatarHTML(u.photoURL||stories[index].photoURL,u.displayName||stories[index].displayName)}<div class="story-user"><strong>${esc(u.displayName||stories[index].displayName||'Pengguna')}</strong><small id="storyViewerTime">Story aktif · ${stories.length} story</small></div><button class="story-close" id="closeStoryViewer" aria-label="Tutup">×</button></div><div class="story-viewer-body" id="storyViewerBody"><div class="story-viewer-empty">Memuat media Story…</div></div><div class="story-nav"><button id="storyPrev" aria-label="Story sebelumnya"></button><button id="storyNext" aria-label="Story berikutnya"></button></div><div class="story-viewer-count" id="storyViewerCount"></div></div>`;
   document.body.appendChild(modal);
-  const render=()=>{const x=stories[index],body=$('storyViewerBody');if(!body)return;body.innerHTML=x.mediaType==='video'?`<video src="${esc(x.mediaURL)}" controls autoplay playsinline></video>`:`<img src="${esc(x.mediaURL)}" alt="Story ${esc(x.displayName||'Pengguna')}">`;$('storyViewerCount').textContent=`${index+1} / ${stories.length}`;const created=x.createdAt?.toDate?x.createdAt.toDate():x.createdAt instanceof Date?x.createdAt:(typeof x.createdAtMs==='number'?new Date(x.createdAtMs):null);$('storyViewerTime').textContent=created?created.toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Story aktif';};
-  const close=()=>modal.remove();$('closeStoryViewer').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});
-  $('storyPrev').onclick=()=>{if(index>0){index--;render()}};$('storyNext').onclick=()=>{if(index<stories.length-1){index++;render()}else close()};
+  const render=()=>{
+   const x=stories[index],body=$('storyViewerBody');if(!body)return;
+   body.innerHTML='<div class="story-viewer-empty">Memuat media…</div>';
+   const mediaURL=x._mediaURL;
+   const isVideo=(x.mediaType==='video'||x.type==='video'||/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(mediaURL));
+   const media=isVideo?document.createElement('video'):document.createElement('img');
+   media.style.cssText='width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;background:#05030a';
+   if(isVideo){media.setAttribute('controls','');media.setAttribute('playsinline','');media.setAttribute('autoplay','');media.muted=true;media.preload='auto'}else{media.alt='Story '+(x.displayName||'Pengguna');media.loading='eager'}
+   media.onerror=()=>{body.innerHTML='<div class="story-viewer-empty">Media Story tidak dapat dimuat.<br><small>URL media mungkin tidak valid atau media sudah dihapus.</small></div>';console.warn('Story media load error',x.id,mediaURL)};
+   media.onload=()=>{if(!isVideo)body.style.background='#05030a'};
+   body.replaceChildren(media);media.src=mediaURL;
+   $('storyViewerCount').textContent=`${index+1} / ${stories.length}`;
+   const created=x.createdAt?.toDate?x.createdAt.toDate():x.createdAt instanceof Date?x.createdAt:(typeof x.createdAtMs==='number'?new Date(x.createdAtMs):(x._created?new Date(x._created):null));
+   $('storyViewerTime').textContent=created?created.toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Story aktif';
+  };
+  const close=()=>{const v=modal.querySelector('video');if(v)v.pause();modal.remove()};
+  $('closeStoryViewer').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  $('storyPrev').onclick=()=>{if(index>0){index--;render()}};
+  $('storyNext').onclick=()=>{if(index<stories.length-1){index++;render()}else close()};
   document.addEventListener('keydown',function storyKey(e){if(!document.body.contains(modal)){document.removeEventListener('keydown',storyKey);return}if(e.key==='Escape')close();if(e.key==='ArrowLeft'&&index>0){index--;render()}if(e.key==='ArrowRight'&&index<stories.length-1){index++;render()}});
   render();
- }catch(e){toast('Story gagal dimuat: '+e.message)}
+ }catch(e){toast('Story gagal dimuat: '+e.message);console.error('openStoryForUser error',e)}
 }
 async function openPublicProfile(uid){
  if(!uid)return;const existing=$("publicProfileModal");if(existing)existing.remove();
