@@ -1,0 +1,22 @@
+HFZZGLOBALCHAT — CUSTOM ID
+
+Isi paket:
+- HfzzGlobalChat-CUSTOM-ID.html: HTML dengan Custom ID Center dan pemanggilan Cloud Function.
+- functions/index.js: backend transaksi Custom ID yang aman.
+- functions/package.json: dependensi Cloud Functions.
+- firebase.json dan .firebaserc.example: konfigurasi Firebase.
+
+LANGKAH DEPLOY BACKEND (di komputer dengan Node.js + Firebase CLI):
+1. Buat folder proyek baru atau salin file firebase.json, folder functions, dan .firebaserc.example ke root proyek Firebase yang benar.
+2. Ganti nama .firebaserc.example menjadi .firebaserc (jika belum ada) dan pastikan project default = hfzzglobalchat.
+3. Jalankan: npm install -g firebase-tools
+4. Jalankan: firebase login
+5. Jalankan: firebase use hfzzglobalchat
+6. Jalankan: firebase deploy --only functions:updateCustomId
+7. Setelah deploy sukses, unggah HfzzGlobalChat-CUSTOM-ID.html sebagai index.html ke hosting website kamu.
+
+PENTING:
+- Cloud Functions deployment umumnya memerlukan project Firebase pada paket Blaze (billing aktif).
+- Jangan pernah memasukkan service-account private key ke HTML atau membagikannya.
+- Function memakai Admin SDK dan transaksi Firestore; klien tidak boleh diberi izin menulis koleksi customIds atau mengubah field users.customId/walletBalance. Tambahkan larangan tersebut ke Rules yang sudah ada tanpa menghapus Rules koleksi lain.
+- Setelah deploy, uji dengan akun biasa dan Owner. Pastikan Rules lama tidak mengizinkan pengguna mengubah walletBalance secara langsung.
