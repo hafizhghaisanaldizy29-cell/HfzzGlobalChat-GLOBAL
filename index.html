@@ -553,6 +553,7 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.65)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where, getDocs, updateDoc, arrayUnion, deleteDoc, runTransaction, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
 // Firebase Web configuration for HfzzGlobalChat.
 // Web config is intended for client apps; protect data with Firestore Security Rules.
@@ -795,10 +796,10 @@ async function openPublicProfile(uid){
  const u=snap.data(),isOwner=(u.email||"").toLowerCase()===ADMIN_EMAIL,owned=Array.isArray(u.badges)?u.badges:[],equipped=Array.isArray(u.selectedBadges)?u.selectedBadges:(u.selectedBadge?[u.selectedBadge]:[]);
  if(isOwner)modal.querySelector(".public-profile-card").classList.add("owner-profile-card");
  const cover=modal.querySelector(".public-profile-cover");if(u.coverURL)cover.style.backgroundImage=`url("${u.coverURL}")`;
- const body=modal.querySelector(".public-profile-body");body.innerHTML=`${u.photoURL?`<img class="public-profile-avatar" src="${esc(u.photoURL)}" alt="Foto profil">`:`<div class="public-profile-avatar" style="display:grid;place-items:center;font-size:25px;font-weight:800">${esc(initials(u.displayName||"U"))}</div>`}<div class="public-profile-name ${isOwner?"owner-name ":""}${badgeNameClass(equipped)}">${esc(u.displayName||"Pengguna")}</div>${isOwner?`<div class="owner-profile-ribbon">✦ 👑 OFFICIAL OWNER · HFZZGLOBALCHAT ✦</div>`:(u.role==="reseller"?`<div class="badge-chip" style="margin-top:8px;color:#8df0c6;border-color:#269b72">💼 RESELLER</div>`:"")}<div class="public-profile-bio">${esc(u.bio||"Belum ada bio.")}</div><div class="badge-row">${badgeHTML(owned,isOwner)||'<span class="shop-note">Belum memiliki badge.</span>'}</div><div class="shop-note" style="margin-top:13px">Badge yang dipasang di Global Chat</div><div class="badge-row">${badgeHTML(equipped,isOwner)||'<span class="shop-note">Belum memasang badge.</span>'}</div><div class="public-profile-uid"><b>CUSTOM ID</b><br>@${esc(u.customId||uid.slice(0,8))}</div><div class="public-profile-actions">${uid!==currentUser.uid?'<button class="primary-btn" id="profilePrivateChat">💬 Chat Pribadi</button>':''}<button class="soft-btn" id="copyProfileUid">Salin Custom ID</button><button class="soft-btn" id="closePublicProfile">Tutup</button></div>`;
+ const body=modal.querySelector(".public-profile-body");body.innerHTML=`${u.photoURL?`<img class="public-profile-avatar" src="${esc(u.photoURL)}" alt="Foto profil">`:`<div class="public-profile-avatar" style="display:grid;place-items:center;font-size:25px;font-weight:800">${esc(initials(u.displayName||"U"))}</div>`}<div class="public-profile-name ${isOwner?"owner-name ":""}${badgeNameClass(equipped)}">${esc(u.displayName||"Pengguna")}</div>${isOwner?`<div class="owner-profile-ribbon">✦ 👑 OFFICIAL OWNER · HFZZGLOBALCHAT ✦</div>`:(u.role==="reseller"?`<div class="badge-chip" style="margin-top:8px;color:#8df0c6;border-color:#269b72">💼 RESELLER</div>`:"")}<div class="public-profile-bio">${esc(u.bio||"Belum ada bio.")}</div><div class="badge-row">${badgeHTML(owned,isOwner)||'<span class="shop-note">Belum memiliki badge.</span>'}</div><div class="shop-note" style="margin-top:13px">Badge yang dipasang di Global Chat</div><div class="badge-row">${badgeHTML(equipped,isOwner)||'<span class="shop-note">Belum memasang badge.</span>'}</div><div class="public-profile-uid"><b>USER ID</b><br>${esc(uid.slice(0,8))}</div><div class="public-profile-actions">${uid!==currentUser.uid?'<button class="primary-btn" id="profilePrivateChat">💬 Chat Pribadi</button>':''}<button class="soft-btn" id="closePublicProfile">Tutup</button></div>`;
  body.querySelector("#closePublicProfile").onclick=()=>modal.remove();
  const privateButton=body.querySelector("#profilePrivateChat");if(privateButton)privateButton.onclick=()=>{modal.remove();openPrivateChat({uid,displayName:u.displayName||"Pengguna",photoURL:u.photoURL||""})};
- body.querySelector("#copyProfileUid").onclick=async()=>{try{await navigator.clipboard.writeText(u.customId||uid.slice(0,8));toast("Custom ID berhasil disalin.")}catch(e){toast("Tidak dapat menyalin UID di browser ini.")}};
+ 
  }catch(e){modal.querySelector(".public-profile-body").innerHTML=`<div class="shop-note">Gagal memuat profil: ${esc(e.message)}</div><div class="public-profile-actions"><button class="soft-btn" id="closePublicProfile">Tutup</button></div>`;modal.querySelector("#closePublicProfile").onclick=()=>modal.remove()}
 }
 const LIMITED_BADGES=[
@@ -824,13 +825,12 @@ function benefitText(id){return LIMITED_BADGE_MAP[id]?.benefit||badgeMeta(id)?.n
 function resellerPrice(id){return ({premium:500,legend:1000,grandmaster:1500,immortal:2000})[id]||0}
 function badgeHTML(ids=[],isAdmin=false){const chips=ids.map(id=>{const b=badgeMeta(id);return b?`<span class="badge-chip ${b.cls} ${LIMITED_BADGE_MAP[id]?"badge-limited":""}" title="${esc(benefitText(id))}">${b.icon} ${b.name}</span>`:""}).join("");return chips+(isAdmin?`<span class="badge-chip" style="color:#fff;border-color:#b58cff;background:linear-gradient(120deg,#542b91,#182a55)">👑 OWNER</span>`:"")}
 async function compressImage(file,maxSide=1100,quality=.72){if(!file||!file.type.startsWith("image/"))throw new Error("Pilih file gambar.");const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const el=new Image();el.onload=()=>resolve(el);el.onerror=()=>reject(new Error("Gambar tidak dapat dibaca."));el.src=data});const scale=Math.min(1,maxSide/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);return canvas.toDataURL("image/jpeg",quality)}
-function renderProfile(){cleanup();pageHeader("Profile Showcase","Personalisasi tampilan profil publik kamu");const u=currentUser;const cover=u.coverURL||"";pageContent.innerHTML=`<div class="showcase ${u.isAdmin?"owner-showcase":""}"><div class="profile-cover" id="coverPreview" style="${cover?`background-image:url('${cover}')`:''}"></div><div class="showcase-body">${u.photoURL?`<img class="showcase-avatar" src="${esc(u.photoURL)}" alt="Foto profil">`:`<div class="showcase-avatar">${esc(initials(u.displayName))}</div>`}<div class="showcase-name ${u.isAdmin?"owner-name ":""}${badgeNameClass(u.selectedBadges||[])}">${esc(u.displayName||"Pengguna")}</div><div class="showcase-bio">${esc(u.bio||"Belum ada bio.")}</div>${u.role==="reseller"?`<div class="badge-chip" style="margin-top:8px;color:#8df0c6;border-color:#269b72">💼 RESELLER</div>`:u.role==="premium"?`<div class="badge-chip" style="margin-top:8px;color:#ffe08a;border-color:#9b762e">⭐ PREMIUM</div>`:""}<div class="badge-row">${badgeHTML(u.badges||[],u.isAdmin)||'<span class="shop-note">Belum memiliki badge.</span>'}</div><div class="shop-note" style="margin-top:10px">Member HfzzGlobalChat · @${esc(u.customId||u.uid.slice(0,8))}</div></div></div><div class="panel" style="max-width:none;margin-bottom:16px"><h3>🪪 CUSTOM ID CENTER</h3><p>ID publik unik untuk profil kamu. Firebase UID asli tetap aman dan tidak berubah.</p><div class="wallet-hero"><div><div class="muted">Custom ID saat ini</div><div class="amount" style="font-size:24px">@${esc(u.customId||"Belum ada")}</div><div class="muted">${u.isAdmin?"OWNER · Gratis":"Biaya setiap pembuatan/perubahan: Rp30.000"}</div></div><div class="muted">Saldo Wallet<br><b>Rp${Number(u.walletBalance||0).toLocaleString("id-ID")}</b></div></div><div class="field"><label>Custom ID baru</label><input id="customIdInput" maxlength="20" autocomplete="off" placeholder="contoh: hfzzplayer" value="${esc(u.customId||"")}"><small class="shop-note">3–20 karakter: huruf kecil, angka, dan underscore. Tidak boleh ada spasi.</small></div><button class="primary-btn" id="saveCustomId">${u.customId?"Ganti Custom ID":"Buat Custom ID"} · ${u.isAdmin?"GRATIS":"Rp30.000"}</button><p class="shop-note">Pastikan ID sudah benar sebelum menyimpan. Setiap perubahan pengguna biasa dikenakan biaya.</p></div><div class="panel"><h3>Edit Profile Showcase</h3><p>Foto dan background disimpan di Firestore setelah dikompres di perangkat. Gunakan gambar milik sendiri.</p><div class="field"><label>Username / nama tampilan</label><input id="displayName" maxlength="40" value="${esc(u.displayName||"")}"></div><div class="field"><label>Bio</label><textarea id="bio" maxlength="160" placeholder="Ceritakan sedikit tentang dirimu…">${esc(u.bio||"")}</textarea></div><div class="edit-grid"><div class="field"><label>Foto profil</label><input class="file-pick" id="avatarFile" type="file" accept="image/*"><img id="avatarPreview" class="preview-image ${u.photoURL?'':'hidden'}" src="${esc(u.photoURL||'')}" alt="Preview foto"></div><div class="field"><label>Background profil</label><input class="file-pick" id="coverFile" type="file" accept="image/*"><img id="coverImagePreview" class="preview-image ${cover?'':'hidden'}" src="${esc(cover)}" alt="Preview background"></div></div><div class="field"><label>Atur badge yang tampil di Global Chat</label><div class="badge-select-grid">${(u.badges||[]).map(id=>{const b=badgeMeta(id);const selected=u.selectedBadges|| (u.selectedBadge?[u.selectedBadge]:[]);return b?`<label class="badge-select-option"><input type="checkbox" name="chatBadgeChoice" value="${id}" ${selected.includes(id)?'checked':''}><span>${b.icon} ${b.name}</span></label>`:''}).join('')||'<span class="shop-note">Kamu belum memiliki badge. Beli atau terima gift badge terlebih dahulu.</span>'}</div><small class="shop-note">Member hanya dapat memasang maksimal 1 badge di Global Chat. Untuk mengganti badge, lepaskan pilihan yang aktif lalu pilih badge lain. OWNER dapat memasang beberapa badge sekaligus.</small></div><button class="primary-btn" id="saveProfile">Simpan perubahan</button><p class="shop-note">Batas ukuran setelah kompresi: foto profil dan background masing-masing disarankan di bawah 250 KB. Firestore memiliki batas ukuran dokumen.</p></div>`;
+function renderProfile(){cleanup();pageHeader("Profile Showcase","Personalisasi tampilan profil publik kamu");const u=currentUser;const cover=u.coverURL||"";pageContent.innerHTML=`<div class="showcase ${u.isAdmin?"owner-showcase":""}"><div class="profile-cover" id="coverPreview" style="${cover?`background-image:url('${cover}')`:''}"></div><div class="showcase-body">${u.photoURL?`<img class="showcase-avatar" src="${esc(u.photoURL)}" alt="Foto profil">`:`<div class="showcase-avatar">${esc(initials(u.displayName))}</div>`}<div class="showcase-name ${u.isAdmin?"owner-name ":""}${badgeNameClass(u.selectedBadges||[])}">${esc(u.displayName||"Pengguna")}</div><div class="showcase-bio">${esc(u.bio||"Belum ada bio.")}</div>${u.role==="reseller"?`<div class="badge-chip" style="margin-top:8px;color:#8df0c6;border-color:#269b72">💼 RESELLER</div>`:u.role==="premium"?`<div class="badge-chip" style="margin-top:8px;color:#ffe08a;border-color:#9b762e">⭐ PREMIUM</div>`:""}<div class="badge-row">${badgeHTML(u.badges||[],u.isAdmin)||'<span class="shop-note">Belum memiliki badge.</span>'}</div><div class="shop-note" style="margin-top:10px">Member HfzzGlobalChat</div></div></div><div class="panel"><h3>Edit Profile Showcase</h3><p>Foto dan background disimpan di Firestore setelah dikompres di perangkat. Gunakan gambar milik sendiri.</p><div class="field"><label>Username / nama tampilan</label><input id="displayName" maxlength="40" value="${esc(u.displayName||"")}"></div><div class="field"><label>Bio</label><textarea id="bio" maxlength="160" placeholder="Ceritakan sedikit tentang dirimu…">${esc(u.bio||"")}</textarea></div><div class="edit-grid"><div class="field"><label>Foto profil</label><input class="file-pick" id="avatarFile" type="file" accept="image/*"><img id="avatarPreview" class="preview-image ${u.photoURL?'':'hidden'}" src="${esc(u.photoURL||'')}" alt="Preview foto"></div><div class="field"><label>Background profil</label><input class="file-pick" id="coverFile" type="file" accept="image/*"><img id="coverImagePreview" class="preview-image ${cover?'':'hidden'}" src="${esc(cover)}" alt="Preview background"></div></div><div class="field"><label>Atur badge yang tampil di Global Chat</label><div class="badge-select-grid">${(u.badges||[]).map(id=>{const b=badgeMeta(id);const selected=u.selectedBadges|| (u.selectedBadge?[u.selectedBadge]:[]);return b?`<label class="badge-select-option"><input type="checkbox" name="chatBadgeChoice" value="${id}" ${selected.includes(id)?'checked':''}><span>${b.icon} ${b.name}</span></label>`:''}).join('')||'<span class="shop-note">Kamu belum memiliki badge. Beli atau terima gift badge terlebih dahulu.</span>'}</div><small class="shop-note">Member hanya dapat memasang maksimal 1 badge di Global Chat. Untuk mengganti badge, lepaskan pilihan yang aktif lalu pilih badge lain. OWNER dapat memasang beberapa badge sekaligus.</small></div><button class="primary-btn" id="saveProfile">Simpan perubahan</button><p class="shop-note">Batas ukuran setelah kompresi: foto profil dan background masing-masing disarankan di bawah 250 KB. Firestore memiliki batas ukuran dokumen.</p></div>`;
  let newPhoto=u.photoURL||"",newCover=cover;
  const badgeChoices=[...document.querySelectorAll('input[name="chatBadgeChoice"]')];
  if(!u.isAdmin){badgeChoices.forEach(input=>input.addEventListener("change",()=>{if(input.checked)badgeChoices.forEach(other=>{if(other!==input)other.checked=false})}))}
  $("avatarFile").onchange=async e=>{try{newPhoto=await compressImage(e.target.files[0],700,.68);$("avatarPreview").src=newPhoto;$("avatarPreview").classList.remove("hidden")}catch(err){toast(err.message)}};$("coverFile").onchange=async e=>{try{newCover=await compressImage(e.target.files[0],1400,.62);$("coverImagePreview").src=newCover;$("coverImagePreview").classList.remove("hidden");$("coverPreview").style.backgroundImage=`url('${newCover}')`}catch(err){toast(err.message)}};
- $("saveCustomId").onclick=async()=>{const input=$("customIdInput"),btn=$("saveCustomId"),customId=(input.value||"").trim().toLowerCase();if(!/^[a-z0-9](?:[a-z0-9_]{1,18}[a-z0-9])$/.test(customId))return toast("Custom ID harus 3–20 karakter, huruf kecil/angka/underscore, tanpa underscore di awal/akhir.");if(customId===String(currentUser.customId||""))return toast("Custom ID tersebut sudah aktif.");btn.disabled=true;btn.textContent="Memproses…";try{const result=await updateCustomIdCall({customId});const data=result.data||{};currentUser={...currentUser,customId:data.customId||customId,walletBalance:Number(data.walletBalance??currentUser.walletBalance)};toast(data.message||"Custom ID berhasil diperbarui.");renderProfile()}catch(e){const msg=e?.message||"Gagal memperbarui Custom ID.";toast(msg)}finally{const b=$("saveCustomId");if(b){b.disabled=false;b.textContent=(currentUser.customId?"Ganti Custom ID":"Buat Custom ID")+" · "+(currentUser.isAdmin?"GRATIS":"Rp30.000")}}};
- $("saveProfile").onclick=async()=>{const name=$("displayName").value.trim(),bio=$("bio").value.trim(),selectedBadges=[...document.querySelectorAll("input[name=chatBadgeChoice]:checked")].map(el=>el.value);if(selectedBadges.some(id=>!(currentUser.badges||[]).includes(id)))return toast("Badge belum kamu miliki.");if(name.length<2)return toast("Nama minimal 2 karakter.");if(newPhoto.length+newCover.length>650000)return toast("Ukuran foto terlalu besar. Pilih gambar lebih kecil.");const btn=$("saveProfile");btn.disabled=true;try{await updateProfile(auth.currentUser,{displayName:name});await setDoc(doc(db,"users",currentUser.uid),{uid:currentUser.uid,displayName:name,bio,photoURL:newPhoto,coverURL:newCover,selectedBadges,selectedBadge:selectedBadges[0]||"",email:currentUser.email||"",updatedAt:serverTimestamp()},{merge:true});currentUser={...currentUser,displayName:name,bio,photoURL:newPhoto,coverURL:newCover,selectedBadges,selectedBadge:selectedBadges[0]||""};setTopProfile();toast("Profile Showcase berhasil diperbarui.");renderProfile()}catch(e){toast("Gagal menyimpan: "+e.message)}finally{btn.disabled=false}};
+$("saveProfile").onclick=async()=>{const name=$("displayName").value.trim(),bio=$("bio").value.trim(),selectedBadges=[...document.querySelectorAll("input[name=chatBadgeChoice]:checked")].map(el=>el.value);if(selectedBadges.some(id=>!(currentUser.badges||[]).includes(id)))return toast("Badge belum kamu miliki.");if(name.length<2)return toast("Nama minimal 2 karakter.");if(newPhoto.length+newCover.length>650000)return toast("Ukuran foto terlalu besar. Pilih gambar lebih kecil.");const btn=$("saveProfile");btn.disabled=true;try{await updateProfile(auth.currentUser,{displayName:name});await setDoc(doc(db,"users",currentUser.uid),{uid:currentUser.uid,displayName:name,bio,photoURL:newPhoto,coverURL:newCover,selectedBadges,selectedBadge:selectedBadges[0]||"",email:currentUser.email||"",updatedAt:serverTimestamp()},{merge:true});currentUser={...currentUser,displayName:name,bio,photoURL:newPhoto,coverURL:newCover,selectedBadges,selectedBadge:selectedBadges[0]||""};setTopProfile();toast("Profile Showcase berhasil diperbarui.");renderProfile()}catch(e){toast("Gagal menyimpan: "+e.message)}finally{btn.disabled=false}};
 }
 async function sendBadgeGift(){
   if(!currentUser || !currentUser.isAdmin){
@@ -1355,19 +1355,6 @@ if(configured){
   app=initializeApp(firebaseConfig);
   auth=getAuth(app);
   db=getFirestore(app);
-const updateCustomIdCall = async (payload) => {
-  const user = auth.currentUser;
-  if (!user) throw new Error("Silakan login terlebih dahulu.");
-  const idToken = await user.getIdToken();
-  const response = await fetch("/api/updateCustomId", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${idToken}` },
-    body: JSON.stringify(payload)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "Gagal memperbarui Custom ID.");
-  return { data };
-};
 
   onAuthStateChanged(auth,async user=>{
     if(!user){
@@ -1448,7 +1435,7 @@ const updateCustomIdCall = async (payload) => {
         isAdmin,
         role:["reseller","premium"].includes(saved.role)?saved.role:"member",
         walletBalance:Number(saved.walletBalance||0),
-        customId:saved.customId||"",
+        
         createdAtMillis:(saved.createdAt&&typeof saved.createdAt.toDate==="function"?saved.createdAt.toDate().getTime():Date.parse(user.metadata.creationTime||"")||Date.now()),
         banned:saved.banned===true
       };
@@ -1517,7 +1504,7 @@ const updateCustomIdCall = async (payload) => {
       // Jangan blank putih. Firebase Auth sudah sukses, jadi masuk ke app
       // dengan data minimum jika bootstrap Firestore gagal.
       const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
-      currentUser={uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",badges:[],selectedBadge:"",selectedBadges:[],isAdmin,role:isAdmin?"owner":"member",walletBalance:0,customId:"",createdAtMillis:Date.parse(user.metadata.creationTime||"")||Date.now(),banned:false};
+      currentUser={uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",badges:[],selectedBadge:"",selectedBadges:[],isAdmin,role:isAdmin?"owner":"member",walletBalance:0,createdAtMillis:Date.parse(user.metadata.creationTime||"")||Date.now(),banned:false};
       try{setTopProfile();startAnnouncements();}catch(ignore){}
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");
@@ -1528,6 +1515,107 @@ const updateCustomIdCall = async (payload) => {
   $("loginError").textContent="Website belum dikonfigurasi. Ikuti panduan README di paket unduhan.";
 }
 </script>
+
+<style id="hfzz-music-module-style">
+#hfzzMusicFab{position:fixed;right:18px;bottom:88px;z-index:9998;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#8b5cf6,#2563eb);color:#fff;font-weight:800;box-shadow:0 10px 30px #0008;cursor:pointer}
+#hfzzMusicModal{position:fixed;inset:0;z-index:99999;background:#050713f2;display:none;overflow:auto;padding:18px;color:#fff}
+#hfzzMusicModal.open{display:block}
+.hfzz-music-wrap{max-width:760px;margin:24px auto;background:#111827;border:1px solid #ffffff1c;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0008}
+.hfzz-music-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hfzz-music-head h2{margin:0;font-size:22px}
+.hfzz-music-close,.hfzz-music-btn{border:0;border-radius:12px;padding:10px 14px;background:#273449;color:#fff;font-weight:700}
+.hfzz-music-btn.primary{background:#6d5dfc}
+.hfzz-music-card{background:#1b2639;border:1px solid #ffffff14;border-radius:16px;padding:15px;margin-top:14px}
+.hfzz-music-card label{display:block;font-size:13px;color:#cbd5e1;margin:10px 0 6px}
+.hfzz-music-card input,.hfzz-music-card textarea,.hfzz-music-card select{box-sizing:border-box;width:100%;border:1px solid #ffffff25;border-radius:10px;padding:11px;background:#0b1220;color:#fff}
+.hfzz-music-card textarea{min-height:110px;resize:vertical}
+#hfzzNowTitle{font-size:20px;font-weight:800;margin:8px 0}
+#hfzzCurrentLyric{font-size:22px;line-height:1.5;text-align:center;padding:18px;color:#c4b5fd;min-height:58px}
+.hfzz-music-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hfzz-music-row>*{flex:1}
+#hfzzAudio{width:100%;margin-top:10px}
+.hfzz-music-note{font-size:12px;color:#94a3b8;line-height:1.5}
+</style>
+<button id="hfzzMusicFab" type="button">♫ Music</button>
+<div id="hfzzMusicModal" aria-hidden="true">
+ <div class="hfzz-music-wrap">
+  <div class="hfzz-music-head"><h2>♫ Hfzz Music</h2><button class="hfzz-music-close" id="hfzzMusicClose">✕</button></div>
+  <div class="hfzz-music-card">
+   <div id="hfzzNowTitle">Pilih lagu dari perangkat</div>
+   <input id="hfzzSongFile" type="file" accept="audio/*">
+   <audio id="hfzzAudio" controls></audio>
+   <div id="hfzzCurrentLyric">Lirik akan tampil di sini</div>
+   <div class="hfzz-music-row">
+    <button class="hfzz-music-btn" id="hfzzSpeedNormal">Normal</button>
+    <button class="hfzz-music-btn" id="hfzzSpeedSlow">Slowed</button>
+    <button class="hfzz-music-btn" id="hfzzSpeedFast">Sped up</button>
+   </div>
+   <p class="hfzz-music-note">Pemutaran file audio dari perangkat. Audio tidak diunggah ke server.</p>
+  </div>
+  <div class="hfzz-music-card">
+   <b>🎤 Lirik sinkron</b>
+   <label>Masukkan lirik (satu baris per baris)</label>
+   <textarea id="hfzzLyrics" placeholder="Tempel lirik lagu di sini..."></textarea>
+   <button class="hfzz-music-btn primary" id="hfzzSaveLyrics">Tampilkan lirik</button>
+  </div>
+  <div class="hfzz-music-card">
+   <b>🎚️ Equalizer</b>
+   <label>Bass</label><input id="hfzzBass" type="range" min="-12" max="12" value="0">
+   <label>Treble</label><input id="hfzzTreble" type="range" min="-12" max="12" value="0">
+   <label>Playlist lokal</label><input id="hfzzPlaylistFile" type="file" accept=".m3u,.m3u8,.csv,text/plain">
+   <p class="hfzz-music-note" id="hfzzPlaylistStatus">Impor daftar lagu M3U/CSV dari perangkat. File audio tetap dipilih dari perangkat.</p>
+  </div>
+  <div class="hfzz-music-card">
+   <b>🔗 Impor playlist Spotify / Apple Music</b>
+   <input id="hfzzPlaylistUrl" type="url" placeholder="Tempel tautan playlist">
+   <button class="hfzz-music-btn" id="hfzzOpenPlaylist">Buka tautan playlist</button>
+   <p class="hfzz-music-note">Tautan akan dibuka di layanan asal. Sinkronisasi akun Spotify/Apple memerlukan API dan izin resmi.</p>
+  </div>
+  <p class="hfzz-music-note">Catatan: Dynamic Island Android, pengenal lagu mikrofon, unduhan musik offline dari layanan streaming, serta efek audio 8D/AI memerlukan integrasi native atau layanan pihak ketiga dan belum diaktifkan dalam versi web ini.</p>
+ </div>
+</div>
+<script id="hfzz-music-module-script">
+(()=> {
+ const $=id=>document.getElementById(id);
+ const modal=$("hfzzMusicModal"),audio=$("hfzzAudio");
+ let lines=[],audioUrl=null,ctx=null,bass=null,treble=null,source=null;
+ $("hfzzMusicFab").addEventListener("click",()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false")});
+ $("hfzzMusicClose").addEventListener("click",()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
+ modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}});
+ $("hfzzSongFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);audio.src=audioUrl;
+  $("hfzzNowTitle").textContent=f.name.replace(/\.[^.]+$/,"");audio.play().catch(()=>{});
+ });
+ $("hfzzSaveLyrics").addEventListener("click",()=>{lines=$("hfzzLyrics").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);$("hfzzCurrentLyric").textContent=lines[0]||"Lirik kosong"});
+ audio.addEventListener("timeupdate",()=>{
+  if(!lines.length)return;
+  const duration=audio.duration||0;
+  const index=duration?Math.min(lines.length-1,Math.floor(audio.currentTime/duration*lines.length)):0;
+  $("hfzzCurrentLyric").textContent=lines[index]||"";
+ });
+ $("hfzzSpeedNormal").onclick=()=>audio.playbackRate=1;
+ $("hfzzSpeedSlow").onclick=()=>audio.playbackRate=.8;
+ $("hfzzSpeedFast").onclick=()=>audio.playbackRate=1.25;
+ function initEQ(){
+  if(ctx)return;
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  source=ctx.createMediaElementSource(audio);
+  bass=ctx.createBiquadFilter();bass.type="lowshelf";bass.frequency.value=200;
+  treble=ctx.createBiquadFilter();treble.type="highshelf";treble.frequency.value=3000;
+  source.connect(bass).connect(treble).connect(ctx.destination);
+ }
+ audio.addEventListener("play",()=>{try{initEQ();if(ctx.state==="suspended")ctx.resume()}catch(e){}});
+ $("hfzzBass").addEventListener("input",e=>{try{initEQ();bass.gain.value=Number(e.target.value)}catch(e){}});
+ $("hfzzTreble").addEventListener("input",e=>{try{initEQ();treble.gain.value=Number(e.target.value)}catch(e){}});
+ $("hfzzPlaylistFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{const rows=String(reader.result||"").split(/\r?\n/).filter(x=>x.trim()&&!x.trim().startsWith("#"));$("hfzzPlaylistStatus").textContent=rows.length+" entri ditemukan. Pilih file audio satu per satu dari perangkat untuk memutarnya.";};reader.readAsText(f);
+ });
+ $("hfzzOpenPlaylist").onclick=()=>{const url=$("hfzzPlaylistUrl").value.trim();if(!/^https:\/\/(open\.spotify\.com|music\.apple\.com)\//i.test(url))return alert("Masukkan tautan Spotify atau Apple Music yang valid.");window.open(url,"_blank","noopener")};
+})();
+</script>
+
 </body>
 </html><style id="hfzz-profile-redesign-v2">
 /* Profile showcase refresh — preserve HfzzGlobalChat original dark plum palette */
