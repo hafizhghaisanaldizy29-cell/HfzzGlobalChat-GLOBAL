@@ -835,6 +835,19 @@ body.hf-private-chat-active #pageContent .private-chat-composer{flex:0 0 auto!im
  body.hf-private-chat-active #pageContent .private-chat-room{border-radius:14px!important}
 }
 </style>
+
+<style id="hfzz-v100-story-video-home-fix">
+/* V100: Story viewer media visibility when opened from Video Home */
+#storyViewerModal{position:fixed!important;inset:0!important;z-index:99999!important;display:grid!important;place-items:center!important;padding:18px!important;background:rgba(2,7,19,.94)!important;backdrop-filter:blur(16px)!important}
+#storyViewerModal .story-viewer-card{width:min(430px,100%)!important;height:min(760px,92dvh)!important;min-height:0!important;display:flex!important;flex-direction:column!important;position:relative!important;overflow:hidden!important;background:#08060b!important}
+#storyViewerModal #storyViewerBody{flex:1 1 auto!important;min-height:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important;background:#08060b!important;border:0!important;border-radius:0!important}
+#storyViewerModal #storyViewerBody .story-media-element{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;background:#08060b!important;position:relative!important;z-index:1!important}
+#storyViewerModal #storyViewerBody img.story-media-element{object-fit:contain!important}
+#storyViewerModal #storyViewerBody video.story-media-element{object-fit:contain!important}
+#storyViewerModal .story-viewer-head{z-index:4!important}
+#storyViewerModal .story-nav{z-index:3!important}
+#storyViewerModal .story-viewer-count{z-index:4!important}
+</style>
 </head>
 <body>
 <section id="loginView" class="login-wrap">
