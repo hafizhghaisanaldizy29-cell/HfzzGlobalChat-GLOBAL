@@ -1057,6 +1057,9 @@ async function renderDashboard(){
  try{const q=query(collection(db,'globalMessages'),orderBy('createdAt','desc'),limit(1));const snap=await getDocs(q);const box=$('hfChatPreview');if(box){if(snap.empty)box.textContent='Belum ada pesan. Jadilah yang pertama mengobrol!';else{const m=snap.docs[0].data();box.textContent=(m.displayName||'Pengguna')+': '+(m.text||'').slice(0,90)}}}catch(e){const box=$('hfChatPreview');if(box)box.textContent='Ketuk Buka untuk bergabung ke Global Chat.'}
  $('hfSpecialUpdate').onclick=()=>showPage('badges');$('hfDailyLogin').onclick=()=>showPage('dailyLogin');$('hfDonate').onclick=()=>showPage('wallet');
 }
+// Expose the module-scoped handler for the sidebar inline click action.
+window.openMusicLibrary=openMusicLibrary;
+
 function loadCommunityStats(){
  const totalBox=$("hfRegisteredCount"),onlineBox=$("hfOnlineCount");if(!totalBox||!onlineBox)return;
  if(unsubCommunityStats){unsubCommunityStats();unsubCommunityStats=null;}
