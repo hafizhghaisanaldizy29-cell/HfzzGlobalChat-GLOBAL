@@ -532,7 +532,6 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.65)}
   <button class="nav-btn" data-page="discover" title="Discover Users"><span class="ico">🔎</span><span class="label">Discover Users</span></button>
   <button class="nav-btn" data-page="private" title="Private Chat"><span class="ico">💬</span><span class="label">Private Chat</span></button>
   <button class="nav-btn" data-page="scriptLibrary" title="Roblox Script Library"><span class="ico">📜</span><span class="label">Script Library</span></button>
-  <button class="nav-btn" id="musicMenuNav" type="button" title="Music" onclick="event.stopPropagation();openMusicLibrary()"><span class="ico">♫</span><span class="label">Music</span></button>
   <div class="nav-label">ACCOUNT</div>
   <button class="nav-btn" data-page="profile" title="My Profile"><span class="ico">👤</span><span class="label">My Profile</span></button>
   <button class="nav-btn" data-page="badges" title="Badge Shop"><span class="ico">🏆</span><span class="label">Badge Shop</span></button>
@@ -1057,9 +1056,6 @@ async function renderDashboard(){
  try{const q=query(collection(db,'globalMessages'),orderBy('createdAt','desc'),limit(1));const snap=await getDocs(q);const box=$('hfChatPreview');if(box){if(snap.empty)box.textContent='Belum ada pesan. Jadilah yang pertama mengobrol!';else{const m=snap.docs[0].data();box.textContent=(m.displayName||'Pengguna')+': '+(m.text||'').slice(0,90)}}}catch(e){const box=$('hfChatPreview');if(box)box.textContent='Ketuk Buka untuk bergabung ke Global Chat.'}
  $('hfSpecialUpdate').onclick=()=>showPage('badges');$('hfDailyLogin').onclick=()=>showPage('dailyLogin');$('hfDonate').onclick=()=>showPage('wallet');
 }
-// Expose the module-scoped handler for the sidebar inline click action.
-window.openMusicLibrary=openMusicLibrary;
-
 function loadCommunityStats(){
  const totalBox=$("hfRegisteredCount"),onlineBox=$("hfOnlineCount");if(!totalBox||!onlineBox)return;
  if(unsubCommunityStats){unsubCommunityStats();unsubCommunityStats=null;}
@@ -1520,105 +1516,7 @@ if(configured){
 }
 </script>
 
-<style id="hfzz-music-module-style">
-#hfzzMusicFab{position:fixed;right:18px;bottom:88px;z-index:9998;border:0;border-radius:999px;padding:13px 18px;background:linear-gradient(135deg,#8b5cf6,#2563eb);color:#fff;font-weight:800;box-shadow:0 10px 30px #0008;cursor:pointer}
-#hfzzMusicModal{position:fixed;inset:0;z-index:99999;background:#050713f2;display:none;overflow:auto;padding:18px;color:#fff}
-#hfzzMusicModal.open{display:block}
-.hfzz-music-wrap{max-width:760px;margin:24px auto;background:#111827;border:1px solid #ffffff1c;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0008}
-.hfzz-music-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.hfzz-music-head h2{margin:0;font-size:22px}
-.hfzz-music-close,.hfzz-music-btn{border:0;border-radius:12px;padding:10px 14px;background:#273449;color:#fff;font-weight:700}
-.hfzz-music-btn.primary{background:#6d5dfc}
-.hfzz-music-card{background:#1b2639;border:1px solid #ffffff14;border-radius:16px;padding:15px;margin-top:14px}
-.hfzz-music-card label{display:block;font-size:13px;color:#cbd5e1;margin:10px 0 6px}
-.hfzz-music-card input,.hfzz-music-card textarea,.hfzz-music-card select{box-sizing:border-box;width:100%;border:1px solid #ffffff25;border-radius:10px;padding:11px;background:#0b1220;color:#fff}
-.hfzz-music-card textarea{min-height:110px;resize:vertical}
-#hfzzNowTitle{font-size:20px;font-weight:800;margin:8px 0}
-#hfzzCurrentLyric{font-size:22px;line-height:1.5;text-align:center;padding:18px;color:#c4b5fd;min-height:58px}
-.hfzz-music-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.hfzz-music-row>*{flex:1}
-#hfzzAudio{width:100%;margin-top:10px}
-.hfzz-music-note{font-size:12px;color:#94a3b8;line-height:1.5}
-</style>
-<button id="hfzzMusicFab" type="button">♫ Music</button>
-<div id="hfzzMusicModal" aria-hidden="true">
- <div class="hfzz-music-wrap">
-  <div class="hfzz-music-head"><h2>♫ Hfzz Music</h2><button class="hfzz-music-close" id="hfzzMusicClose">✕</button></div>
-  <div class="hfzz-music-card">
-   <div id="hfzzNowTitle">Pilih lagu dari perangkat</div>
-   <input id="hfzzSongFile" type="file" accept="audio/*">
-   <audio id="hfzzAudio" controls></audio>
-   <div id="hfzzCurrentLyric">Lirik akan tampil di sini</div>
-   <div class="hfzz-music-row">
-    <button class="hfzz-music-btn" id="hfzzSpeedNormal">Normal</button>
-    <button class="hfzz-music-btn" id="hfzzSpeedSlow">Slowed</button>
-    <button class="hfzz-music-btn" id="hfzzSpeedFast">Sped up</button>
-   </div>
-   <p class="hfzz-music-note">Pemutaran file audio dari perangkat. Audio tidak diunggah ke server.</p>
-  </div>
-  <div class="hfzz-music-card">
-   <b>🎤 Lirik sinkron</b>
-   <label>Masukkan lirik (satu baris per baris)</label>
-   <textarea id="hfzzLyrics" placeholder="Tempel lirik lagu di sini..."></textarea>
-   <button class="hfzz-music-btn primary" id="hfzzSaveLyrics">Tampilkan lirik</button>
-  </div>
-  <div class="hfzz-music-card">
-   <b>🎚️ Equalizer</b>
-   <label>Bass</label><input id="hfzzBass" type="range" min="-12" max="12" value="0">
-   <label>Treble</label><input id="hfzzTreble" type="range" min="-12" max="12" value="0">
-   <label>Playlist lokal</label><input id="hfzzPlaylistFile" type="file" accept=".m3u,.m3u8,.csv,text/plain">
-   <p class="hfzz-music-note" id="hfzzPlaylistStatus">Impor daftar lagu M3U/CSV dari perangkat. File audio tetap dipilih dari perangkat.</p>
-  </div>
-  <div class="hfzz-music-card">
-   <b>🔗 Impor playlist Spotify / Apple Music</b>
-   <input id="hfzzPlaylistUrl" type="url" placeholder="Tempel tautan playlist">
-   <button class="hfzz-music-btn" id="hfzzOpenPlaylist">Buka tautan playlist</button>
-   <p class="hfzz-music-note">Tautan akan dibuka di layanan asal. Sinkronisasi akun Spotify/Apple memerlukan API dan izin resmi.</p>
-  </div>
-  <p class="hfzz-music-note">Catatan: Dynamic Island Android, pengenal lagu mikrofon, unduhan musik offline dari layanan streaming, serta efek audio 8D/AI memerlukan integrasi native atau layanan pihak ketiga dan belum diaktifkan dalam versi web ini.</p>
- </div>
-</div>
-<script id="hfzz-music-module-script">
-(()=> {
- const $=id=>document.getElementById(id);
- const modal=$("hfzzMusicModal"),audio=$("hfzzAudio");
- let lines=[],audioUrl=null,ctx=null,bass=null,treble=null,source=null;
- $("hfzzMusicFab").addEventListener("click",()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false")});
- $("hfzzMusicClose").addEventListener("click",()=>{modal.classList.remove("open");modal.setAttribute("aria-hidden","true")});
- modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("open");modal.setAttribute("aria-hidden","true")}});
- $("hfzzSongFile").addEventListener("change",e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;
-  if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);audio.src=audioUrl;
-  $("hfzzNowTitle").textContent=f.name.replace(/\.[^.]+$/,"");audio.play().catch(()=>{});
- });
- $("hfzzSaveLyrics").addEventListener("click",()=>{lines=$("hfzzLyrics").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);$("hfzzCurrentLyric").textContent=lines[0]||"Lirik kosong"});
- audio.addEventListener("timeupdate",()=>{
-  if(!lines.length)return;
-  const duration=audio.duration||0;
-  const index=duration?Math.min(lines.length-1,Math.floor(audio.currentTime/duration*lines.length)):0;
-  $("hfzzCurrentLyric").textContent=lines[index]||"";
- });
- $("hfzzSpeedNormal").onclick=()=>audio.playbackRate=1;
- $("hfzzSpeedSlow").onclick=()=>audio.playbackRate=.8;
- $("hfzzSpeedFast").onclick=()=>audio.playbackRate=1.25;
- function initEQ(){
-  if(ctx)return;
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  source=ctx.createMediaElementSource(audio);
-  bass=ctx.createBiquadFilter();bass.type="lowshelf";bass.frequency.value=200;
-  treble=ctx.createBiquadFilter();treble.type="highshelf";treble.frequency.value=3000;
-  source.connect(bass).connect(treble).connect(ctx.destination);
- }
- audio.addEventListener("play",()=>{try{initEQ();if(ctx.state==="suspended")ctx.resume()}catch(e){}});
- $("hfzzBass").addEventListener("input",e=>{try{initEQ();bass.gain.value=Number(e.target.value)}catch(e){}});
- $("hfzzTreble").addEventListener("input",e=>{try{initEQ();treble.gain.value=Number(e.target.value)}catch(e){}});
- $("hfzzPlaylistFile").addEventListener("change",e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;
-  const reader=new FileReader();reader.onload=()=>{const rows=String(reader.result||"").split(/\r?\n/).filter(x=>x.trim()&&!x.trim().startsWith("#"));$("hfzzPlaylistStatus").textContent=rows.length+" entri ditemukan. Pilih file audio satu per satu dari perangkat untuk memutarnya.";};reader.readAsText(f);
- });
- $("hfzzOpenPlaylist").onclick=()=>{const url=$("hfzzPlaylistUrl").value.trim();if(!/^https:\/\/(open\.spotify\.com|music\.apple\.com)\//i.test(url))return alert("Masukkan tautan Spotify atau Apple Music yang valid.");window.open(url,"_blank","noopener")};
-})();
-</script>
+<!-- Removed separate Music FAB/module; dashboard Music Library preview remains. -->
 
 </body>
 </html><style id="hfzz-profile-redesign-v2">
