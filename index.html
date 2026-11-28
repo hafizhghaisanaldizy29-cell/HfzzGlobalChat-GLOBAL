@@ -482,6 +482,125 @@ button:disabled{opacity:.62;cursor:wait;filter:saturate(.65)}
 @media(prefers-reduced-motion:reduce){.showcase,.showcase-avatar,.showcase .badge-chip,.toast{animation:none!important;transition:none!important}}
 </style>
 
+<style id="hfzz-profile-redesign-v2">
+
+/* Profile showcase refresh — preserve HfzzGlobalChat original dark plum palette */
+.showcase{border-radius:26px!important;border:1px solid #57415e!important;background:linear-gradient(145deg,#241b2b,#151019 68%,#100c14)!important;overflow:hidden;box-shadow:0 22px 50px #0008,inset 0 1px #ffffff08!important}
+.showcase .profile-cover{height:clamp(175px,32vw,265px)!important;border:0!important;border-radius:0!important;background-color:#251b2a!important;position:relative!important;overflow:hidden!important}
+.showcase .profile-cover:before{content:"PROFILE  •  HFZZGLOBALCHAT";position:absolute;right:18px;top:17px;z-index:1;font-size:9px;letter-spacing:2px;color:#f1d9f5;background:#1b111d99;border:1px solid #9b6eaa55;padding:8px 11px;border-radius:999px;backdrop-filter:blur(8px)}
+.showcase .profile-cover:after{background:linear-gradient(180deg,#120b1600 35%,#160f1be8 100%)!important}
+.showcase-body{padding:0 25px 25px!important;position:relative}
+.showcase-avatar{width:112px!important;height:112px!important;margin-top:-58px!important;border:5px solid #211927!important;box-shadow:0 0 0 1px #765482,0 12px 30px #0009!important;background:linear-gradient(140deg,#633d70,#2b1b33)!important;position:relative!important;z-index:3!important;font-size:30px!important}
+.showcase-avatar:not(img){display:grid;place-items:center;color:#f7e9fa}
+.showcase-name{font-size:clamp(23px,4vw,31px)!important;line-height:1.2!important;letter-spacing:-.5px;margin:15px 0 7px!important;color:#fff!important;text-shadow:0 2px 12px #0005}
+.showcase-bio{max-width:650px!important;line-height:1.65!important;font-size:14px!important;color:#cbbbd1!important;margin-top:5px!important}
+.showcase .badge-row{margin-top:17px!important;gap:9px!important}
+.showcase .badge-chip{padding:8px 12px!important;background:linear-gradient(140deg,#38263e,#211827)!important;border-color:#62466f!important;box-shadow:0 4px 12px #0003!important;font-size:11px!important}
+.showcase-body>.shop-note{display:inline-flex!important;margin-top:17px!important;padding:9px 12px!important;border:1px solid #49364f!important;border-radius:12px!important;background:#170f1c!important;color:#bdaec5!important;letter-spacing:.2px}
+.owner-showcase{border-color:#c99a43!important}
+.owner-showcase .profile-cover:before{color:#ffe7a5;border-color:#b98b3955;background:#2a1c0c99}
+.owner-showcase .showcase-avatar{box-shadow:0 0 0 2px #b98b39,0 0 24px #ffcc5540!important}
+/* Profile editor card: clearer sections and touch-friendly controls */
+.page-content .panel:has(#saveProfile){padding:clamp(17px,4vw,27px)!important;border:1px solid #49364f!important;background:linear-gradient(145deg,#211927,#17111c 65%,#100c14)!important;border-radius:24px!important}
+.page-content .panel:has(#saveProfile) h3{font-size:20px!important;margin-bottom:7px!important}
+.page-content .panel:has(#saveProfile)>p:first-of-type{color:#bdaec5!important;font-size:13px!important;line-height:1.6!important;margin-bottom:21px!important}
+.page-content .panel:has(#saveProfile) .field{margin:17px 0!important}
+.page-content .panel:has(#saveProfile) .field label{display:block;font-size:12px!important;font-weight:700!important;color:#e7d8ec!important;margin-bottom:8px!important;letter-spacing:.3px}
+.page-content .panel:has(#saveProfile) input:not([type=file]),.page-content .panel:has(#saveProfile) textarea{width:100%;border:1px solid #49364f!important;background:#130e17!important;color:#f6edf9!important;border-radius:14px!important;padding:13px 14px!important;outline:none!important;transition:.2s!important}
+.page-content .panel:has(#saveProfile) input:focus,.page-content .panel:has(#saveProfile) textarea:focus{border-color:#9365a4!important;box-shadow:0 0 0 3px #9365a422!important}
+.page-content .panel:has(#saveProfile) textarea{min-height:100px;resize:vertical}
+.page-content .panel:has(#saveProfile) .edit-grid{gap:15px!important}
+.page-content .panel:has(#saveProfile) .file-pick{width:100%;border:1px dashed #6a4c75!important;background:#1a121e!important;color:#dfcce6!important;padding:12px!important;border-radius:14px!important}
+.page-content .panel:has(#saveProfile) .preview-image{max-height:190px;object-fit:cover;border-radius:16px!important;border:1px solid #49364f!important;margin-top:10px!important}
+.page-content .panel:has(#saveProfile) .badge-select-grid{display:flex;flex-wrap:wrap;gap:9px!important}
+.page-content .panel:has(#saveProfile) .badge-select-option{border:1px solid #49364f!important;background:#1b131f!important;padding:10px 13px!important;border-radius:13px!important;transition:.18s!important}
+.page-content .panel:has(#saveProfile) .badge-select-option:has(input:checked){border-color:#a06db0!important;background:#38243e!important;box-shadow:0 0 0 2px #a06db022!important}
+.page-content .panel:has(#saveProfile) small.shop-note{display:block;line-height:1.6;margin-top:10px!important}
+.page-content .panel:has(#saveProfile) #saveProfile{width:100%;min-height:49px;border-radius:15px!important;font-weight:800!important;letter-spacing:.3px;box-shadow:0 8px 22px #8a4c9b22!important;margin-top:5px}
+@media(max-width:560px){.showcase .profile-cover{height:165px!important}.showcase-body{padding:0 16px 19px!important}.showcase-avatar{width:94px!important;height:94px!important;margin-top:-49px!important}.showcase-name{font-size:24px!important}.showcase .profile-cover:before{right:10px;top:10px;font-size:8px;letter-spacing:1px;padding:7px 9px}.page-content .panel:has(#saveProfile){padding:16px!important}}
+
+/* HFZZ Global Chat interaction and Wallet visual refresh */
+.room-card{border:1px solid rgba(120,151,205,.25)!important;background:linear-gradient(155deg,#111e33 0%,#0b1423 72%)!important;box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important}
+.room-head{min-height:76px!important;padding:16px 20px!important;gap:14px!important;background:linear-gradient(105deg,rgba(38,68,112,.34),rgba(14,25,43,.35))!important}
+.room-head strong{font-size:14px!important;letter-spacing:.2px}.room-head small{font-size:11px!important;color:#9aaecb!important}
+.messages{gap:18px!important;scroll-behavior:smooth!important;overscroll-behavior:contain}
+.msg{animation:hfMsgIn .22s ease both}.msg .profile-avatar-button{cursor:pointer;transition:transform .18s,filter .18s}.msg .profile-avatar-button:hover{transform:scale(1.07);filter:brightness(1.15)}
+.bubble{line-height:1.55!important;overflow-wrap:anywhere;transition:border-color .18s,transform .18s}.msg:not(.mine) .bubble{border-top-left-radius:7px!important}.msg.mine .bubble{border-top-right-radius:7px!important}
+.composer{display:flex!important;align-items:flex-end!important;gap:10px!important;padding:14px 16px!important;background:rgba(7,14,26,.88)!important;border-top:1px solid rgba(112,145,196,.2)!important}
+.composer textarea{min-height:48px!important;max-height:130px!important;resize:vertical!important;line-height:1.45!important;padding:13px 15px!important;flex:1!important;min-width:0!important}
+.composer .send{flex:none!important;min-width:48px!important;min-height:48px!important;display:grid!important;place-items:center!important;font-size:19px!important;cursor:pointer!important;transition:transform .16s,filter .16s,opacity .16s!important;touch-action:manipulation}
+.composer .send:active,.primary-btn:active,.soft-btn:active{transform:scale(.97)!important}.composer .send:disabled{opacity:.42!important;filter:grayscale(.4)!important;cursor:not-allowed!important}
+.notice{padding:9px 12px 12px!important;line-height:1.5!important}.global-chat-lock{box-shadow:0 18px 50px #0004!important}
+@keyframes hfMsgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.wallet-pro-shell{width:100%;max-width:1120px;margin:0 auto}.wallet-pro-hero{position:relative;overflow:hidden;display:block!important;padding:25px 27px!important;min-height:190px;border:1px solid rgba(145,166,214,.28)!important;background:radial-gradient(ellipse at 88% 10%,rgba(111,131,255,.27),transparent 38%),linear-gradient(120deg,#142b49,#202044 65%,#27234a)!important;box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)!important}
+.wallet-pro-top,.wallet-pro-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.wallet-pro-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#b7caff}.wallet-pro-status{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1px;color:#a7f0d2}.wallet-pro-status i{width:7px;height:7px;border-radius:50%;background:#5ce0a7;box-shadow:0 0 12px #5ce0a7}.wallet-pro-hero>.muted{margin-top:24px;color:#aab9d5!important;font-size:12px!important}.wallet-pro-hero .amount{font-size:clamp(29px,5vw,39px)!important;letter-spacing:-1.2px;color:#fff;margin:4px 0 14px}.wallet-pro-bottom{justify-content:flex-start;flex-wrap:wrap}.wallet-pro-bottom>span{font-size:10px;color:#b1bfd8;flex:1}.wallet-pro-bottom .soft-btn{min-height:38px}.wallet-pro-watermark{position:absolute;right:25px;bottom:-65px;font:900 230px/1 'Space Grotesk';color:#ffffff08;pointer-events:none}
+.wallet-pro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;margin-top:16px;align-items:start}.wallet-pro-panel,.wallet-pro-history{max-width:none!important;margin:0!important;padding:22px!important}.wallet-pro-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}.wallet-pro-heading h3{margin:0 0 4px!important;font-size:16px!important}.wallet-pro-heading p{margin:0!important;color:#91a0b8;font-size:11px!important}.wallet-pro-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #536d9d;border-radius:14px;background:linear-gradient(145deg,#243d65,#172743);font-size:21px;color:#d8e5ff;flex:none}.wallet-pro-deposit{padding:17px!important;border:1px solid rgba(112,143,193,.23)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(17,31,51,.95),rgba(10,19,32,.95))!important}.wallet-step-label{display:flex;align-items:center;gap:10px;margin:2px 0 16px}.wallet-step-label>span{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#243d63;color:#bcd0ff;font-size:11px;font-weight:900}.wallet-step-label b{display:block;font-size:12px}.wallet-step-label small{display:block;color:#8496b2;font-size:10px;margin-top:3px}.wallet-field-label{display:block;margin:0 0 7px;color:#b8c7dd;font-size:11px;font-weight:700}.wallet-amount-wrap{display:flex;align-items:center;gap:8px;border:1px solid #344d70;border-radius:14px;padding:0 13px;background:#081321}.wallet-amount-wrap>span{font-size:14px;font-weight:800;color:#91a9d2}.wallet-amount-wrap input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;color:#fff!important;font-size:16px!important;font-weight:800}.wallet-next-btn{width:100%;min-height:47px;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}.wallet-next-btn span{font-size:17px}.wallet-next-btn:disabled{opacity:.65;cursor:default}.wallet-qris-step{margin-top:21px;padding-top:18px;border-top:1px solid rgba(113,142,184,.2)}.wallet-qris-step[hidden]{display:none!important}.wallet-qris-step .qris-img{width:min(100%,310px);padding:8px;background:#fff;border:1px solid #dbe4f1;box-shadow:0 12px 35px #0005}.wallet-qris-note{max-width:420px;margin:10px auto 20px;text-align:center;color:#aab9d0;font-size:10px;line-height:1.55}.wallet-proof-label{margin-top:8px}.wallet-pro-benefits{margin-top:15px!important;gap:8px!important}.wallet-pro-benefits>div{border-radius:14px!important;padding:12px!important}.wallet-pro-history{min-height:180px}.wallet-pro-history .order-card{border-radius:13px!important}
+@media(max-width:850px){.wallet-pro-grid{grid-template-columns:1fr}.wallet-pro-hero{padding:20px!important}.wallet-pro-watermark{font-size:170px;right:5px}.wallet-pro-panel,.wallet-pro-history{padding:16px!important}}
+@media(max-width:560px){.room-head{min-height:64px!important;padding:12px!important}.messages{padding:14px 10px!important;gap:14px!important}.composer{gap:7px!important;padding:9px!important}.composer textarea{min-height:44px!important;padding:11px!important}.composer .send{min-width:44px!important;min-height:44px!important}.wallet-pro-hero{min-height:175px;padding:17px!important}.wallet-pro-hero>.muted{margin-top:18px}.wallet-pro-bottom{align-items:flex-start}.wallet-pro-bottom>span{flex-basis:100%}.wallet-pro-bottom .soft-btn{width:100%}.wallet-pro-deposit{padding:13px!important}.wallet-pro-status{font-size:8px}.wallet-pro-benefits{grid-template-columns:1fr!important}}
+
+
+/* HFZZ UPDATE — responsive polish for Global Chat, Wallet and Profile */
+.global-chat-welcome{align-items:flex-end!important;gap:14px!important;padding:5px 3px 9px!important}
+.global-chat-eyebrow{display:block;color:#b99bc8;font-size:9px;font-weight:900;letter-spacing:2px;margin-bottom:7px}
+.global-chat-welcome h1{font-size:clamp(20px,3vw,27px)!important;line-height:1.2}
+.global-chat-welcome p{max-width:560px;color:#b7aabb!important;line-height:1.55}
+.global-chat-live{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 12px;border:1px solid #594269;border-radius:999px;background:linear-gradient(135deg,#281a31,#171321);color:#d9c4e5;font-size:9px;font-weight:900;letter-spacing:1px}
+.global-chat-live i{width:7px;height:7px;border-radius:50%;background:#55dfa5;box-shadow:0 0 12px #55dfa5}
+.global-chat-room{min-height:450px;border:1px solid #493750!important;border-radius:23px!important;background:linear-gradient(155deg,#1b1521,#100d16 78%)!important;box-shadow:0 22px 60px #0007,inset 0 1px #ffffff0a!important}
+.global-chat-room-head{min-height:76px;border-bottom:1px solid #382a40!important;background:linear-gradient(100deg,#291d32,#17121d)!important}
+.global-chat-room-head .hash{background:linear-gradient(145deg,#563b68,#30213d)!important;border:1px solid #76558b;color:#f1dcff!important}
+.global-chat-room-title{min-width:0;flex:1}
+.global-chat-room-title strong{font:800 14px "Space Grotesk";letter-spacing:.2px}
+.global-chat-room-title small{color:#b5a5bd!important}
+.global-chat-secure{padding:7px 10px;border:1px solid #315e4b;border-radius:999px;background:#11271f;color:#8be4b9;font-size:8px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.global-chat-room .messages{padding:20px!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#554064 transparent}
+.global-chat-room .msg{max-width:min(900px,100%)}
+.global-chat-room .bubble{border-color:#493750!important;background:linear-gradient(145deg,#2a2032,#211a29)!important;border-radius:5px 16px 16px 16px!important}
+.global-chat-room .msg.mine .bubble{background:linear-gradient(135deg,#62447a,#45305d)!important;border:1px solid #9971b0!important;border-radius:16px 5px 16px 16px!important}
+.global-chat-composer-wrap{background:linear-gradient(180deg,#130f19,#0e0b12);border-top:1px solid #382a40}
+.global-chat-composer-wrap .composer{background:transparent!important;border:0!important;padding:14px 16px 8px!important}
+.global-chat-composer-wrap .composer textarea{border:1px solid #4a3854!important;background:#17111d!important;border-radius:15px!important;color:#fff!important;min-height:48px!important}
+.global-chat-composer-wrap .composer textarea:focus{border-color:#a16fba!important;box-shadow:0 0 0 3px #a16fba22!important}
+.global-chat-composer-wrap .send{background:linear-gradient(140deg,#8654a0,#563675)!important;border:1px solid #a77abb!important;border-radius:15px!important;box-shadow:0 8px 22px #0005!important}
+.global-chat-composer-wrap .notice,.global-chat-composer-wrap #globalChatCooldown{color:#a99ab2!important}
+.global-chat-room button,.wallet-pro-shell button,.showcase button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.global-chat-room button:focus-visible,.wallet-pro-shell button:focus-visible,.showcase button:focus-visible{outline:2px solid #c39bda;outline-offset:3px}
+.wallet-pro-shell{color:#f7f3fb}
+.wallet-pro-hero{border-radius:24px!important;background:radial-gradient(ellipse at 88% 8%,#9b7bc633,transparent 38%),linear-gradient(125deg,#21182b,#171b30 62%,#29203b)!important;border-color:#5a4567!important}
+.wallet-pro-status{color:#9ce7c5!important}
+.wallet-pro-icon{background:linear-gradient(145deg,#453052,#282039)!important;border-color:#694d78!important}
+.wallet-pro-panel,.wallet-pro-history{border-color:#493750!important;background:linear-gradient(150deg,#201927,#15111b)!important;border-radius:22px!important;box-shadow:0 18px 45px #0005!important}
+.wallet-pro-deposit{background:linear-gradient(145deg,#191421,#100d16)!important;border-color:#44334e!important}
+.wallet-amount-wrap{background:#100c15!important;border-color:#574064!important}
+.wallet-amount-wrap:focus-within{border-color:#a16fba!important;box-shadow:0 0 0 3px #a16fba20}
+.wallet-step-label>span{background:linear-gradient(145deg,#563c68,#30223e)!important;color:#f0ddfa!important}
+.wallet-next-btn{border-radius:14px!important;background:linear-gradient(120deg,#81519a,#553775)!important;border:1px solid #a276b7!important;box-shadow:0 9px 24px #0004!important}
+.wallet-qris-step{animation:hfQrisReveal .25s ease both}
+.wallet-qris-step .qris-img{border-radius:18px!important}
+.wallet-qris-note{padding:10px 13px;border:1px solid #4b3a55;border-radius:13px;background:#1a1420;color:#d3c3dc!important}
+.wallet-pro-benefits>div{background:linear-gradient(145deg,#1c1624,#14101a)!important;border-color:#403047!important}
+.wallet-pro-history .order-card{background:linear-gradient(145deg,#211927,#17121e)!important;border-color:#44334e!important;padding:14px!important}
+.showcase{border-color:#624a6d!important;background:linear-gradient(145deg,#241b2a,#151019 70%)!important}
+.showcase .badge-row{display:flex!important;align-items:center!important}
+.showcase .badge-row .badge-chip{max-width:100%;white-space:normal}
+.showcase .badge-row .badge-chip:nth-child(n+2){display:none!important}
+@keyframes hfQrisReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+ .global-chat-welcome{display:block!important}
+ .global-chat-live{margin-top:10px}
+ .global-chat-room{min-height:calc(100dvh - 225px);border-radius:18px!important}
+ .global-chat-room .messages{padding:13px 10px!important}
+ .global-chat-room-head{padding:11px 12px!important;min-height:65px!important}
+ .global-chat-secure{font-size:7px;padding:6px 7px}
+ .global-chat-composer-wrap .composer{padding:10px 9px 6px!important;gap:7px!important}
+ .global-chat-composer-wrap .composer textarea{font-size:13px!important}
+ .wallet-pro-hero{border-radius:19px!important}
+ .wallet-pro-grid{gap:12px}
+ .showcase{border-radius:20px!important}
+}
+@media(prefers-reduced-motion:reduce){.global-chat-room .msg,.wallet-qris-step{animation:none!important;scroll-behavior:auto!important}}
+
+</style>
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -1527,58 +1646,3 @@ if(configured){
 <!-- Removed separate Music FAB/module; dashboard Music Library preview remains. -->
 
 </body>
-</html><style id="hfzz-profile-redesign-v2">
-/* Profile showcase refresh — preserve HfzzGlobalChat original dark plum palette */
-.showcase{border-radius:26px!important;border:1px solid #57415e!important;background:linear-gradient(145deg,#241b2b,#151019 68%,#100c14)!important;overflow:hidden;box-shadow:0 22px 50px #0008,inset 0 1px #ffffff08!important}
-.showcase .profile-cover{height:clamp(175px,32vw,265px)!important;border:0!important;border-radius:0!important;background-color:#251b2a!important;position:relative!important;overflow:hidden!important}
-.showcase .profile-cover:before{content:"PROFILE  •  HFZZGLOBALCHAT";position:absolute;right:18px;top:17px;z-index:1;font-size:9px;letter-spacing:2px;color:#f1d9f5;background:#1b111d99;border:1px solid #9b6eaa55;padding:8px 11px;border-radius:999px;backdrop-filter:blur(8px)}
-.showcase .profile-cover:after{background:linear-gradient(180deg,#120b1600 35%,#160f1be8 100%)!important}
-.showcase-body{padding:0 25px 25px!important;position:relative}
-.showcase-avatar{width:112px!important;height:112px!important;margin-top:-58px!important;border:5px solid #211927!important;box-shadow:0 0 0 1px #765482,0 12px 30px #0009!important;background:linear-gradient(140deg,#633d70,#2b1b33)!important;position:relative!important;z-index:3!important;font-size:30px!important}
-.showcase-avatar:not(img){display:grid;place-items:center;color:#f7e9fa}
-.showcase-name{font-size:clamp(23px,4vw,31px)!important;line-height:1.2!important;letter-spacing:-.5px;margin:15px 0 7px!important;color:#fff!important;text-shadow:0 2px 12px #0005}
-.showcase-bio{max-width:650px!important;line-height:1.65!important;font-size:14px!important;color:#cbbbd1!important;margin-top:5px!important}
-.showcase .badge-row{margin-top:17px!important;gap:9px!important}
-.showcase .badge-chip{padding:8px 12px!important;background:linear-gradient(140deg,#38263e,#211827)!important;border-color:#62466f!important;box-shadow:0 4px 12px #0003!important;font-size:11px!important}
-.showcase-body>.shop-note{display:inline-flex!important;margin-top:17px!important;padding:9px 12px!important;border:1px solid #49364f!important;border-radius:12px!important;background:#170f1c!important;color:#bdaec5!important;letter-spacing:.2px}
-.owner-showcase{border-color:#c99a43!important}
-.owner-showcase .profile-cover:before{color:#ffe7a5;border-color:#b98b3955;background:#2a1c0c99}
-.owner-showcase .showcase-avatar{box-shadow:0 0 0 2px #b98b39,0 0 24px #ffcc5540!important}
-/* Profile editor card: clearer sections and touch-friendly controls */
-.page-content .panel:has(#saveProfile){padding:clamp(17px,4vw,27px)!important;border:1px solid #49364f!important;background:linear-gradient(145deg,#211927,#17111c 65%,#100c14)!important;border-radius:24px!important}
-.page-content .panel:has(#saveProfile) h3{font-size:20px!important;margin-bottom:7px!important}
-.page-content .panel:has(#saveProfile)>p:first-of-type{color:#bdaec5!important;font-size:13px!important;line-height:1.6!important;margin-bottom:21px!important}
-.page-content .panel:has(#saveProfile) .field{margin:17px 0!important}
-.page-content .panel:has(#saveProfile) .field label{display:block;font-size:12px!important;font-weight:700!important;color:#e7d8ec!important;margin-bottom:8px!important;letter-spacing:.3px}
-.page-content .panel:has(#saveProfile) input:not([type=file]),.page-content .panel:has(#saveProfile) textarea{width:100%;border:1px solid #49364f!important;background:#130e17!important;color:#f6edf9!important;border-radius:14px!important;padding:13px 14px!important;outline:none!important;transition:.2s!important}
-.page-content .panel:has(#saveProfile) input:focus,.page-content .panel:has(#saveProfile) textarea:focus{border-color:#9365a4!important;box-shadow:0 0 0 3px #9365a422!important}
-.page-content .panel:has(#saveProfile) textarea{min-height:100px;resize:vertical}
-.page-content .panel:has(#saveProfile) .edit-grid{gap:15px!important}
-.page-content .panel:has(#saveProfile) .file-pick{width:100%;border:1px dashed #6a4c75!important;background:#1a121e!important;color:#dfcce6!important;padding:12px!important;border-radius:14px!important}
-.page-content .panel:has(#saveProfile) .preview-image{max-height:190px;object-fit:cover;border-radius:16px!important;border:1px solid #49364f!important;margin-top:10px!important}
-.page-content .panel:has(#saveProfile) .badge-select-grid{display:flex;flex-wrap:wrap;gap:9px!important}
-.page-content .panel:has(#saveProfile) .badge-select-option{border:1px solid #49364f!important;background:#1b131f!important;padding:10px 13px!important;border-radius:13px!important;transition:.18s!important}
-.page-content .panel:has(#saveProfile) .badge-select-option:has(input:checked){border-color:#a06db0!important;background:#38243e!important;box-shadow:0 0 0 2px #a06db022!important}
-.page-content .panel:has(#saveProfile) small.shop-note{display:block;line-height:1.6;margin-top:10px!important}
-.page-content .panel:has(#saveProfile) #saveProfile{width:100%;min-height:49px;border-radius:15px!important;font-weight:800!important;letter-spacing:.3px;box-shadow:0 8px 22px #8a4c9b22!important;margin-top:5px}
-@media(max-width:560px){.showcase .profile-cover{height:165px!important}.showcase-body{padding:0 16px 19px!important}.showcase-avatar{width:94px!important;height:94px!important;margin-top:-49px!important}.showcase-name{font-size:24px!important}.showcase .profile-cover:before{right:10px;top:10px;font-size:8px;letter-spacing:1px;padding:7px 9px}.page-content .panel:has(#saveProfile){padding:16px!important}}
-
-/* HFZZ Global Chat interaction and Wallet visual refresh */
-.room-card{border:1px solid rgba(120,151,205,.25)!important;background:linear-gradient(155deg,#111e33 0%,#0b1423 72%)!important;box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important}
-.room-head{min-height:76px!important;padding:16px 20px!important;gap:14px!important;background:linear-gradient(105deg,rgba(38,68,112,.34),rgba(14,25,43,.35))!important}
-.room-head strong{font-size:14px!important;letter-spacing:.2px}.room-head small{font-size:11px!important;color:#9aaecb!important}
-.messages{gap:18px!important;scroll-behavior:smooth!important;overscroll-behavior:contain}
-.msg{animation:hfMsgIn .22s ease both}.msg .profile-avatar-button{cursor:pointer;transition:transform .18s,filter .18s}.msg .profile-avatar-button:hover{transform:scale(1.07);filter:brightness(1.15)}
-.bubble{line-height:1.55!important;overflow-wrap:anywhere;transition:border-color .18s,transform .18s}.msg:not(.mine) .bubble{border-top-left-radius:7px!important}.msg.mine .bubble{border-top-right-radius:7px!important}
-.composer{display:flex!important;align-items:flex-end!important;gap:10px!important;padding:14px 16px!important;background:rgba(7,14,26,.88)!important;border-top:1px solid rgba(112,145,196,.2)!important}
-.composer textarea{min-height:48px!important;max-height:130px!important;resize:vertical!important;line-height:1.45!important;padding:13px 15px!important;flex:1!important;min-width:0!important}
-.composer .send{flex:none!important;min-width:48px!important;min-height:48px!important;display:grid!important;place-items:center!important;font-size:19px!important;cursor:pointer!important;transition:transform .16s,filter .16s,opacity .16s!important;touch-action:manipulation}
-.composer .send:active,.primary-btn:active,.soft-btn:active{transform:scale(.97)!important}.composer .send:disabled{opacity:.42!important;filter:grayscale(.4)!important;cursor:not-allowed!important}
-.notice{padding:9px 12px 12px!important;line-height:1.5!important}.global-chat-lock{box-shadow:0 18px 50px #0004!important}
-@keyframes hfMsgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.wallet-pro-shell{width:100%;max-width:1120px;margin:0 auto}.wallet-pro-hero{position:relative;overflow:hidden;display:block!important;padding:25px 27px!important;min-height:190px;border:1px solid rgba(145,166,214,.28)!important;background:radial-gradient(ellipse at 88% 10%,rgba(111,131,255,.27),transparent 38%),linear-gradient(120deg,#142b49,#202044 65%,#27234a)!important;box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)!important}
-.wallet-pro-top,.wallet-pro-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.wallet-pro-kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#b7caff}.wallet-pro-status{display:flex;align-items:center;gap:7px;font-size:9px;letter-spacing:1px;color:#a7f0d2}.wallet-pro-status i{width:7px;height:7px;border-radius:50%;background:#5ce0a7;box-shadow:0 0 12px #5ce0a7}.wallet-pro-hero>.muted{margin-top:24px;color:#aab9d5!important;font-size:12px!important}.wallet-pro-hero .amount{font-size:clamp(29px,5vw,39px)!important;letter-spacing:-1.2px;color:#fff;margin:4px 0 14px}.wallet-pro-bottom{justify-content:flex-start;flex-wrap:wrap}.wallet-pro-bottom>span{font-size:10px;color:#b1bfd8;flex:1}.wallet-pro-bottom .soft-btn{min-height:38px}.wallet-pro-watermark{position:absolute;right:25px;bottom:-65px;font:900 230px/1 'Space Grotesk';color:#ffffff08;pointer-events:none}
-.wallet-pro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;margin-top:16px;align-items:start}.wallet-pro-panel,.wallet-pro-history{max-width:none!important;margin:0!important;padding:22px!important}.wallet-pro-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}.wallet-pro-heading h3{margin:0 0 4px!important;font-size:16px!important}.wallet-pro-heading p{margin:0!important;color:#91a0b8;font-size:11px!important}.wallet-pro-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #536d9d;border-radius:14px;background:linear-gradient(145deg,#243d65,#172743);font-size:21px;color:#d8e5ff;flex:none}.wallet-pro-deposit{padding:17px!important;border:1px solid rgba(112,143,193,.23)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(17,31,51,.95),rgba(10,19,32,.95))!important}.wallet-step-label{display:flex;align-items:center;gap:10px;margin:2px 0 16px}.wallet-step-label>span{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#243d63;color:#bcd0ff;font-size:11px;font-weight:900}.wallet-step-label b{display:block;font-size:12px}.wallet-step-label small{display:block;color:#8496b2;font-size:10px;margin-top:3px}.wallet-field-label{display:block;margin:0 0 7px;color:#b8c7dd;font-size:11px;font-weight:700}.wallet-amount-wrap{display:flex;align-items:center;gap:8px;border:1px solid #344d70;border-radius:14px;padding:0 13px;background:#081321}.wallet-amount-wrap>span{font-size:14px;font-weight:800;color:#91a9d2}.wallet-amount-wrap input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:14px 0!important;color:#fff!important;font-size:16px!important;font-weight:800}.wallet-next-btn{width:100%;min-height:47px;margin-top:13px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:manipulation}.wallet-next-btn span{font-size:17px}.wallet-next-btn:disabled{opacity:.65;cursor:default}.wallet-qris-step{margin-top:21px;padding-top:18px;border-top:1px solid rgba(113,142,184,.2)}.wallet-qris-step[hidden]{display:none!important}.wallet-qris-step .qris-img{width:min(100%,310px);padding:8px;background:#fff;border:1px solid #dbe4f1;box-shadow:0 12px 35px #0005}.wallet-qris-note{max-width:420px;margin:10px auto 20px;text-align:center;color:#aab9d0;font-size:10px;line-height:1.55}.wallet-proof-label{margin-top:8px}.wallet-pro-benefits{margin-top:15px!important;gap:8px!important}.wallet-pro-benefits>div{border-radius:14px!important;padding:12px!important}.wallet-pro-history{min-height:180px}.wallet-pro-history .order-card{border-radius:13px!important}
-@media(max-width:850px){.wallet-pro-grid{grid-template-columns:1fr}.wallet-pro-hero{padding:20px!important}.wallet-pro-watermark{font-size:170px;right:5px}.wallet-pro-panel,.wallet-pro-history{padding:16px!important}}
-@media(max-width:560px){.room-head{min-height:64px!important;padding:12px!important}.messages{padding:14px 10px!important;gap:14px!important}.composer{gap:7px!important;padding:9px!important}.composer textarea{min-height:44px!important;padding:11px!important}.composer .send{min-width:44px!important;min-height:44px!important}.wallet-pro-hero{min-height:175px;padding:17px!important}.wallet-pro-hero>.muted{margin-top:18px}.wallet-pro-bottom{align-items:flex-start}.wallet-pro-bottom>span{flex-basis:100%}.wallet-pro-bottom .soft-btn{width:100%}.wallet-pro-deposit{padding:13px!important}.wallet-pro-status{font-size:8px}.wallet-pro-benefits{grid-template-columns:1fr!important}}
-</style>
