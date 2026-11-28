@@ -781,14 +781,15 @@ body.hf-video-immersive .hf-social-nav{display:grid!important;visibility:visible
 /* TikTok-like creator rail: avatar, follow control, then Like. */
 body.hf-video-immersive #hfVideoFeed .hf-video-post-head{display:none!important}
 body.hf-video-immersive .hf-video-actions{gap:12px!important}
-body.hf-video-immersive .hf-video-creator{width:58px;display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:2px}
-body.hf-video-immersive .hf-video-creator-avatar{width:50px;height:50px;border:2px solid #fff;border-radius:50%;overflow:hidden;padding:0;background:#33243e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 1px 5px #0009}
-body.hf-video-immersive .hf-video-creator-avatar img{width:100%;height:100%;object-fit:cover}
-body.hf-video-immersive .hf-video-follow-mini{margin-top:-9px;position:relative;z-index:2;min-width:22px;height:19px;padding:0 5px;border:1px solid #fff;border-radius:10px;background:#fe2c55;color:#fff;font-size:12px;font-weight:900;line-height:16px}
+body.hf-video-immersive .hf-video-creator{position:relative;width:52px;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;margin:0 0 2px}
+body.hf-video-immersive .hf-video-creator-avatar{position:relative;width:48px;height:48px;min-width:48px;min-height:48px;border:2px solid #fff;border-radius:50%!important;overflow:hidden;padding:0;margin:0;background:#33243e;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1;box-shadow:0 1px 5px #0009;aspect-ratio:1/1}
+body.hf-video-immersive .hf-video-creator-avatar img{display:block;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;border-radius:50%!important}
+body.hf-video-immersive .hf-video-follow-mini{position:absolute;z-index:3;left:50%;bottom:0;transform:translate(-50%,0);width:21px;min-width:21px;height:21px;min-height:21px;padding:0;border:1.5px solid #fff;border-radius:50%;background:#fe2c55;color:#fff;font-size:16px;font-weight:900;line-height:18px;text-align:center;display:grid;place-items:center;box-shadow:0 1px 4px #0008}
 body.hf-video-immersive .hf-video-follow-mini.following{background:#777}
+body.hf-video-immersive .hf-video-follow-mini:focus-visible,body.hf-video-immersive .hf-video-creator-avatar:focus-visible{outline:2px solid #fff;outline-offset:3px}
 body.hf-video-immersive .hf-video-overlay-caption .hf-video-creator-name{display:block;margin-bottom:5px;color:#fff;font-size:14px;font-weight:800;pointer-events:auto;text-decoration:none}
 body.hf-video-immersive .hf-video-overlay-caption .hf-video-title{display:block;font-size:14px}
-@media(max-width:600px){body.hf-video-immersive .hf-video-creator-avatar{width:46px;height:46px}}
+@media(max-width:600px){body.hf-video-immersive .hf-video-creator{width:50px;height:56px}body.hf-video-immersive .hf-video-creator-avatar{width:46px;height:46px;min-width:46px;min-height:46px}body.hf-video-immersive .hf-video-follow-mini{bottom:0}}
 </style>
 
 </head>
