@@ -17,7 +17,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 2. Setup Java 17
+      # 2. Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -27,45 +27,37 @@ jobs:
       # 3. Setup Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
 
       # 4. Setup Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      # 5. Cari dan ekstrak ZIP proyek Android
+      # 5. Extract Android Project
       - name: Extract Android Project
         shell: bash
         run: |
           set -e
 
-          echo "================================"
-          echo "MENCARI FILE ZIP"
-          echo "================================"
+          echo "Mencari ZIP proyek Android..."
 
-          ZIP_FILE=$(find . -type f -iname "*.zip" \
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname "*.zip" \
             ! -path "./.git/*" \
             ! -path "./android-project/*" | head -n 1)
 
           if [ -z "$ZIP_FILE" ]; then
             echo "ERROR: File ZIP tidak ditemukan!"
-            echo "Daftar file repository:"
-            find . -maxdepth 5 -type f
+            find . -maxdepth 4 -type f
             exit 1
           fi
 
           echo "ZIP ditemukan: $ZIP_FILE"
 
           mkdir -p android-project
-
-          echo "================================"
-          echo "EKSTRAKSI PROYEK"
-          echo "================================"
-
           unzip -o "$ZIP_FILE" -d android-project
 
-          echo "================================"
-          echo "MENCARI FILE GRADLE"
-          echo "================================"
+          echo "Mencari settings.gradle..."
 
           SETTINGS_FILE=$(find android-project \
             \( -name settings.gradle -o -name settings.gradle.kts \) \
@@ -73,7 +65,6 @@ jobs:
 
           if [ -z "$SETTINGS_FILE" ]; then
             echo "ERROR: settings.gradle tidak ditemukan!"
-            echo "Isi hasil ekstraksi:"
             find android-project -maxdepth 5 -type f
             exit 1
           fi
@@ -84,37 +75,63 @@ jobs:
 
           echo "Proyek ditemukan: $PROJECT_DIR"
 
-      # 6. Periksa struktur proyek
+      # 6. Validate Project
       - name: Validate Android Project
         shell: bash
         run: |
           set -e
-
-          echo "Memeriksa struktur proyek..."
-
-          if [ ! -f "$PROJECT_DIR/build.gradle" ] && \
-             [ ! -f "$PROJECT_DIR/build.gradle.kts" ]; then
-            echo "ERROR: File build.gradle tidak ditemukan!"
-            exit 1
-          fi
 
           if [ ! -d "$PROJECT_DIR/app" ]; then
             echo "ERROR: Folder app tidak ditemukan!"
             exit 1
           fi
 
+          if [ ! -f "$PROJECT_DIR/build.gradle" ] && \
+             [ ! -f "$PROJECT_DIR/build.gradle.kts" ]; then
+            echo "ERROR: Build Gradle utama tidak ditemukan!"
+            exit 1
+          fi
+
           echo "Struktur proyek valid."
 
-      # 7. Build APK
+      # 7. Build APK dan tampilkan diagnostik
       - name: Build Debug APK
         shell: bash
         run: |
-          set -o pipefail
+          set +e
+
+          echo "======================================"
+          echo "MEMULAI BUILD HFZZGLOBALCHAT"
+          echo "======================================"
 
           gradle -p "$PROJECT_DIR" \
             assembleDebug \
             --stacktrace \
-            --info 2>&1 | tee build.log
+            --info \
+            --console=plain > build.log 2>&1
+
+          BUILD_STATUS=$?
+
+          echo ""
+          echo "======================================"
+          echo "DIAGNOSTIK ERROR"
+          echo "======================================"
+
+          grep -inE \
+            '(^e:|error:|What went wrong|Unresolved reference|CompilationErrorException|Could not resolve|Could not find|failed)' \
+            build.log | head -80 || true
+
+          echo ""
+          echo "======================================"
+          echo "20 BARIS TERAKHIR LOG"
+          echo "======================================"
+
+          tail -n 20 build.log
+
+          echo ""
+          echo "BUILD EXIT CODE: $BUILD_STATUS"
+
+          exit $BUILD_STATUS
 
       # 8. Upload APK
       - name: Upload APK
