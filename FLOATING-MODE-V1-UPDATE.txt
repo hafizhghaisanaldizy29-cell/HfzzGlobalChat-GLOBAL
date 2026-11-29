@@ -1,0 +1,20 @@
+HFZZGLOBALCHAT — FLOATING MODE V1
+
+Implemented in index.html:
+- Added Floating Mode item to the existing sidebar navigation.
+- Added a Floating Mode settings page with ON/OFF toggle and visible status.
+- Added Open Floating and Preview Window actions.
+- Added draggable HFZZ FLOATING mini-window.
+- Added minimize and close controls.
+- Added Google search input and category shortcuts (Study, Tech, Coding, Explore).
+- Floating enabled state is stored locally in the browser using localStorage.
+- Floating window is a website/WebView in-page window, not an Android system overlay.
+
+No Firebase configuration, authentication flow, Firestore collections, or existing page renderers were intentionally changed.
+
+Validation performed:
+- JavaScript module syntax checked with Node.js --check.
+- Project ZIP rebuilt with original assets and project files.
+
+Note:
+- This is a source-level integration. A live Firebase login/chat regression test and Android APK overlay test have not been performed.
