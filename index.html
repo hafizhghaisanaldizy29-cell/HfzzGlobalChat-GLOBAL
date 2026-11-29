@@ -16,6 +16,7 @@
 .login-hero-video{width:100%;height:220px;display:block;object-fit:cover;border-radius:18px;margin:0 auto 22px;background:#08060b;pointer-events:none;user-select:none;-webkit-user-select:none}
 .login-hero-video::-webkit-media-controls{display:none!important}
 .login-hero-video::-webkit-media-controls-enclosure{display:none!important}
+.login-hero-video.video-fallback{object-fit:contain;background:#08060b url("assets/dashboard-poster.jpg") center/cover no-repeat}
 @media(max-width:520px){.login-card{padding:24px}.login-hero-video{height:205px;border-radius:15px}}
 
 .app{height:100vh;min-height:620px;display:grid;grid-template-columns:260px minmax(0,1fr)}.sidebar{background:#0b1423;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;min-height:0}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 25px}.brand .brand-icon{width:39px;height:39px;border-radius:13px;margin:0;font-size:17px}.brand strong{font:700 17px "Space Grotesk"}.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:1.8px;margin-top:2px}.nav-label{font-size:10px;color:#65748e;letter-spacing:1.5px;font-weight:800;padding:12px 12px 8px}.nav-btn{width:100%;border:0;background:transparent;color:#9ba9c1;padding:12px;border-radius:12px;text-align:left;display:flex;align-items:center;gap:12px;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#1a2a45;color:white}.nav-btn.active{box-shadow:inset 3px 0 var(--blue)}.nav-btn .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto}.user-mini{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:15px;background:#101b2d}.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#4d7cff,#6254eb);display:grid;place-items:center;font-weight:800;color:white;flex:none}.user-mini .user-meta{min-width:0;flex:1}.user-mini strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.user-mini small{color:var(--green);font-size:11px}
@@ -870,7 +871,7 @@ body.hf-video-immersive #hfVideoFeed .hf-video-follow-mini.following{display:non
 <section id="loginView" class="login-wrap">
  <div class="login-card">
   <h1 class="login-brand-title">HfzzGlobalChat</h1>
-  <video id="loginHeroVideo" class="login-hero-video" autoplay muted loop playsinline preload="auto" fetchpriority="high" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Video animasi HfzzGlobalChat">
+  <video id="loginHeroVideo" class="login-hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/dashboard-poster.jpg" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Video animasi HfzzGlobalChat">
    <source src="assets/dashboard-video.mp4" type="video/mp4">
   </video>
   <div class="auth-tabs"><button class="auth-tab active" id="showLogin" type="button">Login</button><button class="auth-tab" id="showRegister" type="button">Daftar</button></div>
@@ -1741,7 +1742,7 @@ function hfEventSound(kind){
 }
 function hfDurationMs(value,unit){const n=Math.max(1,Number(value)||1);return n*({minutes:60000,hours:3600000,days:86400000}[unit]||60000)}
 
-function hfEventOverlay(_unusedTitle,body,kind='owner',until=null){let el=document.getElementById('hfEventOverlay');if(!el){el=document.createElement('div');el.id='hfEventOverlay';el.style.cssText='position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:#030712e8;backdrop-filter:blur(12px)'};document.body.appendChild(el)}el.innerHTML=`<div style="width:min(560px,100%);padding:30px 26px;border:1px solid ${kind==='vote'?'#7c8cff':'#e4bd58'};border-radius:26px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,${kind==='vote'?'#6477ff44':'#e4bd5844'},transparent 55%),linear-gradient(145deg,#19162b,#101b31);box-shadow:0 0 55px ${kind==='vote'?'#687bff77':'#f4c75b77'};animation:hfEventPop .5s cubic-bezier(.2,1.4,.4,1)"><div style="font-size:52px;filter:drop-shadow(0 0 16px ${kind==='vote'?'#8da0ff':'#ffe08a'})">${kind==='vote'?'🗳️':'👑'}</div><div style="font-size:11px;letter-spacing:3px;color:#ffe49b;font-weight:900;margin:10px 0 16px">${kind==='vote'?'COMMUNITY VOTE IS LIVE':'OWNER EVENT IS LIVE'}</div><p style="white-space:pre-wrap;color:#f4f5ff;font-size:18px;font-weight:700;line-height:1.65;margin:0">${esc(body)}</p><button id="hfEventDismiss" style="margin-top:22px;border:0;border-radius:14px;padding:12px 25px;background:linear-gradient(100deg,#8a65ff,#416be9);color:white;font-weight:900">MENGERTI</button></div>`;el.style.display='grid';el.querySelector('#hfEventDismiss').onclick=()=>el.style.display='none';hfEventSound(kind);if(until){const ms=until instanceof Date?until.getTime():Number(until);if(ms>Date.now())setTimeout(()=>{if(el.style.display==='grid')el.style.display='none'},Math.min(ms-Date.now(),2147480000))}}
+function hfEventOverlay(_unusedTitle,body,kind='owner',until=null){let el=document.getElementById('hfEventOverlay');if(!el){el=document.createElement('div');el.id='hfEventOverlay';el.style.cssText='position:fixed;inset:0;z-index:100000;display:none;place-items:center;padding:20px;background:#030712e8;backdrop-filter:blur(12px)';document.body.appendChild(el);}el.innerHTML=`<div style="width:min(560px,100%);padding:30px 26px;border:1px solid ${kind==='vote'?'#7c8cff':'#e4bd58'};border-radius:26px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,${kind==='vote'?'#6477ff44':'#e4bd5844'},transparent 55%),linear-gradient(145deg,#19162b,#101b31);box-shadow:0 0 55px ${kind==='vote'?'#687bff77':'#f4c75b77'};animation:hfEventPop .5s cubic-bezier(.2,1.4,.4,1)"><div style="font-size:52px;filter:drop-shadow(0 0 16px ${kind==='vote'?'#8da0ff':'#ffe08a'})">${kind==='vote'?'🗳️':'👑'}</div><div style="font-size:11px;letter-spacing:3px;color:#ffe49b;font-weight:900;margin:10px 0 16px">${kind==='vote'?'COMMUNITY VOTE IS LIVE':'OWNER EVENT IS LIVE'}</div><p style="white-space:pre-wrap;color:#f4f5ff;font-size:18px;font-weight:700;line-height:1.65;margin:0">${esc(body)}</p><button id="hfEventDismiss" style="margin-top:22px;border:0;border-radius:14px;padding:12px 25px;background:linear-gradient(100deg,#8a65ff,#416be9);color:white;font-weight:900">MENGERTI</button></div>`;el.style.display='grid';el.querySelector('#hfEventDismiss').onclick=()=>el.style.display='none';hfEventSound(kind);if(until){const ms=until instanceof Date?until.getTime():Number(until);if(ms>Date.now())setTimeout(()=>{if(el.style.display==='grid')el.style.display='none'},Math.min(ms-Date.now(),2147480000))}}
 function voteRemaining(v){const end=v.endsAt?.toDate?v.endsAt.toDate().getTime():new Date(v.endsAt||0).getTime();const n=Math.max(0,end-Date.now()),m=Math.floor(n/60000),sec=Math.floor(n%60000/1000);return {n,text:`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`}}
 function startOwnerVotes(){if(unsubOwnerVotes)return;unsubOwnerVotes=onSnapshot(query(collection(db,'ownerVotes'),limit(30)),snap=>{const prev=new Set(activeVoteRows.map(x=>x.id));activeVoteRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));const newest=activeVoteRows.find(v=>!prev.has(v.id)&&v.createdBy!==currentUser?.uid&&voteRemaining(v).n>0);if(newest)hfEventOverlay('VOTE DIMULAI',newest.question||'Owner memulai vote','vote',newest.endsAt?.toDate?.()||newest.endsAt);renderActiveOwnerVote();},e=>console.warn('Owner votes:',e.message))}
 function renderActiveOwnerVote(){let host=document.getElementById('hfActiveVote');if(!host){host=document.createElement('div');host.id='hfActiveVote';const banner=document.getElementById('globalAnnouncement');(banner?.parentNode||document.body).insertBefore(host,banner?.nextSibling||null)}const v=activeVoteRows.find(x=>voteRemaining(x).n>0);if(!v){host.innerHTML='';return}const remaining=voteRemaining(v),opts=Array.isArray(v.options)?v.options:[];host.innerHTML=`<section style="margin:10px 14px;padding:16px;border:1px solid #747cff;border-radius:17px;background:linear-gradient(110deg,#171b3b,#112b43);color:white"><div style="display:flex;justify-content:space-between;gap:8px"><b>🗳️ COMMUNITY VOTE</b><b id="hfVoteClock" style="color:#ffe08a">Ends: ${remaining.text}</b></div><h3 style="margin:10px 0">${esc(v.question||'Vote')}</h3><div style="display:grid;gap:8px">${opts.map((o,i)=>`<button data-hf-vote="${i}" style="padding:11px;border:1px solid #596ba4;border-radius:11px;background:#172846;color:white;text-align:left">${esc(o)} <small>· ${Number(v.counts?.[i]||0)} vote</small></button>`).join('')}</div><small style="display:block;margin-top:8px;color:#aab8d4">Vote berakhir otomatis saat waktu habis.</small></section>`;host.querySelectorAll('[data-hf-vote]').forEach(b=>b.onclick=()=>castOwnerVote(v,b.dataset.hfVote));clearInterval(window.hfVoteTicker);window.hfVoteTicker=setInterval(()=>{const r=voteRemaining(v);const clock=document.getElementById('hfVoteClock');if(clock)clock.textContent='Ends: '+r.text;if(!r.n){clearInterval(window.hfVoteTicker);renderActiveOwnerVote();hfEventSound('end')}},1000)}
@@ -1886,6 +1887,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".login-hero-video,#welcomeIntroVideo").forEach(v=>{try{v.preload="auto";v.load()}catch(_){}});
 });
 let authMode="login";
+let authStateInitialized=false;
 let introShownForUid="";
 function playWelcomeIntro(uid){
  if(!uid||introShownForUid===uid)return Promise.resolve();
@@ -1931,9 +1933,24 @@ async function requireLoginPin(userData,uid,setup=false){
   });
 }
 
-function setAuthMode(mode){authMode=mode;const registering=mode==="register";$("showLogin").classList.toggle("active",!registering);$("showRegister").classList.toggle("active",registering);$("nameField").classList.toggle("hidden",!registering);$("authSubmit").textContent=registering?"Buat akun":"Login ke akun";$("authPassword").autocomplete=registering?"new-password":"current-password";$("loginError").textContent=""}
-$("showLogin").addEventListener("click",()=>setAuthMode("login"));
-$("showRegister").addEventListener("click",()=>setAuthMode("register"));
+function setAuthMode(mode){
+  const registering=mode==="register";
+  authMode=registering?"register":"login";
+  const loginTab=$("showLogin"),registerTab=$("showRegister"),nameField=$("nameField"),submit=$("authSubmit"),passwordField=$("authPassword"),error=$("loginError");
+  if(loginTab){loginTab.classList.toggle("active",!registering);loginTab.setAttribute("aria-pressed",String(!registering));}
+  if(registerTab){registerTab.classList.toggle("active",registering);registerTab.setAttribute("aria-pressed",String(registering));}
+  if(nameField)nameField.classList.toggle("hidden",!registering);
+  if(submit){submit.textContent=registering?"Buat akun":"Login ke akun";submit.disabled=false;}
+  if(passwordField)passwordField.autocomplete=registering?"new-password":"current-password";
+  if(error){error.textContent="";error.style.color="#ff9292";}
+}
+// Event delegation keeps both tabs responsive even if the form is re-rendered.
+document.addEventListener("click",e=>{
+  const tab=e.target.closest("#showLogin, #showRegister");
+  if(!tab)return;
+  e.preventDefault();e.stopPropagation();
+  setAuthMode(tab.id==="showRegister"?"register":"login");
+});
 function authErrorMessage(code){const messages={"auth/email-already-in-use":"Email ini sudah terdaftar. Silakan login.","auth/invalid-email":"Format email tidak valid.","auth/weak-password":"Password terlalu lemah. Gunakan minimal 6 karakter.","auth/user-not-found":"Akun tidak ditemukan. Silakan daftar terlebih dahulu.","auth/wrong-password":"Password salah.","auth/invalid-credential":"Email atau password salah.","auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa saat.","auth/network-request-failed":"Koneksi internet bermasalah.","auth/operation-not-allowed":"Login Email/Password belum diaktifkan di Firebase Authentication."};return messages[code]||("Gagal memproses akun: "+code)}
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -1972,6 +1989,8 @@ if(configured){
   db=getFirestore(app);
 
   onAuthStateChanged(auth,async user=>{
+    const isInitialAuthState=!authStateInitialized;
+    authStateInitialized=true;
     if(!user){
       stopMyPresence();
       currentUser=null;
@@ -1983,11 +2002,12 @@ if(configured){
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
       appView.classList.add("hidden");document.body.classList.remove("hf-authenticated");
       loginView.classList.remove("hidden");
-      // Kembali ke form Login standar setiap kali sesi berakhir.
-      setAuthMode("login");
-      const authErr=$("loginError");if(authErr)authErr.textContent="";
+      // Pada pemeriksaan Firebase pertama, pertahankan tab yang dipilih pengguna.
+      // Reset ke Login hanya setelah sesi yang sudah aktif benar-benar berakhir.
+      if(!isInitialAuthState)setAuthMode("login");
+      const authErr=$("loginError");if(authErr&&!pendingLoginNotice)authErr.textContent="";
       if(pendingLoginNotice)showLoginBanNotice();
-      const submit=$("authSubmit");if(submit){submit.disabled=false;submit.textContent="Login ke akun";}
+      const submit=$("authSubmit");if(submit){submit.disabled=false;submit.textContent=authMode==="register"?"Buat akun":"Login ke akun";}
       return;
     }
 
