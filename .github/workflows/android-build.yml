@@ -1,1 +1,56 @@
+name: HfzzGlobalChat APK Build
 
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'HfzzGlobalChat-ANDROID-STUDIO-FLOATING-V2.4-COMPAT.zip'
+      - '.github/workflows/android-build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract Android Project
+        run: |
+          mkdir android-project
+          unzip -q HfzzGlobalChat-ANDROID-STUDIO-FLOATING-V2.4-COMPAT.zip -d android-project
+          find android-project -name settings.gradle -o -name settings.gradle.kts
+
+      - name: Build Debug APK
+        run: |
+          PROJECT_DIR=$(dirname "$(find android-project -name settings.gradle -o -name settings.gradle.kts | head -n 1)")
+          gradle -p "$PROJECT_DIR" assembleDebug --stacktrace --info 2>&1 | tee build.log
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HfzzGlobalChat-APK
+          path: android-project/**/build/outputs/apk/debug/*.apk
+
+      - name: Upload Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HfzzGlobalChat-Build-Log
+          path: build.log
+          if-no-files-found: ignore
