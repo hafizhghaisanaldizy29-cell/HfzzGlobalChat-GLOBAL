@@ -4,58 +4,68 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'HfzzGlobalChat-ANDROID-STUDIO-FLOATING-V2.4-COMPAT.zip'
+      - '**.zip'
       - '.github/workflows/android-build.yml'
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build HfzzGlobalChat APK
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Mengambil source code dari repository
+      # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 2. Mengatur Java 17
+      # 2. Setup Java 17
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      # 3. Mengatur Gradle
+      # 3. Setup Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # 4. Mengatur Android SDK
+      # 4. Setup Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      # 5. Mengekstrak proyek Android
+      # 5. Cari dan ekstrak ZIP proyek Android
       - name: Extract Android Project
         shell: bash
         run: |
           set -e
 
-          ZIP_FILE="HfzzGlobalChat-ANDROID-STUDIO-FLOATING-V2.4-COMPAT.zip"
+          echo "================================"
+          echo "MENCARI FILE ZIP"
+          echo "================================"
 
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: File proyek tidak ditemukan: $ZIP_FILE"
+          ZIP_FILE=$(find . -type f -iname "*.zip" \
+            ! -path "./.git/*" \
+            ! -path "./android-project/*" | head -n 1)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: File ZIP tidak ditemukan!"
+            echo "Daftar file repository:"
+            find . -maxdepth 5 -type f
             exit 1
           fi
 
+          echo "ZIP ditemukan: $ZIP_FILE"
+
           mkdir -p android-project
-          unzip -q "$ZIP_FILE" -d android-project
 
-          echo "Isi folder proyek:"
-          find android-project -maxdepth 4 -type f | head -100
+          echo "================================"
+          echo "EKSTRAKSI PROYEK"
+          echo "================================"
 
-      # 6. Menentukan folder proyek Gradle
-      - name: Find Android Project
-        shell: bash
-        run: |
-          set -e
+          unzip -o "$ZIP_FILE" -d android-project
+
+          echo "================================"
+          echo "MENCARI FILE GRADLE"
+          echo "================================"
 
           SETTINGS_FILE=$(find android-project \
             \( -name settings.gradle -o -name settings.gradle.kts \) \
@@ -63,6 +73,8 @@ jobs:
 
           if [ -z "$SETTINGS_FILE" ]; then
             echo "ERROR: settings.gradle tidak ditemukan!"
+            echo "Isi hasil ekstraksi:"
+            find android-project -maxdepth 5 -type f
             exit 1
           fi
 
@@ -70,9 +82,30 @@ jobs:
 
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
-          echo "Proyek ditemukan di: $PROJECT_DIR"
+          echo "Proyek ditemukan: $PROJECT_DIR"
 
-      # 7. Build APK Debug
+      # 6. Periksa struktur proyek
+      - name: Validate Android Project
+        shell: bash
+        run: |
+          set -e
+
+          echo "Memeriksa struktur proyek..."
+
+          if [ ! -f "$PROJECT_DIR/build.gradle" ] && \
+             [ ! -f "$PROJECT_DIR/build.gradle.kts" ]; then
+            echo "ERROR: File build.gradle tidak ditemukan!"
+            exit 1
+          fi
+
+          if [ ! -d "$PROJECT_DIR/app" ]; then
+            echo "ERROR: Folder app tidak ditemukan!"
+            exit 1
+          fi
+
+          echo "Struktur proyek valid."
+
+      # 7. Build APK
       - name: Build Debug APK
         shell: bash
         run: |
@@ -92,7 +125,7 @@ jobs:
           path: android-project/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      # 9. Upload log jika build gagal atau berhasil
+      # 9. Upload log build
       - name: Upload Build Log
         if: always()
         uses: actions/upload-artifact@v4
