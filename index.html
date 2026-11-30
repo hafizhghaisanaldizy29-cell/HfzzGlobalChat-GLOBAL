@@ -1155,8 +1155,8 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
   </video>
   <button class="auth-tab sr-only" id="showLogin" type="button" aria-pressed="true">Login</button>
   <form id="authForm" autocomplete="on">
-   <div class="auth-field hidden" id="nameField" style="display:none!important" aria-hidden="true"><label for="authName">Username</label><input id="authName" type="text" maxlength="40" minlength="2" placeholder="Buat username" autocomplete="username" disabled></div>
-   <div class="auth-field" id="usernameLoginField"><label for="authUsername">Username</label><div class="auth-input-shell"><span class="auth-input-icon" aria-hidden="true">@</span><input id="authUsername" type="text" required maxlength="40" minlength="2" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div><input id="authEmail" type="hidden" value="">
+   <div class="auth-field hidden" id="nameField" style="display:none!important" aria-hidden="true"><label for="authName">Username</label><input id="authName" type="text" maxlength="40" minlength="2" placeholder="Nama yang ditampilkan" autocomplete="nickname" disabled></div>
+   <div class="auth-field"><label for="authEmail">Email</label><div class="auth-input-shell"><span class="auth-input-icon" aria-hidden="true">✉</span><input id="authEmail" type="email" required maxlength="120" placeholder="Email" autocomplete="email" autocapitalize="none" spellcheck="false"></div></div>
    <div class="auth-field"><label for="authPassword">Password</label><div class="auth-input-shell"><span class="auth-input-icon password-lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></span><input id="authPassword" type="password" required minlength="6" placeholder="Password" autocomplete="current-password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Tampilkan password"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg></button></div></div>
    <label class="remember-row"><span>Simpan login</span><input id="rememberLogin" type="checkbox"><i aria-hidden="true"></i></label>
    <button class="primary-btn auth-submit" id="authSubmit" type="submit">Login <span aria-hidden="true">→</span></button>
@@ -2286,7 +2286,6 @@ function setAuthMode(mode){
   if(registerTab){registerTab.classList.toggle("active",registering);registerTab.setAttribute("aria-pressed",String(registering));}
   if(nameField){
     nameField.classList.toggle("hidden",!registering);
-  const usernameLoginField=$("usernameLoginField");if(usernameLoginField)usernameLoginField.classList.toggle("hidden",registering);
     // Paksa sembunyikan field saat Login; aturan CSS #authForm .auth-field
     // sebelumnya memakai display:block!important sehingga mengalahkan .hidden.
     nameField.style.setProperty("display",registering?"block":"none","important");
@@ -2318,34 +2317,36 @@ function authErrorMessage(code){const messages={"auth/email-already-in-use":"Ema
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const errorBox=$("loginError"),submit=$("authSubmit");
-  const usernameInput=authMode==="register"?$("authName"):$("authUsername");
-  const username=(usernameInput?.value||"").trim().replace(/^@/,"").toLowerCase();
-  const name=( $("authName")?.value || "" ).trim();
-  const password=$("authPassword").value;
+  const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim(),username=name.replace(/^@/,"").toLowerCase();
+  if($("rememberLogin")?.checked){localStorage.setItem("fzhRememberEmail",email)}else{localStorage.removeItem("fzhRememberEmail")}
   errorBox.textContent="";errorBox.style.color="#ff9292";
-  if(!configured||!auth){errorBox.textContent="Layanan akun belum siap. Coba lagi.";return;}
-  if(!/^[a-z0-9._]{3,24}$/.test(username)){errorBox.textContent="Username 3–24 karakter: huruf kecil, angka, titik, atau garis bawah.";return;}
+  if(!configured){errorBox.textContent="Firebase belum dikonfigurasi. Hubungi OWNER.";return;}
+  if(!auth){errorBox.textContent="Firebase Authentication belum siap. Refresh halaman dan coba lagi.";return;}
+  if(authMode==="register"&&name.length<2){errorBox.textContent="Username minimal 2 karakter.";return;}
+  if(!email){errorBox.textContent="Email wajib diisi.";return;}
   if(password.length<6){errorBox.textContent="Password minimal 6 karakter.";return;}
   submit.disabled=true;
-  submit.innerHTML=authMode==="register"?'Membuat akun<span class="server-loading-dots"><i>.</i><i>.</i><i>.</i></span>':'Menghubungkan Ke Server<span class="server-loading-dots" aria-label="sedang memuat"><i>.</i><i>.</i><i>.</i></span>';
+  if(authMode==="register"){
+    submit.textContent="Membuat akun…";
+  }else{
+    submit.innerHTML='Menghubungkan Ke Server<span class="server-loading-dots" aria-label="sedang memuat"><i>.</i><i>.</i><i>.</i></span>';
+  }
   try{
-    const functions=getFunctions(app,"us-central1");
     if(authMode==="register"){
-      const createAccount=httpsCallable(functions,"registerUsernameAccount");
-      const result=await createAccount({username,password,displayName:name||username});
-      await (await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")).signInWithCustomToken(auth,result.data.customToken);
+      const credential=await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(credential.user,{displayName:name});
+      try{await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,email,displayName:name,username,photoURL:"",bio:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),walletBalance:0},{merge:true});}
+      catch(profileErr){console.warn("Profil awal belum tersimpan:",profileErr);errorBox.textContent="Akun berhasil dibuat, tetapi profil Firestore belum tersimpan. Login tetap dilanjutkan.";}
       pendingPinSetup=true;
     }else{
-      const loginAccount=httpsCallable(functions,"loginWithUsername");
-      const result=await loginAccount({username,password});
-      await (await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js")).signInWithCustomToken(auth,result.data.customToken);
-      errorBox.textContent="Login berhasil. Menyiapkan akun…";errorBox.style.color="#c9b7ff";
+      errorBox.textContent="Login sedang diproses…";errorBox.style.color="#c9b7ff";
+      await signInWithEmailAndPassword(auth,email,password);
+      errorBox.textContent="Password benar. Menyiapkan verifikasi PIN…";
     }
   }catch(err){
-    console.error("Username auth error",err);
-    const code=err?.code||"";
-    const messages={"functions/already-exists":"Username sudah digunakan.","functions/not-found":"Username atau password salah.","functions/unauthenticated":"Username atau password salah.","functions/invalid-argument":err?.message||"Data akun tidak valid.","functions/resource-exhausted":"Terlalu banyak percobaan. Coba lagi nanti.","functions/internal":"Server autentikasi mengalami kesalahan. Owner perlu memastikan Cloud Functions sudah di-deploy dan secret FIREBASE_WEB_API_KEY sudah diatur.","functions/failed-precondition":err?.message||"Konfigurasi Firebase belum lengkap."};
-    errorBox.textContent=messages[code]||err?.message||"Gagal memproses akun. Periksa koneksi dan konfigurasi server.";
+    console.error("Login/Register error",err);
+    errorBox.style.color="#ff9292";
+    errorBox.textContent=authErrorMessage(err?.code||err?.message||"unknown-error");
   }finally{
     submit.disabled=false;submit.textContent=authMode==="register"?"Buat akun":"Login ke akun";
   }
