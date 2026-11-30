@@ -1046,6 +1046,17 @@ body.hf-video-immersive #hfVideoFeed .hf-video-follow-mini.following{display:non
 }
 </style>
 
+
+<style id="fzh-auth-screen-visibility-fix">
+/* Keep the application shell completely hidden until authentication succeeds.
+   Some later theme rules set .app { display:block!important }, which can
+   override the generic .hidden utility when both have equal specificity. */
+#appView.app.hidden { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+body:not(.hf-authenticated) { padding-bottom:0 !important; }
+body:not(.hf-authenticated) #hfSocialNav { display:none !important; visibility:hidden !important; pointer-events:none !important; }
+body:not(.hf-authenticated) #loginView { display:flex !important; }
+body.hf-authenticated #loginView.hidden { display:none !important; }
+</style>
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -1058,7 +1069,7 @@ body.hf-video-immersive #hfVideoFeed .hf-video-follow-mini.following{display:non
   </video>
   <button class="auth-tab sr-only" id="showLogin" type="button" aria-pressed="true">Login</button>
   <form id="authForm" autocomplete="on">
-   <div class="auth-field hidden" id="nameField"><label for="authName">Username</label><input id="authName" type="text" maxlength="40" minlength="2" placeholder="Nama yang ditampilkan" autocomplete="nickname"></div>
+   <div class="auth-field hidden" id="nameField" style="display:none!important" aria-hidden="true"><label for="authName">Username</label><input id="authName" type="text" maxlength="40" minlength="2" placeholder="Nama yang ditampilkan" autocomplete="nickname" disabled></div>
    <div class="auth-field"><label for="authEmail">Email</label><div class="auth-input-shell"><span class="auth-input-icon" aria-hidden="true">♙</span><input id="authEmail" type="email" required maxlength="120" placeholder="Email" autocomplete="email"></div></div>
    <div class="auth-field"><label for="authPassword">Password</label><div class="auth-input-shell"><span class="auth-input-icon" aria-hidden="true">♙</span><input id="authPassword" type="password" required minlength="6" placeholder="Password" autocomplete="current-password"><button class="password-toggle" id="togglePassword" type="button" aria-label="Tampilkan password">◎</button></div></div>
    <label class="remember-row"><span>Simpan login</span><input id="rememberLogin" type="checkbox"><i aria-hidden="true"></i></label>
@@ -2164,7 +2175,14 @@ function setAuthMode(mode){
   const loginTab=$("showLogin"),registerTab=$("showRegister"),nameField=$("nameField"),submit=$("authSubmit"),passwordField=$("authPassword"),error=$("loginError");
   if(loginTab){loginTab.classList.toggle("active",!registering);loginTab.setAttribute("aria-pressed",String(!registering));}
   if(registerTab){registerTab.classList.toggle("active",registering);registerTab.setAttribute("aria-pressed",String(registering));}
-  if(nameField)nameField.classList.toggle("hidden",!registering);
+  if(nameField){
+    nameField.classList.toggle("hidden",!registering);
+    // Paksa sembunyikan field saat Login; aturan CSS #authForm .auth-field
+    // sebelumnya memakai display:block!important sehingga mengalahkan .hidden.
+    nameField.style.setProperty("display",registering?"block":"none","important");
+    nameField.setAttribute("aria-hidden",String(!registering));
+    const nameInput=$("authName");if(nameInput)nameInput.disabled=!registering;
+  }
   const heading=$("authHeading");if(heading)heading.textContent=registering?"Register":"Login";
   // Tombol utama mengikuti mode aktif; tombol bawah selalu menjadi jalan
   // pintas untuk berpindah ke mode sebaliknya (Daftar ↔ Login).
