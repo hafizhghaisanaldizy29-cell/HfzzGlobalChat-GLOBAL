@@ -3402,6 +3402,78 @@ document.addEventListener('pointerdown',()=>{if(window.hfAbuseAudioNeedsTap){con
 }
 </style>
 
+
+<!-- FZH TERMS FIX V1.7: prevent Android WebView blue tap/selection highlight and long-press copy -->
+<style id="fzh-terms-webview-fix-v17">
+  #termsLink,
+  #termsLink:link,
+  #termsLink:visited,
+  #termsLink:hover,
+  #termsLink:active,
+  #termsLink:focus,
+  #fzhTermsOverlay,
+  #fzhTermsOverlay * {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    outline: 0 !important;
+  }
+  #fzhTermsOverlay {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  #fzhTermsOverlay ::selection,
+  #fzhTermsOverlay *::selection {
+    color: inherit !important;
+    background: transparent !important;
+  }
+  #fzhTermsOverlay .fzh-terms-content {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+  }
+  #fzhTermsOverlay .fzh-terms-content,
+  #fzhTermsOverlay .fzh-terms-item,
+  #fzhTermsOverlay .fzh-terms-item * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+</style>
+<script id="fzh-terms-webview-fix-v17-script">
+(function () {
+  function installFzhTermsGuard() {
+    var overlay = document.getElementById('fzhTermsOverlay');
+    var link = document.getElementById('termsLink');
+    if (link) {
+      link.style.webkitTapHighlightColor = 'transparent';
+      link.style.webkitTouchCallout = 'none';
+      link.style.webkitUserSelect = 'none';
+      link.style.userSelect = 'none';
+    }
+    if (!overlay || overlay.dataset.fzhNoSelectV17 === '1') return;
+    overlay.dataset.fzhNoSelectV17 = '1';
+    ['selectstart', 'contextmenu', 'copy', 'cut', 'dragstart'].forEach(function (type) {
+      overlay.addEventListener(type, function (event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return false;
+      }, true);
+    });
+    overlay.addEventListener('touchstart', function () {
+      var selection = window.getSelection && window.getSelection();
+      if (selection && selection.rangeCount) selection.removeAllRanges();
+    }, {capture:true, passive:true});
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installFzhTermsGuard, {once:true});
+  } else {
+    installFzhTermsGuard();
+  }
+  window.addEventListener('load', installFzhTermsGuard, {once:true});
+})();
+</script>
+
 </body>
 
 <style id="hf-v102-tiktok-video-home">
@@ -3469,42 +3541,3 @@ body.fzh-terms-open{overflow:hidden}
 @media(max-width:520px){.fzh-terms-sheet{height:min(86vh,850px);height:min(86dvh,850px);border-radius:31px 31px 0 0}.fzh-terms-header{height:103px;min-height:103px;padding:0 27px}.fzh-terms-content{padding:24px 32px 20px}.fzh-terms-item{padding:21px 20px;gap:15px;margin-bottom:20px;border-radius:19px}.fzh-terms-number{width:37px;height:37px}.fzh-terms-item p{line-height:1.62}}
 @media(prefers-reduced-motion:reduce){.fzh-terms-overlay,.fzh-terms-sheet{transition:none}}
 </style>
-
-<!-- FZH TERMS: prevent accidental text highlight/copy on touch devices and Android WebView -->
-<style id="fzh-terms-webview-selection-fix">
-  #fzhTermsOverlay,
-  #fzhTermsOverlay * {
-    -webkit-user-select: none !important;
-    user-select: none !important;
-    -webkit-touch-callout: none !important;
-    -webkit-tap-highlight-color: transparent !important;
-  }
-  #fzhTermsOverlay ::selection,
-  #fzhTermsOverlay *::selection {
-    color: inherit !important;
-    background: transparent !important;
-  }
-  #fzhTermsOverlay .fzh-terms-content {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y !important;
-  }
-  #fzhTermsOverlay button,
-  #fzhTermsOverlay a {
-    -webkit-tap-highlight-color: transparent !important;
-    outline: none;
-  }
-</style>
-<script id="fzh-terms-webview-selection-guard">
-(function () {
-  const terms = document.getElementById('fzhTermsOverlay');
-  if (!terms || terms.dataset.selectionGuard === 'on') return;
-  terms.dataset.selectionGuard = 'on';
-  ['selectstart', 'contextmenu', 'copy', 'cut'].forEach(function (eventName) {
-    terms.addEventListener(eventName, function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }, true);
-  });
-})();
-</script>
