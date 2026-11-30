@@ -2348,6 +2348,37 @@ body.hf-video-immersive #hfVideoBack{display:flex!important;position:fixed!impor
 <script>
 document.addEventListener('pointerdown',()=>{if(window.hfAbuseAudioNeedsTap){const a=document.getElementById('hfAdminAbuseAudio');if(a&&document.getElementById('hfAdminAbuseFx')?.classList.contains('active'))a.play().then(()=>window.hfAbuseAudioNeedsTap=false).catch(()=>{});}}, {passive:true});
 </script>
+<style id="hfzz-unified-neon-theme-v13">
+/* HFZZGLOBALCHAT — UNIFIED NEON BLUE / VIOLET THEME V13
+   Visual-only layer. Existing features, IDs, events and Firebase logic are untouched. */
+:root{
+ --bg:#050817!important;--bg2:#080d22!important;--surface:#0b1230!important;--surface2:#101a3b!important;--surface3:#17234a!important;
+ --line:rgba(71,139,255,.25)!important;--line2:rgba(126,75,255,.42)!important;
+ --blue:#2584ff!important;--purple:#873cff!important;--cyan:#00d9ff!important;
+ --text:#f4f7ff!important;--muted:#9aa9ca!important;--soft:#c5d0ec!important;
+ --shadow:0 18px 55px rgba(0,0,0,.48),0 0 28px rgba(37,132,255,.10)!important;
+ color-scheme:dark;
+}
+html,body{background:#050817!important;color:#f4f7ff!important}
+body{background-image:radial-gradient(900px 560px at 82% -8%,rgba(0,123,255,.23),transparent 62%),radial-gradient(760px 560px at 8% 100%,rgba(125,45,255,.20),transparent 64%),linear-gradient(145deg,#050817 0%,#080d22 52%,#09071b 100%)!important}
+header,nav,aside,.sidebar,.topbar,.bottom-nav,.mobile-nav,.app-header,.app-navbar,.menu-panel,.side-menu{background:linear-gradient(145deg,rgba(9,16,42,.97),rgba(7,9,27,.98))!important;border-color:rgba(83,139,255,.28)!important;color:#f4f7ff!important;box-shadow:0 12px 36px rgba(0,0,0,.35),0 0 22px rgba(60,92,255,.08)!important}
+.card,.panel,.section-card,.content-card,.modal-content,.dialog,.dropdown-menu,.notification-panel,.profile-card,.wallet-card,.stat-card,.settings-card,.owner-control-card,.shop-card,.chat-panel,.video-card,.post-card,.auth-card,.form-card,.floating-panel,.popup,.sheet{background:linear-gradient(145deg,rgba(17,27,61,.96),rgba(8,13,34,.98))!important;border-color:rgba(87,145,255,.27)!important;color:#f4f7ff!important;box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035)!important}
+button,.btn,.nav-btn,.tab-btn,.action-btn,.primary-btn,input[type=button],input[type=submit]{background-image:linear-gradient(120deg,#176fff,#7438ef)!important;border-color:rgba(117,161,255,.48)!important;color:#fff!important;box-shadow:0 7px 22px rgba(46,93,255,.20)!important}
+button:hover,.btn:hover,.nav-btn:hover,.tab-btn:hover,.action-btn:hover{filter:brightness(1.13)!important;box-shadow:0 0 24px rgba(0,196,255,.22)!important}
+input,textarea,select,.input,.form-control{background:rgba(4,9,27,.88)!important;border-color:rgba(92,143,255,.32)!important;color:#f4f7ff!important;caret-color:#00d9ff!important}
+input::placeholder,textarea::placeholder{color:#8494bb!important}
+.nav-btn.active,.active,.selected,.tab-btn.active{background:linear-gradient(110deg,rgba(0,126,255,.28),rgba(130,55,255,.25))!important;border-color:rgba(0,211,255,.5)!important;color:#fff!important;box-shadow:inset 3px 0 #00d9ff,0 0 22px rgba(77,91,255,.16)!important}
+.badge,.count-badge,.notification-count{background:linear-gradient(135deg,#00bfff,#743cff)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+hr,.divider,.separator{border-color:rgba(91,139,255,.20)!important}
+small,.muted,.subtitle,.hint,.description{color:#a8b6d6}
+a{color:#65cfff!important}a:hover{color:#b18aff!important}
+/* Keep success/warning/error states recognizable while harmonizing their surfaces. */
+.success,.online,.status-online{color:#61f0bd!important}.danger,.error{color:#ff789d!important}.warning{color:#ffd477!important}
+.hf-event-toast,.hf-owner-event-popup{background:linear-gradient(135deg,rgba(12,22,58,.98),rgba(26,12,62,.98))!important;border:1px solid rgba(0,210,255,.58)!important;box-shadow:0 18px 60px #000b,0 0 32px rgba(0,153,255,.25),0 0 25px rgba(132,55,255,.18)!important;color:#fff!important}
+.hf-event-mark{background:linear-gradient(145deg,#087cff,#7538f5)!important;box-shadow:0 0 22px rgba(0,195,255,.25)!important}
+.hf-event-copy small{color:#83eaff!important}.hf-event-progress{background:linear-gradient(90deg,#00d9ff,#7b42ff,#c5a0ff)!important}
+*{scrollbar-color:#345bc2 #080d22}
+</style>
 </body>
 
 <style id="hf-v102-tiktok-video-home">
