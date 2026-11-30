@@ -2190,7 +2190,7 @@ function authErrorMessage(code){const messages={"auth/email-already-in-use":"Ema
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const errorBox=$("loginError"),submit=$("authSubmit");
-  const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim();
+  const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim(),username=name.replace(/^@/,"").toLowerCase();
   if($("rememberLogin")?.checked){localStorage.setItem("fzhRememberEmail",email)}else{localStorage.removeItem("fzhRememberEmail")}
   errorBox.textContent="";errorBox.style.color="#ff9292";
   if(!configured){errorBox.textContent="Firebase belum dikonfigurasi. Hubungi OWNER.";return;}
@@ -2203,7 +2203,7 @@ $("authForm").addEventListener("submit",async e=>{
     if(authMode==="register"){
       const credential=await createUserWithEmailAndPassword(auth,email,password);
       await updateProfile(credential.user,{displayName:name});
-      try{await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,email,displayName:name,photoURL:"",bio:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),walletBalance:0},{merge:true});}
+      try{await setDoc(doc(db,"users",credential.user.uid),{uid:credential.user.uid,email,displayName:name,username,photoURL:"",bio:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp(),walletBalance:0},{merge:true});}
       catch(profileErr){console.warn("Profil awal belum tersimpan:",profileErr);errorBox.textContent="Akun berhasil dibuat, tetapi profil Firestore belum tersimpan. Login tetap dilanjutkan.";}
       pendingPinSetup=true;
     }else{
@@ -2260,7 +2260,7 @@ if(configured){
         if(snap.exists()) saved=snap.data()||{};
         else {
           try{
-            await setDoc(userRef,{uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",walletBalance:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+            await setDoc(userRef,{uid:user.uid,email:user.email||"",displayName:user.displayName||(user.email?user.email.split("@")[0]:"")||"Pengguna",username:user.displayName||(user.email?user.email.split("@")[0]:"")||"pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",walletBalance:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
           }catch(profileCreateErr){
             console.warn("Profil Firestore belum dapat dibuat:",profileCreateErr.message);
           }
@@ -2296,7 +2296,8 @@ if(configured){
       currentUser={
         uid:user.uid,
         email:user.email||"",
-        displayName:saved.displayName||user.displayName||"Pengguna",
+        displayName:saved.displayName||saved.username||user.displayName||(user.email?user.email.split("@")[0]:"")||"Pengguna",
+        username:saved.username||saved.displayName||user.displayName||(user.email?user.email.split("@")[0]:"")||"pengguna",
         photoURL:saved.photoURL||user.photoURL||"",
         bio:saved.bio||"",
         coverURL:saved.coverURL||"",
