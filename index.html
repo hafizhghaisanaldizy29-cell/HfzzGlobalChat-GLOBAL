@@ -1143,6 +1143,265 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
   #loginView #authSubmit .server-loading-dots i{animation:none!important;opacity:1!important;transform:none!important}
 }
 </style>
+
+<style id="fzh-login-elegant-refresh">
+/* Fzh Project — refined login palette. Visual-only; authentication and features unchanged. */
+#loginView.login-wrap{
+  background:
+    radial-gradient(ellipse 95% 38% at 50% 0%,rgba(118,66,185,.22),transparent 72%),
+    radial-gradient(ellipse 70% 42% at 0% 72%,rgba(58,91,170,.10),transparent 72%),
+    linear-gradient(160deg,#080912 0%,#0b0a14 48%,#090811 100%)!important;
+  color:#f7f4fc!important;
+}
+#loginView .login-card:before{
+  background:
+    radial-gradient(ellipse 85% 25% at 50% 0%,rgba(125,73,181,.13),transparent 100%),
+    linear-gradient(155deg,rgba(25,22,38,.97),rgba(14,13,23,.985) 58%,rgba(10,9,17,.995))!important;
+  border-color:rgba(164,126,205,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 -15px 55px rgba(111,65,160,.09)!important;
+}
+#loginView .login-brand-title{
+  color:#fbf9ff!important;
+  text-shadow:0 3px 24px rgba(180,133,255,.18),0 1px 1px rgba(0,0,0,.45)!important;
+}
+#loginView .login-panel-mark{
+  background:linear-gradient(90deg,#8652d4 0%,#b56be8 52%,#7d8cff 100%)!important;
+  box-shadow:0 0 9px rgba(163,103,226,.42),0 0 25px rgba(113,112,231,.18)!important;
+}
+#loginView .auth-heading{
+  color:#f8f5ff!important;
+  text-shadow:0 2px 15px rgba(181,135,236,.10)!important;
+}
+#loginView .login-hero-video{
+  border:1px solid rgba(183,145,220,.23)!important;
+  background:#100d19!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 0 4px rgba(143,93,190,.055),0 0 30px rgba(126,78,173,.10)!important;
+}
+#loginView #authForm .auth-field label{
+  color:#d1c9dc!important;
+  letter-spacing:.15px!important;
+}
+#loginView #authForm .auth-input-shell{
+  border:1px solid rgba(151,133,171,.29)!important;
+  background:linear-gradient(115deg,rgba(28,24,39,.96),rgba(19,18,29,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.12)!important;
+}
+#loginView #authForm .auth-input-shell:focus-within{
+  border-color:rgba(178,119,232,.78)!important;
+  background:linear-gradient(115deg,rgba(34,27,48,.98),rgba(20,20,34,.98))!important;
+  box-shadow:0 0 0 3px rgba(158,99,218,.12),0 0 24px rgba(141,88,201,.13),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+#loginView #authForm .auth-input-shell>.auth-input-icon{
+  color:#c4a3e4!important;
+  filter:drop-shadow(0 2px 7px rgba(164,106,218,.18));
+}
+#loginView #authForm .auth-input-shell>input{
+  color:#fbf8ff!important;
+  caret-color:#c28bf0!important;
+}
+#loginView #authForm .auth-input-shell>input::placeholder{
+  color:#91899e!important;
+}
+#loginView #authForm .password-toggle{
+  color:#c6b4d7!important;
+  transition:color .18s ease,transform .18s ease!important;
+}
+#loginView #authForm .password-toggle:active{transform:scale(.92)!important;color:#e1baff!important}
+#loginView .remember-row{color:#d0c8d9!important}
+#loginView #authSubmit{
+  border:1px solid rgba(222,190,255,.22)!important;
+  color:#fff!important;
+  background:linear-gradient(105deg,#7042b5 0%,#9152cb 48%,#665fd0 100%)!important;
+  box-shadow:0 10px 25px rgba(104,62,166,.27),inset 0 1px 0 rgba(255,255,255,.19)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.2)!important;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+#loginView #authSubmit:active{
+  transform:translateY(1px) scale(.99)!important;
+  filter:brightness(1.08)!important;
+  box-shadow:0 5px 15px rgba(104,62,166,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#loginView .auth-divider{color:#91899d!important}
+#loginView .auth-divider span{background:linear-gradient(90deg,transparent,rgba(157,137,177,.38),transparent)!important}
+#loginView .register-cta{
+  color:#e8d9f8!important;
+  border:1px solid rgba(166,123,205,.38)!important;
+  background:linear-gradient(110deg,rgba(75,49,103,.34),rgba(47,48,91,.30))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+#loginView .register-cta:active{
+  transform:scale(.99)!important;
+  background:linear-gradient(110deg,rgba(99,60,135,.48),rgba(63,64,119,.42))!important;
+}
+#loginView .auth-terms a{
+  color:#c49ae9!important;
+  text-decoration-color:rgba(196,154,233,.52)!important;
+}
+#loginView .auth-credit{color:#aaa3b4!important}
+#loginView #loginError{color:#ff9baf!important}
+@media(max-width:600px){
+  #loginView.login-wrap{
+    background:
+      radial-gradient(ellipse 110% 30% at 50% 0%,rgba(118,66,185,.20),transparent 78%),
+      linear-gradient(160deg,#080912 0%,#0b0a14 55%,#090811 100%)!important;
+  }
+  #loginView .login-card:before{
+    border-top-color:rgba(164,126,205,.28)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #loginView #authSubmit,#loginView .register-cta,#loginView .password-toggle{transition:none!important}
+}
+</style>
+
+
+<style id="fzh-login-refined-gradient">
+/* Refined palette: restrained charcoal + plum, with one consistent violet accent. */
+#loginView.login-wrap{
+  background:
+    radial-gradient(ellipse 78% 34% at 50% -8%,rgba(119,73,157,.16),transparent 72%),
+    radial-gradient(ellipse 65% 42% at 100% 100%,rgba(82,54,111,.09),transparent 74%),
+    linear-gradient(180deg,#09080f 0%,#0d0b13 52%,#09080e 100%)!important;
+}
+#loginView .login-card:before{
+  background:
+    linear-gradient(160deg,rgba(27,22,35,.985) 0%,rgba(20,17,27,.99) 54%,rgba(15,13,21,.995) 100%)!important;
+  border-color:rgba(157,119,184,.20)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.045),
+    0 -12px 42px rgba(83,54,105,.075)!important;
+}
+#loginView .login-panel-mark{
+  background:linear-gradient(90deg,#8b5bb4 0%,#b17bd0 50%,#8b5bb4 100%)!important;
+  box-shadow:0 0 10px rgba(169,119,207,.28)!important;
+}
+#loginView .login-brand-title{
+  text-shadow:0 2px 18px rgba(170,124,203,.12)!important;
+}
+#loginView .login-hero-video{
+  border-color:rgba(169,132,192,.20)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 0 3px rgba(142,99,170,.035)!important;
+}
+#loginView #authForm .auth-input-shell{
+  background:#17131e!important;
+  border-color:rgba(154,132,169,.24)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.22)!important;
+}
+#loginView #authForm .auth-input-shell:focus-within{
+  background:#1b1524!important;
+  border-color:rgba(178,132,211,.72)!important;
+  box-shadow:0 0 0 3px rgba(163,112,197,.105),0 0 18px rgba(145,94,179,.09)!important;
+}
+#loginView #authForm .auth-input-shell>.auth-input-icon{
+  color:#b995d1!important;
+  filter:none!important;
+}
+#loginView #authSubmit{
+  background:linear-gradient(100deg,#8051a5 0%,#9865b9 52%,#8051a5 100%)!important;
+  border:1px solid rgba(210,177,232,.22)!important;
+  box-shadow:0 8px 20px rgba(104,66,132,.22),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#loginView #authSubmit:active{
+  filter:brightness(1.06)!important;
+  box-shadow:0 4px 13px rgba(104,66,132,.18),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+#loginView .register-cta{
+  color:#e5d5f0!important;
+  background:#21182a!important;
+  border-color:rgba(164,125,190,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+#loginView .register-cta:active{
+  background:#2a1d36!important;
+}
+#loginView .auth-terms a{color:#bd97d5!important}
+</style>
+
+
+<style id="fzh-remember-switch-compact">
+/* Compact, clean remember-login control; remove Android blue tap/focus highlight. */
+#loginView .remember-row{
+  min-height:38px!important;
+  margin:0 7px 34px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  color:#d2c9dc!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+#loginView .remember-row:active,
+#loginView .remember-row:focus,
+#loginView .remember-row:focus-within{
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+#loginView .remember-row span{
+  background:transparent!important;
+  color:inherit!important;
+}
+#loginView .remember-row input{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  outline:none!important;
+}
+#loginView .remember-row i{
+  width:58px!important;
+  min-width:58px!important;
+  height:34px!important;
+  min-height:34px!important;
+  box-sizing:border-box!important;
+  border:1.5px solid rgba(174,145,192,.55)!important;
+  border-radius:999px!important;
+  display:block!important;
+  position:relative!important;
+  background:#27212f!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28)!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#loginView .remember-row i:before{
+  content:""!important;
+  position:absolute!important;
+  width:24px!important;
+  height:24px!important;
+  left:4px!important;
+  top:3.5px!important;
+  border-radius:50%!important;
+  background:#d8d0df!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.25)!important;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s ease!important;
+}
+#loginView .remember-row input:checked+i{
+  background:linear-gradient(105deg,#8051a5,#9865b9)!important;
+  border-color:#bd94d7!important;
+  box-shadow:0 0 0 3px rgba(151,103,181,.10),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+#loginView .remember-row input:checked+i:before{
+  left:4px!important;
+  transform:translateX(23px)!important;
+  background:#fff!important;
+}
+#loginView .remember-row input:focus+i{
+  outline:none!important;
+  box-shadow:0 0 0 3px rgba(166,124,190,.13)!important;
+}
+#loginView .remember-row input:checked:focus+i{
+  box-shadow:0 0 0 3px rgba(166,124,190,.13),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #loginView .remember-row i,#loginView .remember-row i:before{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -2256,7 +2515,76 @@ async function requireLoginPin(userData,uid,setup=false){
 
 const rememberEmail=localStorage.getItem("fzhRememberEmail");if(rememberEmail&&$("authEmail")){ $("authEmail").value=rememberEmail; $("rememberLogin").checked=true; }
 $("togglePassword")?.addEventListener("click",()=>{const input=$("authPassword"),btn=$("togglePassword");if(!input||!btn)return;const reveal=input.type==="password";input.type=reveal?"text":"password";btn.innerHTML=reveal?'<svg viewBox="0 0 24 24" focusable="false"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.7A10.8 10.8 0 0 1 12 5.5c6.3 0 9.8 6.5 9.8 6.5a16 16 0 0 1-3.1 3.8M6.2 6.2C3.6 8 2.2 12 2.2 12s3.5 6.5 9.8 6.5a10 10 0 0 0 3-.5"/></svg>':'<svg viewBox="0 0 24 24" focusable="false"><path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>';btn.setAttribute("aria-label",reveal?"Sembunyikan password":"Tampilkan password")});
-$("termsLink")?.addEventListener("click",e=>{e.preventDefault();alert("Dengan menggunakan Fzh Project, Anda menyetujui penggunaan layanan secara bertanggung jawab dan menjaga keamanan akun Anda.")});
+
+const fzhTermsOverlay=$("fzhTermsOverlay");
+const fzhTermsSheet=$("fzhTermsSheet");
+function openFzhTerms(){if(!fzhTermsOverlay)return;fzhTermsOverlay.classList.add("is-open");fzhTermsOverlay.setAttribute("aria-hidden","false");document.body.classList.add("fzh-terms-open");$("fzhTermsClose")?.focus();}
+function closeFzhTerms(){if(!fzhTermsOverlay)return;fzhTermsOverlay.classList.remove("is-open");fzhTermsOverlay.setAttribute("aria-hidden","true");document.body.classList.remove("fzh-terms-open");}
+
+// Reliable swipe-down dismissal: native touch events for Android + pointer events for mouse/pen.
+(()=>{
+ const sheet=document.getElementById("fzhTermsSheet");
+ const handle=sheet?.querySelector(".fzh-terms-handle");
+ const overlay=document.getElementById("fzhTermsOverlay");
+ if(!sheet||!handle||!overlay)return;
+
+ let startY=0,lastY=0,startTime=0,dragging=false;
+ const moveTo=y=>{
+   if(!dragging)return;
+   lastY=y;
+   const delta=Math.max(0,y-startY);
+   sheet.style.transition="none";
+   sheet.style.transform=`translate3d(0,${delta}px,0)`;
+ };
+ const finish=()=>{
+   if(!dragging)return;
+   const delta=Math.max(0,lastY-startY);
+   const elapsed=Math.max(1,performance.now()-startTime);
+   const velocity=delta/elapsed;
+   dragging=false;
+   sheet.style.transition="transform .28s cubic-bezier(.22,1,.36,1)";
+   if(delta>75||velocity>.45){
+     sheet.style.transform="translate3d(0,110%,0)";
+     window.setTimeout(()=>{closeFzhTerms();sheet.style.transform="";sheet.style.transition="";},290);
+   }else{
+     sheet.style.transform="translate3d(0,0,0)";
+     window.setTimeout(()=>{sheet.style.transform="";sheet.style.transition="";},300);
+   }
+ };
+
+ // Android/iOS touch path. preventDefault prevents the browser from stealing the gesture.
+ handle.addEventListener("touchstart",e=>{
+   if(!overlay.classList.contains("is-open")||!e.touches.length)return;
+   startY=lastY=e.touches[0].clientY;
+   startTime=performance.now();
+   dragging=true;
+ },{passive:true});
+ handle.addEventListener("touchmove",e=>{
+   if(!dragging||!e.touches.length)return;
+   e.preventDefault();
+   moveTo(e.touches[0].clientY);
+ },{passive:false});
+ handle.addEventListener("touchend",finish,{passive:true});
+ handle.addEventListener("touchcancel",finish,{passive:true});
+
+ // Mouse/pen path for desktop.
+ handle.addEventListener("pointerdown",e=>{
+   if(e.pointerType==="touch"||e.button!==0||!overlay.classList.contains("is-open"))return;
+   startY=lastY=e.clientY;startTime=performance.now();dragging=true;
+   try{handle.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ handle.addEventListener("pointermove",e=>{
+   if(dragging&&e.pointerType!=="touch")moveTo(e.clientY);
+ });
+ handle.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")finish()});
+ handle.addEventListener("pointercancel",e=>{if(e.pointerType!=="touch")finish()});
+})();
+
+$("termsLink")?.addEventListener("click",e=>{e.preventDefault();openFzhTerms()});
+$("fzhTermsClose")?.addEventListener("click",closeFzhTerms);
+fzhTermsOverlay?.addEventListener("click",e=>{if(e.target===fzhTermsOverlay)closeFzhTerms()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&fzhTermsOverlay?.classList.contains("is-open"))closeFzhTerms()});
+
 
 function setAuthMode(mode){
   const registering=mode==="register";
@@ -2887,6 +3215,122 @@ document.addEventListener('pointerdown',()=>{if(window.hfAbuseAudioNeedsTap){con
 }
 </style>
 
+
+<div id="fzhTermsOverlay" class="fzh-terms-overlay" aria-hidden="true">
+ <section id="fzhTermsSheet" class="fzh-terms-sheet" role="dialog" aria-modal="true" aria-labelledby="fzhTermsTitle">
+  <div class="fzh-terms-handle" aria-hidden="true"><span></span></div>
+  <header class="fzh-terms-header">
+   <h2 id="fzhTermsTitle"><span class="fzh-terms-gavel" aria-hidden="true">⚒</span> SYARAT &amp; KETENTUAN</h2>
+   <button type="button" id="fzhTermsClose" aria-label="Tutup syarat dan ketentuan">×</button>
+  </header>
+  <div class="fzh-terms-content">
+   <article class="fzh-terms-item"><span class="fzh-terms-number">1</span><div><h3>Tanggung Jawab Penggunaan</h3><p>Aplikasi disediakan untuk tujuan edukasi dan riset. Segala bentuk penyalahgunaan menjadi tanggung jawab penuh pengguna. Pengembang tidak bertanggung jawab atas konsekuensi hukum maupun teknis yang timbul.</p></div></article>
+   <article class="fzh-terms-item"><span class="fzh-terms-number">2</span><div><h3>Keamanan Akun</h3><p>Setiap akun berada di bawah kendali mutlak pemiliknya. Staff, CS, dan Admin bukan penyimpan akun — tidak bisa memulihkan akses tanpa verifikasi resmi. Lupa password atau akun hilang bukan urusan staff kecuali melalui proses Live Admin dengan bukti kepemilikan.</p></div></article>
+   <article class="fzh-terms-item"><span class="fzh-terms-number">3</span><div><h3>Larangan Redistribusi</h3><p>Fzh Project merupakan perangkat lunak gratis dan tertutup. Dilarang keras memperjualbelikan, menyewakan, ataupun mendistribusikan ulang aplikasi ini dalam bentuk apapun.</p></div></article>
+   <article class="fzh-terms-item"><span class="fzh-terms-number">4</span><div><h3>Pelaporan Gangguan</h3><p>Apabila menemui kendala teknis, galat, atau perilaku tak wajar, segera hubungi Customer Services melalui menu yang tersedia. Hindari melakukan perbaikan mandiri yang dapat memperparah kerusakan.</p></div></article>
+   <article class="fzh-terms-item"><span class="fzh-terms-number">5</span><div><h3>Etika Penggunaan</h3><p>Gunakan aplikasi secara bijak dan proporsional. Hindari tindakan yang berpotensi merugikan pihak lain atau melanggar ketentuan platform pihak ketiga.</p></div></article>
+   <footer class="fzh-terms-footer"><strong>Fzh Project</strong><span>Dibuat oleh hfzzxml</span></footer>
+  </div>
+ </section>
+</div>
+
+<style id="fzh-remember-switch-final-override">
+/* Final override is intentionally placed after the page's existing styles. */
+#loginView.login-wrap #authForm label.remember-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:32px!important;
+  height:32px!important;
+  margin:0 6px 30px!important;
+  padding:0!important;
+  gap:12px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#d2c9dc!important;
+  font-size:15px!important;
+  line-height:1.3!important;
+  -webkit-tap-highlight-color:transparent!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+#loginView.login-wrap #authForm label.remember-row:active,
+#loginView.login-wrap #authForm label.remember-row:focus,
+#loginView.login-wrap #authForm label.remember-row:focus-within{
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+#loginView.login-wrap #authForm label.remember-row>i{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 52px!important;
+  width:52px!important;
+  min-width:52px!important;
+  max-width:52px!important;
+  height:30px!important;
+  min-height:30px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  border:1.5px solid rgba(174,145,192,.55)!important;
+  border-radius:999px!important;
+  background:#27212f!important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.28)!important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+#loginView.login-wrap #authForm label.remember-row>i:before{
+  content:""!important;
+  position:absolute!important;
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  left:3px!important;
+  top:2.5px!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:#d8d0df!important;
+  box-shadow:0 1px 4px rgba(0,0,0,.25)!important;
+  transform:none!important;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s ease!important;
+}
+#loginView.login-wrap #authForm label.remember-row>input:checked+i{
+  border-color:#bd94d7!important;
+  background:linear-gradient(105deg,#8051a5,#9865b9)!important;
+  box-shadow:0 0 0 3px rgba(151,103,181,.10),inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+#loginView.login-wrap #authForm label.remember-row>input:checked+i:before{
+  left:3px!important;
+  transform:translateX(22px)!important;
+  background:#fff!important;
+}
+#loginView.login-wrap #authForm label.remember-row>input{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+@media(max-width:600px){
+  #loginView.login-wrap #authForm label.remember-row{
+    min-height:30px!important;height:30px!important;
+    margin:0 5px 28px!important;font-size:14px!important;
+  }
+  #loginView.login-wrap #authForm label.remember-row>i{
+    flex-basis:48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:28px!important;min-height:28px!important;
+  }
+  #loginView.login-wrap #authForm label.remember-row>i:before{
+    width:20px!important;height:20px!important;top:2.5px!important;left:3px!important;
+  }
+  #loginView.login-wrap #authForm label.remember-row>input:checked+i:before{
+    transform:translateX(20px)!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="hf-v102-tiktok-video-home">
@@ -2928,4 +3372,29 @@ body.hf-video-immersive #hfVideoFeed .hf-video-actions{bottom:calc(30px + env(sa
 #authForm .auth-field,#authForm .remember-row,#authSubmit,.auth-divider,.register-cta,.auth-heading{will-change:opacity,transform;}
 #authForm .remember-row.auth-mode-hidden{display:none!important;}
 @media (prefers-reduced-motion: reduce){#loginView .login-card,#authForm .auth-field,#authForm .remember-row,#authSubmit,.auth-divider,.register-cta,.auth-heading{transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="fzh-terms-bottom-sheet">
+.fzh-terms-overlay{position:fixed;inset:0;z-index:1000000;background:rgba(0,0,0,.58);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.fzh-terms-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.fzh-terms-sheet{position:absolute;left:0;right:0;bottom:0;width:100%;height:min(85vh,850px);height:min(85dvh,850px);display:flex;flex-direction:column;overflow:hidden;background:#0b0b10;border:1px solid #563276;border-bottom:0;border-radius:32px 32px 0 0;box-shadow:0 -12px 45px #0009;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.fzh-terms-overlay.is-open .fzh-terms-sheet{transform:translateY(0)}
+.fzh-terms-handle{height:52px;min-height:52px;display:flex;justify-content:center;align-items:center;position:relative;z-index:2;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.fzh-terms-handle span{width:60px;height:6px;border-radius:10px;background:#929098;pointer-events:none}
+.fzh-terms-header{height:104px;min-height:104px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #29272e}
+.fzh-terms-header h2{display:flex;align-items:center;gap:15px;margin:0;color:#f7f5fa;font-size:clamp(17px,4vw,23px);font-weight:900;letter-spacing:3px}
+.fzh-terms-gavel{font-size:26px;color:#b65bfa}
+.fzh-terms-header button{border:0;background:transparent;color:#99969f;font-size:36px;font-weight:300;line-height:1;padding:4px;cursor:pointer}
+.fzh-terms-content{overflow-y:auto;overscroll-behavior:contain;padding:24px 32px 22px;scrollbar-width:thin;scrollbar-color:#59406e transparent}
+.fzh-terms-item{display:grid;grid-template-columns:39px minmax(0,1fr);gap:15px;padding:22px 20px;margin:0 0 20px;border:1px solid #40334e;border-radius:20px;background:#21182e;box-shadow:inset 0 1px 0 #ffffff08}
+.fzh-terms-number{width:37px;height:37px;display:grid;place-items:center;border:1px solid #8b45c5;border-radius:11px;background:#38204e;color:#bd69fa;font-size:19px;font-weight:800}
+.fzh-terms-item h3{margin:0 0 8px;color:#f6f3fa;font-size:clamp(16px,3.7vw,21px);font-weight:800;line-height:1.3}
+.fzh-terms-item p{margin:0;color:#c9c2d0;font-size:clamp(14px,3.25vw,18px);font-weight:400;line-height:1.62;letter-spacing:.1px}
+.fzh-terms-footer{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0 5px}
+.fzh-terms-footer strong{color:#b76aff;font-size:19px;font-weight:900;letter-spacing:3px}
+.fzh-terms-footer span{color:#aaa5b0;font-size:13px}
+body.fzh-terms-open{overflow:hidden}
+@media(max-width:520px){.fzh-terms-sheet{height:min(86vh,850px);height:min(86dvh,850px);border-radius:31px 31px 0 0}.fzh-terms-header{height:103px;min-height:103px;padding:0 27px}.fzh-terms-content{padding:24px 32px 20px}.fzh-terms-item{padding:21px 20px;gap:15px;margin-bottom:20px;border-radius:19px}.fzh-terms-number{width:37px;height:37px}.fzh-terms-item p{line-height:1.62}}
+@media(prefers-reduced-motion:reduce){.fzh-terms-overlay,.fzh-terms-sheet{transition:none}}
 </style>
