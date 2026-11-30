@@ -2165,8 +2165,11 @@ function setAuthMode(mode){
   if(loginTab){loginTab.classList.toggle("active",!registering);loginTab.setAttribute("aria-pressed",String(!registering));}
   if(registerTab){registerTab.classList.toggle("active",registering);registerTab.setAttribute("aria-pressed",String(registering));}
   if(nameField)nameField.classList.toggle("hidden",!registering);
-  const heading=$("authHeading");if(heading)heading.textContent=registering?"Daftar":"Login";
-  if(submit){submit.innerHTML=registering?"Buat akun":"Login <span aria-hidden=\"true\">→</span>";submit.disabled=false;}
+  const heading=$("authHeading");if(heading)heading.textContent=registering?"Register":"Login";
+  // Tombol utama mengikuti mode aktif; tombol bawah selalu menjadi jalan
+  // pintas untuk berpindah ke mode sebaliknya (Daftar ↔ Login).
+  if(submit){submit.innerHTML=registering?"Daftar <span aria-hidden=\"true\">→</span>":"Login <span aria-hidden=\"true\">→</span>";submit.disabled=false;}
+  if(registerTab){registerTab.innerHTML=registering?'<span aria-hidden="true">⇥</span> Login':'<span aria-hidden="true">♧</span> Daftar';registerTab.setAttribute("aria-label",registering?"Kembali ke Login":"Beralih ke Daftar");}
   if(passwordField)passwordField.autocomplete=registering?"new-password":"current-password";
   if(error){error.textContent="";error.style.color="#ff9292";}
 }
