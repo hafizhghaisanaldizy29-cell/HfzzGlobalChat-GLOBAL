@@ -1402,6 +1402,29 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 }
 </style>
 
+
+<style id="hf-session-check-style">
+#hfSessionCheck{position:fixed;inset:0;z-index:1000000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 28%,rgba(77,124,255,.20),transparent 52%),radial-gradient(ellipse at 80% 80%,rgba(98,84,235,.15),transparent 46%),#080d19;opacity:1;transition:opacity .28s ease;backdrop-filter:blur(18px)}
+#hfSessionCheck.hf-session-leaving{opacity:0;pointer-events:none}
+#hfSessionCheck.hf-session-hidden{display:none}
+#hfSessionCheck .hf-session-card{position:relative;width:min(390px,100%);padding:34px 27px 27px;border:1px solid rgba(111,139,255,.30);border-radius:27px;background:linear-gradient(145deg,rgba(19,30,52,.96),rgba(13,19,38,.98));box-shadow:0 28px 90px rgba(0,0,0,.48),0 0 42px rgba(77,124,255,.10);text-align:center;overflow:hidden}
+#hfSessionCheck .hf-session-card:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#56d9e8,#6254eb,transparent);opacity:.9}
+#hfSessionCheck .hf-session-mark{width:58px;height:58px;margin:0 auto 19px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(77,124,255,.23),rgba(98,84,235,.25));border:1px solid rgba(111,139,255,.42);box-shadow:0 8px 28px rgba(77,124,255,.18)}
+#hfSessionCheck .hf-session-mark svg{width:29px;height:29px;fill:none;stroke:#83dff2;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hfSessionCheck .hf-session-kicker{font:700 9px/1.4 'DM Sans',sans-serif;letter-spacing:2.3px;color:#7c9cff}
+#hfSessionCheck h2{margin:9px 0 8px;color:#f4f7ff;font:700 25px/1.2 'Space Grotesk','DM Sans',sans-serif;letter-spacing:-.7px}
+#hfSessionCheck .hf-session-desc{margin:0 auto 25px;max-width:280px;color:#aab7d0;font:400 12px/1.65 'DM Sans',sans-serif}
+#hfSessionCheck .hf-session-progress-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#9cabc5;font:600 10px 'DM Sans',sans-serif;letter-spacing:.6px}
+#hfSessionCheck #hfSessionPercent{color:#75ddec;font:700 13px 'Space Grotesk',sans-serif}
+#hfSessionCheck .hf-session-track{height:7px;border-radius:20px;background:#202c45;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+#hfSessionCheck #hfSessionBar{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#4d7cff 0%,#6254eb 55%,#56d9e8 100%);box-shadow:0 0 16px rgba(86,217,232,.45);transition:width .1s linear}
+#hfSessionCheck .hf-session-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;color:#8e9bb5;font:500 10px 'DM Sans',sans-serif}
+#hfSessionCheck .hf-session-dot{width:6px;height:6px;border-radius:50%;background:#56d9e8;box-shadow:0 0 10px #56d9e8;animation:hfSessionPulse 1s infinite ease-in-out}
+#hfSessionCheck .hf-session-foot{margin-top:24px;padding-top:15px;border-top:1px solid rgba(139,158,197,.12);color:#62718d;font:600 8px 'DM Sans',sans-serif;letter-spacing:1.5px}
+@keyframes hfSessionPulse{50%{opacity:.35;transform:scale(.72)}}
+@media(prefers-reduced-motion:reduce){#hfSessionCheck *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -1425,6 +1448,18 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
   <p class="auth-terms"><a href="#" id="termsLink">Syarat &amp; Ketentuan</a></p>
   <p class="auth-credit">Fzh Project · Dibuat oleh hfzzxml</p>
   <p id="loginError" role="alert" style="color:#ff9292;font-size:12px"></p>
+ </div>
+</section>
+<section id="hfSessionCheck" class="hf-session-hidden" aria-live="polite" aria-label="Check Session">
+ <div class="hf-session-card">
+  <div class="hf-session-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19 12a7.5 7.5 0 1 1-2.2-5.3L20 9"/><path d="m9 12 2 2 4-4"/></svg></div>
+  <div class="hf-session-kicker">HFZZ SECURE CONNECTION</div>
+  <h2>Check Session</h2>
+  <p class="hf-session-desc">Memeriksa sesi akun dan menyiapkan koneksi aman Anda. Mohon tunggu sebentar.</p>
+  <div class="hf-session-progress-head"><span>MEMVERIFIKASI SESI</span><strong id="hfSessionPercent">0%</strong></div>
+  <div class="hf-session-track"><div id="hfSessionBar"></div></div>
+  <div class="hf-session-status"><i class="hf-session-dot"></i><span id="hfSessionStatus">Mengamankan sesi akun...</span></div>
+  <div class="hf-session-foot">HFZZGLOBALCHAT&nbsp; · &nbsp;PRIVATE SESSION</div>
  </div>
 </section>
 <section id="welcomeIntro" class="intro-screen hidden" aria-label="Video sambutan HfzzGlobalChat">
@@ -2465,6 +2500,34 @@ $("notificationBtn")?.addEventListener("click",e=>{e.stopPropagation();toggleNot
 document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".login-hero-video,#welcomeIntroVideo").forEach(v=>{try{v.preload="auto";v.load()}catch(_){}});
 });
+let hfSessionCheckRunning=false;
+async function runHfSessionCheck(uid){
+ if(hfSessionCheckRunning||!uid)return;
+ hfSessionCheckRunning=true;
+ const screen=$("hfSessionCheck"),bar=$("hfSessionBar"),percent=$("hfSessionPercent"),status=$("hfSessionStatus");
+ if(!screen||!bar||!percent){hfSessionCheckRunning=false;return;}
+ screen.classList.remove("hf-session-hidden","hf-session-leaving");
+ const start=performance.now(),duration=10000;
+ await new Promise(resolve=>{
+  let done=false;const finish=()=>{if(done)return;done=true;clearInterval(timer);bar.style.width="100%";percent.textContent="100%";status.textContent="Sesi terverifikasi. Membuka aplikasi...";setTimeout(resolve,220);};
+  const timer=setInterval(()=>{
+   if(!auth?.currentUser||auth.currentUser.uid!==uid){clearInterval(timer);if(!done){done=true;resolve();}return;}
+   const ratio=Math.min(1,(performance.now()-start)/duration),value=Math.floor(ratio*100);
+   bar.style.width=value+"%";percent.textContent=value+"%";
+   status.textContent=value<35?"Mengamankan sesi akun...":value<72?"Memverifikasi identitas...":value<100?"Menyiapkan koneksi...":"Sesi terverifikasi.";
+   if(ratio>=1)finish();
+  },50);
+ });
+ screen.classList.add("hf-session-leaving");
+ setTimeout(()=>{screen.classList.add("hf-session-hidden");screen.classList.remove("hf-session-leaving");bar.style.width="0%";percent.textContent="0%";},300);
+ hfSessionCheckRunning=false;
+}
+let hfSessionWentBackground=false;
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){hfSessionWentBackground=true;return;}
+ if(hfSessionWentBackground){hfSessionWentBackground=false;if(currentUser?.uid&&auth?.currentUser?.uid===currentUser.uid&&document.body.classList.contains("hf-authenticated"))runHfSessionCheck(currentUser.uid);}
+});
+
 let authMode="login";
 let authStateInitialized=false;
 let introShownForUid="";
@@ -2707,6 +2770,14 @@ if(configured){
       return;
     }
 
+    // Saat Firebase memulihkan sesi lama ketika aplikasi dibuka kembali,
+    // tampilkan Check Session selama tepat 10 detik dan lewati video intro.
+    const isRestoredSession=isInitialAuthState;
+    if(isRestoredSession){
+      await runHfSessionCheck(user.uid);
+      if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+    }
+
     try{
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
 
@@ -2827,7 +2898,7 @@ if(configured){
 
       setTopProfile();
       startAnnouncements();startOwnerNotifications();startOwnerVotes();startOwnerControlState();
-      await playWelcomeIntro(user.uid);
+      if(!isRestoredSession) await playWelcomeIntro(user.uid);
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
       showPage("dashboard");
@@ -3398,3 +3469,42 @@ body.fzh-terms-open{overflow:hidden}
 @media(max-width:520px){.fzh-terms-sheet{height:min(86vh,850px);height:min(86dvh,850px);border-radius:31px 31px 0 0}.fzh-terms-header{height:103px;min-height:103px;padding:0 27px}.fzh-terms-content{padding:24px 32px 20px}.fzh-terms-item{padding:21px 20px;gap:15px;margin-bottom:20px;border-radius:19px}.fzh-terms-number{width:37px;height:37px}.fzh-terms-item p{line-height:1.62}}
 @media(prefers-reduced-motion:reduce){.fzh-terms-overlay,.fzh-terms-sheet{transition:none}}
 </style>
+
+<!-- FZH TERMS: prevent accidental text highlight/copy on touch devices and Android WebView -->
+<style id="fzh-terms-webview-selection-fix">
+  #fzhTermsOverlay,
+  #fzhTermsOverlay * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  #fzhTermsOverlay ::selection,
+  #fzhTermsOverlay *::selection {
+    color: inherit !important;
+    background: transparent !important;
+  }
+  #fzhTermsOverlay .fzh-terms-content {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+  }
+  #fzhTermsOverlay button,
+  #fzhTermsOverlay a {
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none;
+  }
+</style>
+<script id="fzh-terms-webview-selection-guard">
+(function () {
+  const terms = document.getElementById('fzhTermsOverlay');
+  if (!terms || terms.dataset.selectionGuard === 'on') return;
+  terms.dataset.selectionGuard = 'on';
+  ['selectstart', 'contextmenu', 'copy', 'cut'].forEach(function (eventName) {
+    terms.addEventListener(eventName, function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+  });
+})();
+</script>
