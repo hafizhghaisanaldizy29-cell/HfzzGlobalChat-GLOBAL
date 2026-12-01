@@ -1590,21 +1590,18 @@ function showActionScreen(kind,{detail="",expiry=""}={}){
 }
 function showLoginBanNotice(){
   const msg=pendingLoginNotice;if(!msg)return;
+  const overlay=document.getElementById("hfActionScreen");if(overlay)overlay.remove();
   loginView.classList.remove("hidden");appView.classList.add("hidden");
+  document.body.classList.remove("hf-authenticated");
   const el=$("loginError");if(el){el.textContent=msg;el.style.color="#ff526b";el.style.fontSize="11px";el.style.fontWeight="700";el.style.lineHeight="1.4";el.style.textAlign="center";el.style.marginTop="7px";el.style.letterSpacing=".2px";}
   pendingLoginNotice="";
 }
 function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){
   const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"";
-  // Hard guard: the large ban overlay is ONLY allowed while the authenticated
-  // application view is active. On Login, show only the small red notice.
-  const loginIsActive=!loginView.classList.contains("hidden")||appView.classList.contains("hidden")||!auth?.currentUser;
-  if(loginIsActive){
-    const old=document.getElementById("hfActionScreen");if(old)old.remove();
-    pendingLoginNotice="akun anda diblokir";
-    showLoginBanNotice();
-    return;
-  }
+  // Ban screen is only triggered from an authenticated ban check/listener.
+  // Force the app shell to be visible first so the modal never renders on Login.
+  const old=document.getElementById("hfActionScreen");if(old)old.remove();
+  const supportBlank=document.getElementById("hfSupportBlankPage");if(supportBlank)supportBlank.remove();
   loginView.classList.add("hidden");
   appView.classList.remove("hidden");
   document.body.classList.add("hf-authenticated");
