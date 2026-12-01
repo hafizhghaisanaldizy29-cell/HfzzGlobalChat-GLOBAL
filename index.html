@@ -1560,7 +1560,10 @@ function toast(msg){const el=$("toast");if(!el)return;el.textContent=String(msg?
   style.textContent="body:not(.hf-authenticated) #hfActionScreen{display:none!important;visibility:hidden!important;pointer-events:none!important} body:not(.hf-authenticated) #hfSupportBlankPage{display:none!important}";
   document.head.appendChild(style);
 })();
-function resetToLoginScreen(){
+function resetToLoginScreen({preserveCredentials=false}={}){
+  // Preserve entered/remembered login fields when returning from ban overlay.
+  const savedEmail=preserveCredentials?($("authEmail")?.value||localStorage.getItem("fzhRememberEmail")||""):"";
+  const savedPassword=preserveCredentials?($("authPassword")?.value||localStorage.getItem("fzhRememberPassword")||""):"";
   // Pulihkan tampilan Login normal; tidak meninggalkan overlay, PIN gate,
   // halaman aplikasi, atau pesan error dari sesi yang diblokir.
   const overlay=document.getElementById("hfActionScreen");if(overlay)overlay.remove();
@@ -1571,6 +1574,7 @@ function resetToLoginScreen(){
   loginView.classList.remove("hidden");
   setAuthMode("login");
   ["authEmail","authPassword","authName","loginPin","loginPinConfirm"].forEach(id=>{const el=$(id);if(el)el.value="";});
+  if(preserveCredentials){if($("authEmail"))$("authEmail").value=savedEmail;if($("authPassword"))$("authPassword").value=savedPassword;}
   const error=$("loginError");if(error)error.textContent="";
   const submit=$("authSubmit");if(submit){submit.disabled=false;submit.textContent="Login ke akun";}
   window.scrollTo({top:0,behavior:"instant"});
@@ -1593,9 +1597,9 @@ function showActionScreen(kind,{detail="",expiry=""}={}){
  document.getElementById("hfActionPrimary").onclick=async()=>{
    if(banned){
      modal.remove();pendingLoginNotice="akun anda diblokir";loginBanNoticeVisible=true;
-     resetToLoginScreen();
+     resetToLoginScreen({preserveCredentials:true});
      try{if(auth?.currentUser)await signOut(auth);}catch(e){console.warn("Sign out akun banned:",e?.message||e);}
-     resetToLoginScreen();showLoginBanNotice();
+     resetToLoginScreen({preserveCredentials:true});showLoginBanNotice();
    }
    else if(insufficient){modal.remove();showPage("wallet");}
    else{modal.remove();showPage("dashboard")}
