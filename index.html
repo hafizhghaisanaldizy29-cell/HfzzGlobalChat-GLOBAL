@@ -1548,6 +1548,7 @@ let pendingLoginNotice="";
 let loginBanNoticeVisible=false;
 // Distinguish a ban found during a login-form attempt from a ban detected in an active app session.
 let loginAttemptFromLoginForm=false;
+let blockedLoginCredentials=null; // Keep typed credentials when a blocked login returns to the form.
 let app,auth,db,currentUser=null,unsubMessages=null,unsubPrivateMessages=null,unsubPrivateChatMeta=null,unsubUserStatus=null,activePage="dashboard",toastTimer,chatRefreshTimer=null,globalChatCountdownTimer=null,unsubCommunityStats=null,presenceTimer=null;
 const $=id=>document.getElementById(id);
 initHfDrawer();initHfSocialNav();
@@ -2792,6 +2793,7 @@ $("authForm").addEventListener("submit",async e=>{
       // Mark login-form sign-in so an already-banned account gets only the small notice,
       // not the full ban overlay meant for users banned while already inside the app.
       loginAttemptFromLoginForm=true;
+      blockedLoginCredentials={email,password};
       errorBox.textContent="Login sedang diproses…";errorBox.style.color="#c9b7ff";
       await signInWithEmailAndPassword(auth,email,password);
       errorBox.textContent="Password benar. Menyiapkan verifikasi PIN…";
@@ -2895,6 +2897,12 @@ if(configured){
           loginBanNoticeVisible=true;
           try{await signOut(auth);}catch(signOutErr){console.warn("Sign out blocked login:",signOutErr?.message||signOutErr);}
           resetToLoginScreen();
+          // Restore the exact email/password that the user entered; only the notice changes.
+          if(blockedLoginCredentials){
+            const emailField=$("authEmail"),passwordField=$("authPassword");
+            if(emailField)emailField.value=blockedLoginCredentials.email||"";
+            if(passwordField)passwordField.value=blockedLoginCredentials.password||"";
+          }
           showLoginBanNotice();
           return;
         }
@@ -2906,6 +2914,7 @@ if(configured){
         return;
       }
       loginAttemptFromLoginForm=false;
+      blockedLoginCredentials=null;
 
       currentUser={
         uid:user.uid,
