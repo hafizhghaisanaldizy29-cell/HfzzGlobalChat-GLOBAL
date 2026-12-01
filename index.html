@@ -2823,8 +2823,11 @@ if(configured){
       if(banStillActive&&!isAdmin){
         const when=banExpires?` sampai ${banExpires.toLocaleString("id-ID")}`:" permanen";
         const banMessage=`Akun ini sedang diblokir oleh OWNER${when}.`;
-        // Tetap di menu yang sedang dibuka; tampilkan layar blokir sebagai overlay.
-        // Sign-out baru dilakukan setelah pengguna menekan tombol KEMBALI.
+        // Tampilkan layar aplikasi (Dashboard) di belakang overlay blokir,
+        // bukan Login. Login baru ditampilkan setelah tombol KEMBALI ditekan.
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        document.body.classList.add("hf-authenticated");
         showBanScreen(banMessage,banExpires);
         return;
       }
@@ -2879,10 +2882,11 @@ if(configured){
                   return;
                 }catch(e){console.warn("Ban expiry watcher:",e.message);}
               }else{
-                pendingLoginNotice=`Akun ini sedang diblokir oleh OWNER${exp?` sampai ${exp.toLocaleString("id-ID")}`:" secara permanen"}. Silakan coba masuk kembali setelah akses dipulihkan.`;
+                const banMessage=`Akun ini sedang diblokir oleh OWNER${exp?` sampai ${exp.toLocaleString("id-ID")}`:" secara permanen"}.`;
+                // Ban aktif saat pengguna sedang berada di Dashboard/menu lain:
+                // tampilkan overlay di atas halaman yang sedang aktif, jangan sign-out.
                 if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
-                await signOut(auth);
-                showLoginBanNotice();
+                showBanScreen(banMessage,exp);
               }
             }
           },err=>console.warn("Status listener:",err.message));
