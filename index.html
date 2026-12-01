@@ -1550,10 +1550,19 @@ let app,auth,db,currentUser=null,unsubMessages=null,unsubPrivateMessages=null,un
 const $=id=>document.getElementById(id);
 initHfDrawer();initHfSocialNav();
 function toast(msg){const el=$("toast");if(!el)return;el.textContent=String(msg??"");el.classList.remove("hidden","toast-success","toast-error","toast-warning");const text=String(msg||"").toLowerCase();if(/gagal|error|ditolak|tidak berhasil|failed/.test(text))el.classList.add("toast-error");else if(/peringatan|tidak cukup|belum|warning/.test(text))el.classList.add("toast-warning");else if(/berhasil|success|terkirim|disimpan|diperbarui|diunggah|dihapus/.test(text))el.classList.add("toast-success");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),3600)}
+/* Hard guard: full ban overlay must never be visible on Login. */
+(function(){
+  if(document.getElementById("hfBanOverlayLoginGuard"))return;
+  const style=document.createElement("style");style.id="hfBanOverlayLoginGuard";
+  style.textContent="body:not(.hf-authenticated) #hfActionScreen{display:none!important;visibility:hidden!important;pointer-events:none!important} body:not(.hf-authenticated) #hfSupportBlankPage{display:none!important}";
+  document.head.appendChild(style);
+})();
 function resetToLoginScreen(){
   // Pulihkan tampilan Login normal; tidak meninggalkan overlay, PIN gate,
   // halaman aplikasi, atau pesan error dari sesi yang diblokir.
   const overlay=document.getElementById("hfActionScreen");if(overlay)overlay.remove();
+  document.getElementById("hfSupportBlankPage")?.remove();
+  document.body.classList.remove("hf-authenticated");
   const pinGate=$("pinGate");if(pinGate){pinGate.classList.add("hidden");pinGate.setAttribute("aria-hidden","true");}
   appView.classList.add("hidden");
   loginView.classList.remove("hidden");
@@ -1598,6 +1607,7 @@ function showLoginBanNotice(){
   const msg=pendingLoginNotice||"akun anda diblokir";
   // Login is deliberately only a small red notice; never leave the full ban modal here.
   clearBanPresentation();
+  document.getElementById("hfActionScreen")?.remove();
   loginView.classList.remove("hidden");appView.classList.add("hidden");
   document.body.classList.remove("hf-authenticated");
   const err=$("loginError");if(err)err.textContent="";
@@ -2788,6 +2798,8 @@ if(configured){
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
       appView.classList.add("hidden");document.body.classList.remove("hf-authenticated");
       clearBanPresentation();
+      // Defensive second cleanup: any delayed ban overlay must not survive on Login.
+      document.getElementById("hfActionScreen")?.remove();
       loginView.classList.remove("hidden");
       // Pada pemeriksaan Firebase pertama, pertahankan tab yang dipilih pengguna.
       // Reset ke Login hanya setelah sesi yang sudah aktif benar-benar berakhir.
