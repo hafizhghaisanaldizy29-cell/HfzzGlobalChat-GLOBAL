@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
-<title>Fzh Project V102 — TikTok Video Home</title>
+<title>HfzzGlobalChat V102 — TikTok Video Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1423,32 +1423,6 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 #hfSessionCheck .hf-session-foot{margin-top:24px;padding-top:15px;border-top:1px solid rgba(139,158,197,.12);color:#62718d;font:600 8px 'DM Sans',sans-serif;letter-spacing:1.5px}
 @keyframes hfSessionPulse{50%{opacity:.35;transform:scale(.72)}}
 @media(prefers-reduced-motion:reduce){#hfSessionCheck *{animation:none!important;transition:none!important}}
-
-#hfSessionCheck{background:radial-gradient(ellipse at 50% 20%,rgba(90,120,255,.25),transparent 42%),radial-gradient(ellipse at 75% 78%,rgba(0,225,255,.12),transparent 38%),linear-gradient(135deg,#060a14,#0b1022 55%,#090b18)!important;}
-#hfSessionCheck .hf-session-card{width:min(430px,100%);padding:38px 28px 30px;border-radius:30px;border:1px solid rgba(124,158,255,.32);background:linear-gradient(155deg,rgba(18,29,53,.97),rgba(10,16,31,.98));box-shadow:0 28px 100px rgba(0,0,0,.52),0 0 50px rgba(80,110,255,.13);transform:translateZ(0);animation:hfSessionCardEnter .65s cubic-bezier(.2,.8,.2,1) both;}
-#hfSessionCheck .hf-session-mark{width:70px;height:70px;border-radius:23px;animation:hfSessionIconFloat 3.6s ease-in-out infinite;box-shadow:0 0 32px rgba(76,213,235,.15),inset 0 0 18px rgba(90,120,255,.12);}
-#hfSessionCheck .hf-session-kicker{color:#83cfff;letter-spacing:3px;}
-#hfSessionCheck h2{font-size:clamp(25px,7vw,30px);letter-spacing:-1px;}
-#hfSessionCheck .hf-session-track{box-shadow:0 0 18px rgba(77,124,255,.12);}
-@keyframes hfSessionCardEnter{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes hfSessionIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){#hfSessionCheck .hf-session-card,#hfSessionCheck .hf-session-mark{animation:none!important}}
-</style>
-
-
-<style id="fzh-project-session-polish-153">
-#hfSessionCheck{background:radial-gradient(ellipse at 50% 16%,rgba(111,80,228,.24),transparent 48%),radial-gradient(ellipse at 78% 76%,rgba(42,205,228,.12),transparent 40%),#070b16!important}
-#hfSessionCheck .hf-session-card{border:1px solid rgba(117,143,210,.28)!important;background:linear-gradient(155deg,rgba(20,30,54,.96),rgba(10,16,31,.98))!important;box-shadow:0 28px 90px rgba(0,0,0,.45),0 0 48px rgba(77,124,255,.10)!important;animation:fzhSessionCardIn .65s cubic-bezier(.2,.75,.25,1) both}
-#hfSessionCheck .hf-session-mark{animation:fzhSessionFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(88,220,237,.24))}
-#hfSessionCheck .hf-session-kicker{letter-spacing:3px;color:#94aaff!important}
-#hfSessionCheck h2{letter-spacing:-.8px!important}
-#hfSessionCheck #hfSessionBar{background:linear-gradient(90deg,#4d7cff,#8060f0,#54d8e6)!important;box-shadow:0 0 18px rgba(86,217,232,.42)!important}
-#hfSessionCheck .hf-session-track{background:rgba(115,135,178,.18)!important}
-#hfSessionCheck .hf-session-dot{box-shadow:0 0 14px #56d9e8,0 0 24px rgba(86,217,232,.35)!important}
-#hfSessionCheck .hf-session-foot{letter-spacing:2px!important;color:#7586a5!important}
-@keyframes fzhSessionCardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes fzhSessionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){#hfSessionCheck .hf-session-card,#hfSessionCheck .hf-session-mark{animation:none!important}}
 </style>
 
 </head>
@@ -1479,16 +1453,16 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 <section id="hfSessionCheck" class="hf-session-hidden" aria-live="polite" aria-label="Check Session">
  <div class="hf-session-card">
   <div class="hf-session-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19 12a7.5 7.5 0 1 1-2.2-5.3L20 9"/><path d="m9 12 2 2 4-4"/></svg></div>
-  <div class="hf-session-kicker">FZH PROJECT • SECURE CONNECTION</div>
+  <div class="hf-session-kicker">HFZZ SECURE CONNECTION</div>
   <h2>Check Session</h2>
   <p class="hf-session-desc">Memeriksa sesi akun dan menyiapkan koneksi aman Anda. Mohon tunggu sebentar.</p>
   <div class="hf-session-progress-head"><span>MEMVERIFIKASI SESI</span><strong id="hfSessionPercent">0%</strong></div>
   <div class="hf-session-track"><div id="hfSessionBar"></div></div>
   <div class="hf-session-status"><i class="hf-session-dot"></i><span id="hfSessionStatus">Mengamankan sesi akun...</span></div>
-  <div class="hf-session-foot">Fzh Project&nbsp; · &nbsp;PRIVATE SESSION</div>
+  <div class="hf-session-foot">HFZZGLOBALCHAT&nbsp; · &nbsp;PRIVATE SESSION</div>
  </div>
 </section>
-<section id="welcomeIntro" class="intro-screen hidden" aria-label="Video sambutan Fzh Project">
+<section id="welcomeIntro" class="intro-screen hidden" aria-label="Video sambutan HfzzGlobalChat">
  <video id="welcomeIntroVideo" playsinline muted autoplay preload="auto" fetchpriority="high">
   <source src="assets/welcome-intro.mp4" type="video/mp4">
  </video>
@@ -1499,7 +1473,7 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
  <div class="pin-card" role="dialog" aria-modal="true" aria-labelledby="pinGateTitle">
   <div class="pin-lock">⌾</div>
   <h2 id="pinGateTitle">PIN Keamanan</h2>
-  <p id="pinGateText">Masukkan PIN 6 digit untuk melanjutkan ke Fzh Project.</p>
+  <p id="pinGateText">Masukkan PIN 6 digit untuk melanjutkan ke HfzzGlobalChat.</p>
   <div class="pin-field"><label for="loginPin">PIN 6 Digit</label><input id="loginPin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div>
   <div class="pin-field hidden" id="loginPinConfirmWrap"><label for="loginPinConfirm">Ulangi PIN</label><input id="loginPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div>
   <button class="primary-btn" id="pinGateSubmit" type="button">Verifikasi PIN</button>
@@ -1596,12 +1570,15 @@ function showActionScreen(kind,{detail="",expiry=""}={}){
  const desc=banned?(detail||"Akun ini sedang diblokir.") : insufficient?(detail||"Saldo Wallet belum mencukupi untuk membeli produk ini."): (detail||"Produk berhasil dibeli dan sudah aktif.");
  const modal=document.createElement("div");modal.id="hfActionScreen";
  modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(2,6,18,.94);display:grid;place-items:center;padding:20px;backdrop-filter:blur(12px)";
- modal.innerHTML=`<div style="width:min(460px,100%);text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#14233c,#101827);border:1px solid ${banned?'#ff6474':insufficient?'#e5ad54':'#43d69a'};box-shadow:0 24px 90px #0009;color:#fff"><div style="font-size:58px;margin-bottom:12px">${icon}</div><h2 style="font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:.5px;margin:0 0 12px">${title}</h2><p style="color:#c2cde0;line-height:1.7;margin:0 0 10px">${esc(desc)}</p>${expiry?`<p style="color:#ffd78a;font-size:13px;margin:0 0 18px">Masa ban berakhir: <b>${esc(expiry)}</b></p>`:'<div style="height:10px"></div>'}<button id="hfActionPrimary" style="width:100%;padding:14px 18px;border:0;border-radius:13px;background:${banned?'linear-gradient(120deg,#d94758,#8e263a)':insufficient?'linear-gradient(120deg,#e0a13a,#b96c22)':'linear-gradient(120deg,#20b879,#168c78)'};color:white;font-weight:900;font-size:14px;cursor:pointer">${banned?'SILAHKAN KEMBALI':insufficient?'ISI SALDO SEKARANG':'KEMBALI KE MENU'}</button></div>`;
+ modal.innerHTML=`<div style="width:min(460px,100%);text-align:center;padding:30px 24px;border-radius:24px;background:linear-gradient(145deg,#14233c,#101827);border:1px solid ${banned?'#ff6474':insufficient?'#e5ad54':'#43d69a'};box-shadow:0 24px 90px #0009;color:#fff"><div style="font-size:58px;margin-bottom:12px">${icon}</div><h2 style="font-size:clamp(22px,5vw,30px);font-weight:900;letter-spacing:.5px;margin:0 0 12px">${banned?'Akun Anda Terkena Ban':title}</h2><p style="color:#c2cde0;line-height:1.7;margin:0 0 10px">${esc(desc)}</p>${expiry?`<p style="color:#ffd78a;font-size:13px;margin:0 0 18px">Masa ban berakhir: <b>${esc(expiry)}</b></p>`:'<div style="height:10px"></div>'}${banned?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button id="hfActionSupport" style="padding:14px 12px;border:1px solid #5a7195;border-radius:13px;background:#263b59;color:white;font-weight:900;font-size:14px;cursor:pointer">SUPPORT</button><button id="hfActionPrimary" style="padding:14px 12px;border:0;border-radius:13px;background:linear-gradient(120deg,#d94758,#8e263a);color:white;font-weight:900;font-size:14px;cursor:pointer">KEMBALI</button></div>`:`<button id="hfActionPrimary" style="width:100%;padding:14px 18px;border:0;border-radius:13px;background:${insufficient?'linear-gradient(120deg,#e0a13a,#b96c22)':'linear-gradient(120deg,#20b879,#168c78)'};color:white;font-weight:900;font-size:14px;cursor:pointer">${insufficient?'ISI SALDO SEKARANG':'KEMBALI KE MENU'}</button>`}</div>`;
  document.body.appendChild(modal);
+ if(banned){
+   const support=document.getElementById("hfActionSupport");
+   if(support)support.onclick=()=>{modal.remove();const blank=document.createElement("div");blank.id="hfSupportBlankPage";blank.style.cssText="position:fixed;inset:0;z-index:100000;background:#000;";document.body.appendChild(blank);appView.classList.add("hidden");loginView.classList.add("hidden");};
+ }
  document.getElementById("hfActionPrimary").onclick=async()=>{
    if(banned){
-     // Tutup overlay dan pulihkan Login terlebih dahulu agar tidak ada
-     // layar kosong/error selama Firebase menyelesaikan sign-out.
+     modal.remove();
      resetToLoginScreen();
      try{if(auth?.currentUser)await signOut(auth);}catch(e){console.warn("Sign out akun banned:",e?.message||e);}
      resetToLoginScreen();
@@ -2528,7 +2505,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 let hfSessionCheckRunning=false;
 async function runHfSessionCheck(uid){
- if(hfSessionCheckRunning)return;
+ if(hfSessionCheckRunning||!uid)return;
  hfSessionCheckRunning=true;
  const screen=$("hfSessionCheck"),bar=$("hfSessionBar"),percent=$("hfSessionPercent"),status=$("hfSessionStatus");
  if(!screen||!bar||!percent){hfSessionCheckRunning=false;return;}
@@ -2537,7 +2514,7 @@ async function runHfSessionCheck(uid){
  await new Promise(resolve=>{
   let done=false;const finish=()=>{if(done)return;done=true;clearInterval(timer);bar.style.width="100%";percent.textContent="100%";status.textContent="Sesi terverifikasi. Membuka aplikasi...";setTimeout(resolve,220);};
   const timer=setInterval(()=>{
-   if(uid&&(!auth?.currentUser||auth.currentUser.uid!==uid)){clearInterval(timer);if(!done){done=true;resolve();}return;}
+   if(!auth?.currentUser||auth.currentUser.uid!==uid){clearInterval(timer);if(!done){done=true;resolve();}return;}
    const ratio=Math.min(1,(performance.now()-start)/duration),value=Math.floor(ratio*100);
    bar.style.width=value+"%";percent.textContent=value+"%";
    status.textContent=value<35?"Mengamankan sesi akun...":value<72?"Memverifikasi identitas...":value<100?"Menyiapkan koneksi...":"Sesi terverifikasi.";
@@ -2730,15 +2707,15 @@ document.addEventListener("click",e=>{
     setAuthMode("login");
   }
 });
-function authErrorMessage(code){const messages={"auth/email-already-in-use":"Email ini sudah terdaftar. Silakan login.","auth/invalid-email":"Format email tidak valid.","auth/weak-password":"Password terlalu lemah. Gunakan minimal 6 karakter.","auth/user-not-found":"Akun tidak ditemukan. Silakan daftar terlebih dahulu.","auth/wrong-password":"Password salah.","auth/invalid-credential":"Email atau password salah.","auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa saat.","auth/network-request-failed":"Koneksi internet bermasalah.","auth/operation-not-allowed":"Login email belum diaktifkan. Hubungi OWNER."};return messages[code]||("Gagal memproses akun: "+code)}
+function authErrorMessage(code){const messages={"auth/email-already-in-use":"Email ini sudah terdaftar. Silakan login.","auth/invalid-email":"Format email tidak valid.","auth/weak-password":"Password terlalu lemah. Gunakan minimal 6 karakter.","auth/user-not-found":"Akun tidak ditemukan. Silakan daftar terlebih dahulu.","auth/wrong-password":"Password salah.","auth/invalid-credential":"Email atau password salah.","auth/too-many-requests":"Terlalu banyak percobaan. Coba lagi beberapa saat.","auth/network-request-failed":"Koneksi internet bermasalah.","auth/operation-not-allowed":"Login Email/Password belum diaktifkan di Firebase Authentication."};return messages[code]||("Gagal memproses akun: "+code)}
 $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const errorBox=$("loginError"),submit=$("authSubmit");
   const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim(),username=name.replace(/^@/,"").toLowerCase();
   if($("rememberLogin")?.checked){localStorage.setItem("fzhRememberEmail",email)}else{localStorage.removeItem("fzhRememberEmail")}
   errorBox.textContent="";errorBox.style.color="#ff9292";
-  if(!configured){errorBox.textContent="Layanan akun belum tersedia. Hubungi OWNER.";return;}
-  if(!auth){errorBox.textContent="Layanan akun sedang disiapkan. Muat ulang halaman dan coba lagi.";return;}
+  if(!configured){errorBox.textContent="Firebase belum dikonfigurasi. Hubungi OWNER.";return;}
+  if(!auth){errorBox.textContent="Firebase Authentication belum siap. Refresh halaman dan coba lagi.";return;}
   if(authMode==="register"&&name.length<2){errorBox.textContent="Username minimal 2 karakter.";return;}
   if(!email){errorBox.textContent="Email wajib diisi.";return;}
   if(password.length<6){errorBox.textContent="Password minimal 6 karakter.";return;}
@@ -2777,12 +2754,6 @@ if(configured){
     const isInitialAuthState=!authStateInitialized;
     authStateInitialized=true;
     if(!user){
-      if(isInitialAuthState){
-        loginView.classList.add("hidden");
-        appView.classList.add("hidden");
-        document.body.classList.remove("hf-authenticated");
-        await runHfSessionCheck(null);
-      }
       stopMyPresence();
       currentUser=null;
       introShownForUid="";
@@ -2802,7 +2773,7 @@ if(configured){
       return;
     }
 
-    // Saat aplikasi memulihkan sesi lama ketika aplikasi dibuka kembali,
+    // Saat Firebase memulihkan sesi lama ketika aplikasi dibuka kembali,
     // tampilkan Check Session selama tepat 10 detik dan lewati video intro.
     const isRestoredSession=isInitialAuthState;
     if(isRestoredSession){
@@ -2813,7 +2784,7 @@ if(configured){
     try{
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
 
-      // Layanan autentikasi adalah sumber utama keberhasilan login.
+      // Firebase Authentication adalah sumber utama keberhasilan login.
       // Firestore profil hanya digunakan untuk melengkapi data, bukan untuk
       // menggagalkan login ketika profil/rules sedang bermasalah.
       let saved={};
@@ -2850,9 +2821,10 @@ if(configured){
 
       if(banStillActive&&!isAdmin){
         const when=banExpires?` sampai ${banExpires.toLocaleString("id-ID")}`:" permanen";
-        pendingLoginNotice=`Akun ini sedang diblokir oleh OWNER${when}. Silakan coba masuk kembali setelah masa pemblokiran berakhir.`;
-        await signOut(auth);
-        showLoginBanNotice();
+        const banMessage=`Akun ini sedang diblokir oleh OWNER${when}.`;
+        // Jangan tampilkan Login secara otomatis; tampilkan halaman ban dengan tombol Support/Kembali.
+        try{await signOut(auth);}catch(e){console.warn("Sign out akun banned:",e.message);}
+        showBanScreen(banMessage,banExpires);
         return;
       }
 
@@ -2936,7 +2908,7 @@ if(configured){
       showPage("dashboard");
     }catch(e){
       console.error("Auth bootstrap error:",e);
-      // Jangan blank putih. Autentikasi sudah berhasil, jadi masuk ke app
+      // Jangan blank putih. Firebase Auth sudah sukses, jadi masuk ke app
       // dengan data minimum jika bootstrap Firestore gagal.
       const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
       currentUser={uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",badges:[],selectedBadge:"",selectedBadges:[],isAdmin,role:isAdmin?"owner":"member",walletBalance:0,createdAtMillis:Date.parse(user.metadata.creationTime||"")||Date.now(),banned:false};
