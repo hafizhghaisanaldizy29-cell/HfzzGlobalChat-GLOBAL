@@ -1546,6 +1546,8 @@ const loginView=document.getElementById("loginView"), appView=document.getElemen
 const ADMIN_EMAIL="hafizhghaisanaldizy29@gmail.com";
 let pendingLoginNotice="";
 let loginBanNoticeVisible=false;
+// Distinguish a ban found during a login-form attempt from a ban detected in an active app session.
+let loginAttemptFromLoginForm=false;
 let app,auth,db,currentUser=null,unsubMessages=null,unsubPrivateMessages=null,unsubPrivateChatMeta=null,unsubUserStatus=null,activePage="dashboard",toastTimer,chatRefreshTimer=null,globalChatCountdownTimer=null,unsubCommunityStats=null,presenceTimer=null;
 const $=id=>document.getElementById(id);
 initHfDrawer();initHfSocialNav();
@@ -2787,11 +2789,15 @@ $("authForm").addEventListener("submit",async e=>{
       catch(profileErr){console.warn("Profil awal belum tersimpan:",profileErr);errorBox.textContent="Akun berhasil dibuat, tetapi profil Firestore belum tersimpan. Login tetap dilanjutkan.";}
       pendingPinSetup=true;
     }else{
+      // Mark login-form sign-in so an already-banned account gets only the small notice,
+      // not the full ban overlay meant for users banned while already inside the app.
+      loginAttemptFromLoginForm=true;
       errorBox.textContent="Login sedang diproses…";errorBox.style.color="#c9b7ff";
       await signInWithEmailAndPassword(auth,email,password);
       errorBox.textContent="Password benar. Menyiapkan verifikasi PIN…";
     }
   }catch(err){
+    loginAttemptFromLoginForm=false;
     console.error("Login/Register error",err);
     errorBox.style.color="#ff9292";
     errorBox.textContent=authErrorMessage(err?.code||err?.message||"unknown-error");
@@ -2882,14 +2888,24 @@ if(configured){
       if(banStillActive&&!isAdmin){
         const when=banExpires?` sampai ${banExpires.toLocaleString("id-ID")}`:" permanen";
         const banMessage=`Akun ini sedang diblokir oleh OWNER${when}.`;
-        // Tampilkan layar aplikasi (Dashboard) di belakang overlay blokir,
-        // bukan Login. Login baru ditampilkan setelah tombol KEMBALI ditekan.
+        if(loginAttemptFromLoginForm){
+          // Login attempt from the Login screen: sign out immediately and keep only the small red notice.
+          loginAttemptFromLoginForm=false;
+          pendingLoginNotice="akun anda diblokir";
+          loginBanNoticeVisible=true;
+          try{await signOut(auth);}catch(signOutErr){console.warn("Sign out blocked login:",signOutErr?.message||signOutErr);}
+          resetToLoginScreen();
+          showLoginBanNotice();
+          return;
+        }
+        // Ban detected while a restored/active authenticated session was inside the app: show overlay there.
         loginView.classList.add("hidden");
         appView.classList.remove("hidden");
         document.body.classList.add("hf-authenticated");
         showBanScreen(banMessage,banExpires);
         return;
       }
+      loginAttemptFromLoginForm=false;
 
       currentUser={
         uid:user.uid,
