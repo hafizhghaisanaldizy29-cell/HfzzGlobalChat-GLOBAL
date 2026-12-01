@@ -1609,6 +1609,7 @@ function showLoginBanNotice(){
   clearBanPresentation();
   document.getElementById("hfActionScreen")?.remove();
   loginView.classList.remove("hidden");appView.classList.add("hidden");
+  hfRemoveBanOverlayOnLogin();
   document.body.classList.remove("hf-authenticated");
   const err=$("loginError");if(err)err.textContent="";
   let notice=document.getElementById("hfBanNotice");
@@ -1616,6 +1617,25 @@ function showLoginBanNotice(){
   notice.textContent="akun anda diblokir";
   loginBanNoticeVisible=true;
   pendingLoginNotice="";
+}
+// HARD GUARD: overlay blokir besar tidak boleh berada di halaman Login.
+// Dipantau terus untuk mengatasi overlay yang dibuat ulang oleh callback Firebase.
+function hfLoginIsActive(){
+  const lv=document.getElementById("loginView"),av=document.getElementById("appView");
+  return !!(lv&&!lv.classList.contains("hidden")&&(!av||av.classList.contains("hidden")));
+}
+function hfRemoveBanOverlayOnLogin(){
+  if(hfLoginIsActive()){
+    const overlay=document.getElementById("hfActionScreen");
+    if(overlay)overlay.remove();
+  }
+}
+if(!window.__hfBanLoginGuardInstalled){
+  window.__hfBanLoginGuardInstalled=true;
+  const hfGuardObserver=new MutationObserver(hfRemoveBanOverlayOnLogin);
+  hfGuardObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  // Backup guard for any script that re-inserts overlay asynchronously.
+  window.setInterval(hfRemoveBanOverlayOnLogin,250);
 }
 function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){
   const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"";
