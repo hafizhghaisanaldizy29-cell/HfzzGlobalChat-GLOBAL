@@ -2823,8 +2823,8 @@ if(configured){
       if(banStillActive&&!isAdmin){
         const when=banExpires?` sampai ${banExpires.toLocaleString("id-ID")}`:" permanen";
         const banMessage=`Akun ini sedang diblokir oleh OWNER${when}.`;
-        // Jangan tampilkan Login secara otomatis; tampilkan halaman ban dengan tombol Support/Kembali.
-        try{await signOut(auth);}catch(e){console.warn("Sign out akun banned:",e.message);}
+        // Tetap di menu yang sedang dibuka; tampilkan layar blokir sebagai overlay.
+        // Sign-out baru dilakukan setelah pengguna menekan tombol KEMBALI.
         showBanScreen(banMessage,banExpires);
         return;
       }
