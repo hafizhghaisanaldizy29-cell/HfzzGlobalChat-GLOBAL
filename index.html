@@ -1640,6 +1640,23 @@ if(!window.__hfBanLoginGuardInstalled){
   // Backup guard for any script that re-inserts overlay asynchronously.
   window.setInterval(hfRemoveBanOverlayOnLogin,250);
 }
+function showFirstOpenBanPopup(reason="Akun ini diblokir.",expiresAt=null,uid=""){
+  const key=`hfBanFirstPopupShown:${uid||"unknown"}`;
+  try{if(localStorage.getItem(key)==="1")return false;}catch(e){}
+  const old=document.getElementById("hfActionScreen");if(old)old.remove();
+  const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"Permanen";
+  const modal=document.createElement("div");modal.id="hfActionScreen";
+  modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)";
+  modal.innerHTML=`<div style="width:min(470px,100%);min-height:390px;border-radius:34px;background:#211a31;color:#fff;padding:38px 28px 28px;box-shadow:0 24px 70px #0008;display:flex;flex-direction:column;font-family:inherit"><h2 style="font-size:28px;font-weight:800;margin:0 0 30px;letter-spacing:-.4px">Akun diblokir</h2><div style="font-size:16px;font-weight:700;color:#aaa3b9;margin:0 0 10px">Alasan ban:</div><div style="font-size:22px;line-height:1.45;margin:0 0 28px;overflow-wrap:anywhere">${esc(reason||"Akun Anda diblokir.")}</div><div style="font-size:16px;font-weight:700;color:#aaa3b9;margin:0 0 10px">Waktu ban:</div><div style="font-size:22px;font-weight:700;color:#ff526b;margin:0 0 auto">${esc(expiry)}</div><button id="hfFirstBanUnderstand" style="align-self:flex-end;margin-top:46px;border:0;background:transparent;color:#b06ce7;font-size:20px;font-weight:800;padding:12px 8px;cursor:pointer">Mengerti</button></div>`;
+  document.body.appendChild(modal);
+  try{localStorage.setItem(key,"1");}catch(e){}
+  modal.querySelector("#hfFirstBanUnderstand").onclick=async()=>{
+    modal.remove();pendingLoginNotice="akun anda diblokir";loginBanNoticeVisible=true;
+    try{await signOut(auth);}catch(e){console.warn("Sign out blocked restored session:",e?.message||e);}
+    resetToLoginScreen();showLoginBanNotice();
+  };
+  return true;
+}
 function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){
   const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"";
   // Ban screen is only triggered from an authenticated ban check/listener.
@@ -2636,7 +2653,34 @@ async function requireLoginPin(userData,uid,setup=false){
 }
 
 
-const rememberEmail=localStorage.getItem("fzhRememberEmail");if(rememberEmail&&$("authEmail")){ $("authEmail").value=rememberEmail; $("rememberLogin").checked=true; }
+// Remember Login: restore email + password when user opted in.
+const rememberEmail=localStorage.getItem("fzhRememberEmail");
+const rememberPassword=localStorage.getItem("fzhRememberPassword");
+if(rememberEmail&&$("authEmail")){
+  $("authEmail").value=rememberEmail;
+  if($("rememberLogin"))$("rememberLogin").checked=true;
+  if(rememberPassword&&$("authPassword"))$("authPassword").value=rememberPassword;
+}
+$("rememberLogin")?.addEventListener("change",()=>{
+  const checked=$("rememberLogin").checked;
+  if(checked){
+    const em=$("authEmail")?.value.trim().toLowerCase()||"";
+    const pw=$("authPassword")?.value||"";
+    if(em)localStorage.setItem("fzhRememberEmail",em);
+    if(pw)localStorage.setItem("fzhRememberPassword",pw);
+  }else{
+    localStorage.removeItem("fzhRememberEmail");
+    localStorage.removeItem("fzhRememberPassword");
+  }
+});
+// Keep saved credentials synchronized while opted in, including after blocked-login notices.
+["authEmail","authPassword"].forEach(id=>$(id)?.addEventListener("input",()=>{
+  if(!$("rememberLogin")?.checked)return;
+  const em=$("authEmail")?.value.trim().toLowerCase()||"";
+  const pw=$("authPassword")?.value||"";
+  if(em)localStorage.setItem("fzhRememberEmail",em);else localStorage.removeItem("fzhRememberEmail");
+  if(pw)localStorage.setItem("fzhRememberPassword",pw);else localStorage.removeItem("fzhRememberPassword");
+}));
 $("togglePassword")?.addEventListener("click",()=>{const input=$("authPassword"),btn=$("togglePassword");if(!input||!btn)return;const reveal=input.type==="password";input.type=reveal?"text":"password";btn.innerHTML=reveal?'<svg viewBox="0 0 24 24" focusable="false"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.7A10.8 10.8 0 0 1 12 5.5c6.3 0 9.8 6.5 9.8 6.5a16 16 0 0 1-3.1 3.8M6.2 6.2C3.6 8 2.2 12 2.2 12s3.5 6.5 9.8 6.5a10 10 0 0 0 3-.5"/></svg>':'<svg viewBox="0 0 24 24" focusable="false"><path d="M2.2 12s3.5-6.5 9.8-6.5 9.8 6.5 9.8 6.5-3.5 6.5-9.8 6.5S2.2 12 2.2 12Z"/><circle cx="12" cy="12" r="3.1"/></svg>';btn.setAttribute("aria-label",reveal?"Sembunyikan password":"Tampilkan password")});
 
 const fzhTermsOverlay=$("fzhTermsOverlay");
@@ -2769,7 +2813,13 @@ $("authForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const errorBox=$("loginError"),submit=$("authSubmit");
   const email=$("authEmail").value.trim().toLowerCase(),password=$("authPassword").value,name=$("authName").value.trim(),username=name.replace(/^@/,"").toLowerCase();
-  if($("rememberLogin")?.checked){localStorage.setItem("fzhRememberEmail",email)}else{localStorage.removeItem("fzhRememberEmail")}
+  if($("rememberLogin")?.checked){
+    localStorage.setItem("fzhRememberEmail",email);
+    localStorage.setItem("fzhRememberPassword",password);
+  }else{
+    localStorage.removeItem("fzhRememberEmail");
+    localStorage.removeItem("fzhRememberPassword");
+  }
   errorBox.textContent="";errorBox.style.color="#ff9292";
   if(!configured){errorBox.textContent="Firebase belum dikonfigurasi. Hubungi OWNER.";return;}
   if(!auth){errorBox.textContent="Firebase Authentication belum siap. Refresh halaman dan coba lagi.";return;}
@@ -2906,7 +2956,15 @@ if(configured){
           showLoginBanNotice();
           return;
         }
-        // Ban detected while a restored/active authenticated session was inside the app: show overlay there.
+        // On first website open with a restored banned session, show the compact
+        // login-style popup once; later blocked login attempts only show the red notice.
+        if(isRestoredSession){
+          loginView.classList.add("hidden");appView.classList.add("hidden");
+          document.body.classList.remove("hf-authenticated");
+          showFirstOpenBanPopup(saved.banReason||banMessage,banExpires,user.uid);
+          return;
+        }
+        // Ban detected while actively inside another app menu: use the full overlay.
         loginView.classList.add("hidden");
         appView.classList.remove("hidden");
         document.body.classList.add("hf-authenticated");
