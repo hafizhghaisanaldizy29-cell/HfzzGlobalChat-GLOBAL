@@ -1744,6 +1744,120 @@ button:active{transform:scale(.985)}
   #loginView .login-card,#loginView .login-hero-video{scroll-behavior:auto!important}
 }
 </style>
+<style id="fzh-joker-spacing-only-final">
+/* SPACING ONLY: Joker video/photo dimensions and rendering remain untouched. */
+@media (max-width:600px){
+/* Equalize the visual breathing room above and below the Joker video. */
+#loginView .auth-heading{margin-bottom:32px!important;}
+#loginView .login-hero-video{margin-bottom:22px!important;}
+}
+@media (min-width:601px){
+#loginView .auth-heading{margin-bottom:26px!important;}
+#loginView .login-hero-video{margin-bottom:28px!important;}
+}
+@media (max-width:380px){
+#loginView .auth-heading{margin-bottom:30px!important;}
+#loginView .login-hero-video{margin-bottom:20px!important;}
+}
+</style>
+
+<style id="fzh-final-joker-spacing-fix">
+/* FINAL LOGIN SPACING: foto Joker tidak disentuh. Hanya ruang kosong di atas/bawahnya. */
+@media (max-width:600px){
+  #loginView .auth-heading{
+    margin-bottom:42px!important;
+  }
+  #loginView .login-hero-video{
+    margin-top:0!important;
+    margin-bottom:42px!important;
+  }
+}
+</style>
+
+<style id="fzh-scroll-space-equal-fix-v1">
+/* Ruang gulir atas & bawah dibuat sama. Tidak mengubah ukuran/foto Joker. */
+@media (max-width: 600px){
+  #loginView.login-wrap{
+    display:block!important;
+    min-height:100svh!important;
+    height:100svh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:60px 0!important;
+  }
+  #loginView .login-card{
+    width:100%!important;
+    max-width:610px!important;
+    min-height:calc(100svh - 120px)!important;
+    margin:0 auto!important;
+  }
+}
+@media (max-height:760px) and (max-width:600px){
+  #loginView.login-wrap{padding:50px 0!important;}
+  #loginView .login-card{min-height:calc(100svh - 100px)!important;}
+}
+</style>
+
+<style id="fzh-equal-scroll-space-final">
+/* FINAL: ruang gulir ATAS dan BAWAH dibuat benar-benar sama.
+   Tidak mengubah ukuran/crop/aspect-ratio foto Joker. */
+#loginView.login-wrap{
+  --fzh-scroll-space:56px;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  min-height:calc(100svh + (var(--fzh-scroll-space) * 2))!important;
+  height:auto!important;
+  padding:var(--fzh-scroll-space) 0!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+#loginView.login-wrap > .login-card{
+  flex:0 0 auto!important;
+  min-height:calc(100svh - (var(--fzh-scroll-space) * 2))!important;
+  height:auto!important;
+  margin:0 auto!important;
+}
+@media(max-width:600px){
+  #loginView.login-wrap{--fzh-scroll-space:56px!important;}
+}
+@media(max-height:760px){
+  #loginView.login-wrap{--fzh-scroll-space:48px!important;}
+}
+</style>
+
+<style id="hfzz-welcome-only-menu-fix">
+/* ONLY change the Joker/menu photo mark into WELCOME. Everything else is untouched. */
+.sidebar .brand .brand-icon{
+  width:100%!important;
+  min-width:0!important;
+  height:54px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  font:900 16px/1 "Space Grotesk",system-ui,sans-serif!important;
+  letter-spacing:2.2px!important;
+  color:#fff!important;
+  background:linear-gradient(135deg,#4d7cff 0%,#6254eb 52%,#56d9e8 100%)!important;
+  border:1px solid rgba(137,171,255,.38)!important;
+  box-shadow:0 10px 30px rgba(77,124,255,.22),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.24)!important;
+}
+.sidebar .brand .brand-icon:after{
+  inset:4px!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:12px!important;
+  animation:none!important;
+}
+@media(max-width:800px){
+  .sidebar .brand .brand-icon{width:76px!important;height:46px!important;font-size:10px!important;letter-spacing:1.5px!important;border-radius:14px!important}
+}
+@media(max-width:480px){
+  .sidebar .brand .brand-icon{width:70px!important;height:43px!important;font-size:9px!important;letter-spacing:1.3px!important}
+}
+</style>
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -1803,7 +1917,7 @@ button:active{transform:scale(.985)}
 <section id="appView" class="app hidden">
  <div class="hf-drawer-backdrop" id="hfDrawerBackdrop"></div>
  <aside class="sidebar">
-  <div class="brand"><div class="brand-icon">H</div><div class="brand-text"><strong>Fzh Project</strong><small>CONNECT WORLDWIDE</small></div></div>
+  <div class="brand"><div class="brand-icon">WELCOME</div><div class="brand-text"><strong>Fzh Project</strong><small>CONNECT WORLDWIDE</small></div></div>
   <div class="nav-label">WORKSPACE</div>
   <button class="nav-btn" data-page="dashboard" title="Dashboard"><span class="ico">🏠</span><span class="label">Dashboard</span></button>
   <button class="nav-btn" data-page="videoHome" title="Beranda Video"><span class="ico">🎬</span><span class="label">Beranda Video</span></button>
@@ -3813,6 +3927,42 @@ document.addEventListener('pointerdown',()=>{if(window.hfAbuseAudioNeedsTap){con
 @media(max-width:520px){#fzhTermsSheet{border-radius:22px 22px 0 0!important}#fzhTermsSheet .fzh-terms-header{padding:0 20px!important}#fzhTermsSheet .fzh-terms-content{padding:16px 16px 18px!important}#fzhTermsSheet .fzh-terms-item{padding:15px 13px!important;margin-bottom:12px!important;gap:11px!important;border-radius:12px!important}}
 </style>
 
+
+
+<style id="fzh-real-scroll-space-equal-final">
+/* REAL FINAL: ruang gulir fisik di dalam loginView.
+   Ruang kosong paling atas dan paling bawah dibuat sama persis.
+   Tidak mengubah video/foto Joker. */
+#loginView.login-wrap{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:calc(100svh + 112px)!important;
+  padding-top:56px!important;
+  padding-bottom:56px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#loginView.login-wrap > .login-card{
+  min-height:calc(100svh - 112px)!important;
+  height:auto!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+@media(max-height:760px){
+  #loginView.login-wrap{
+    min-height:calc(100svh + 96px)!important;
+    padding-top:48px!important;
+    padding-bottom:48px!important;
+  }
+  #loginView.login-wrap > .login-card{min-height:calc(100svh - 96px)!important;}
+}
+</style>
 </body>
 
 <style id="hf-v102-tiktok-video-home">
