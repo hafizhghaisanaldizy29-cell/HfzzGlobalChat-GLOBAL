@@ -1545,6 +1545,7 @@ const configured = true;
 const loginView=document.getElementById("loginView"), appView=document.getElementById("appView"), pageContent=document.getElementById("pageContent");
 const ADMIN_EMAIL="hafizhghaisanaldizy29@gmail.com";
 let pendingLoginNotice="";
+let loginBanNoticeVisible=false;
 let app,auth,db,currentUser=null,unsubMessages=null,unsubPrivateMessages=null,unsubPrivateChatMeta=null,unsubUserStatus=null,activePage="dashboard",toastTimer,chatRefreshTimer=null,globalChatCountdownTimer=null,unsubCommunityStats=null,presenceTimer=null;
 const $=id=>document.getElementById(id);
 initHfDrawer();initHfSocialNav();
@@ -1579,7 +1580,7 @@ function showActionScreen(kind,{detail="",expiry=""}={}){
  }
  document.getElementById("hfActionPrimary").onclick=async()=>{
    if(banned){
-     modal.remove();pendingLoginNotice="akun anda diblokir";
+     modal.remove();pendingLoginNotice="akun anda diblokir";loginBanNoticeVisible=true;
      resetToLoginScreen();
      try{if(auth?.currentUser)await signOut(auth);}catch(e){console.warn("Sign out akun banned:",e?.message||e);}
      resetToLoginScreen();showLoginBanNotice();
@@ -1588,12 +1589,22 @@ function showActionScreen(kind,{detail="",expiry=""}={}){
    else{modal.remove();showPage("dashboard")}
  };
 }
+function clearBanPresentation(){
+  document.getElementById("hfActionScreen")?.remove();
+  document.getElementById("hfSupportBlankPage")?.remove();
+  document.getElementById("hfBanNotice")?.remove();
+}
 function showLoginBanNotice(){
-  const msg=pendingLoginNotice;if(!msg)return;
-  const overlay=document.getElementById("hfActionScreen");if(overlay)overlay.remove();
+  const msg=pendingLoginNotice||"akun anda diblokir";
+  // Login is deliberately only a small red notice; never leave the full ban modal here.
+  clearBanPresentation();
   loginView.classList.remove("hidden");appView.classList.add("hidden");
   document.body.classList.remove("hf-authenticated");
-  const el=$("loginError");if(el){el.textContent=msg;el.style.color="#ff526b";el.style.fontSize="11px";el.style.fontWeight="700";el.style.lineHeight="1.4";el.style.textAlign="center";el.style.marginTop="7px";el.style.letterSpacing=".2px";}
+  const err=$("loginError");if(err)err.textContent="";
+  let notice=document.getElementById("hfBanNotice");
+  if(!notice){notice=document.createElement("div");notice.id="hfBanNotice";notice.setAttribute("role","status");notice.style.cssText="color:#ff526b;font-size:11px;font-weight:700;line-height:1.4;text-align:center;margin:7px 0;letter-spacing:.2px";const anchor=$("loginError");if(anchor)anchor.insertAdjacentElement("afterend",notice);else loginView.appendChild(notice);}
+  notice.textContent="akun anda diblokir";
+  loginBanNoticeVisible=true;
   pendingLoginNotice="";
 }
 function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){
@@ -2776,13 +2787,13 @@ if(configured){
       cleanupSession();
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
       appView.classList.add("hidden");document.body.classList.remove("hf-authenticated");
-      const staleBanOverlay=document.getElementById("hfActionScreen");if(staleBanOverlay)staleBanOverlay.remove();
+      clearBanPresentation();
       loginView.classList.remove("hidden");
       // Pada pemeriksaan Firebase pertama, pertahankan tab yang dipilih pengguna.
       // Reset ke Login hanya setelah sesi yang sudah aktif benar-benar berakhir.
       if(!isInitialAuthState)setAuthMode("login");
-      const authErr=$("loginError");if(authErr&&!pendingLoginNotice)authErr.textContent="";
-      if(pendingLoginNotice)showLoginBanNotice();
+      const authErr=$("loginError");if(authErr)authErr.textContent="";
+      if(pendingLoginNotice||loginBanNoticeVisible)showLoginBanNotice();
       const submit=$("authSubmit");if(submit){submit.disabled=false;submit.textContent=authMode==="register"?"Buat akun":"Login ke akun";}
       return;
     }
@@ -2795,6 +2806,9 @@ if(configured){
       if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
     }
 
+    // Remove the login-only ban notice as soon as an authenticated session is restored.
+    document.getElementById("hfBanNotice")?.remove();
+    loginBanNoticeVisible=false;
     try{
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
 
