@@ -1594,7 +1594,22 @@ function showLoginBanNotice(){
   const el=$("loginError");if(el){el.textContent=msg;el.style.color="#ff526b";el.style.fontSize="11px";el.style.fontWeight="700";el.style.lineHeight="1.4";el.style.textAlign="center";el.style.marginTop="7px";el.style.letterSpacing=".2px";}
   pendingLoginNotice="";
 }
-function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"";showActionScreen("ban",{detail:reason,expiry});}
+function showBanScreen(reason="Akun ini sedang diblokir.",expiresAt=null){
+  const expiry=expiresAt instanceof Date?expiresAt.toLocaleString("id-ID"):"";
+  // Hard guard: the large ban overlay is ONLY allowed while the authenticated
+  // application view is active. On Login, show only the small red notice.
+  const loginIsActive=!loginView.classList.contains("hidden")||appView.classList.contains("hidden")||!auth?.currentUser;
+  if(loginIsActive){
+    const old=document.getElementById("hfActionScreen");if(old)old.remove();
+    pendingLoginNotice="akun anda diblokir";
+    showLoginBanNotice();
+    return;
+  }
+  loginView.classList.add("hidden");
+  appView.classList.remove("hidden");
+  document.body.classList.add("hf-authenticated");
+  showActionScreen("ban",{detail:reason,expiry});
+}
 function showInsufficientBalanceScreen(message){showActionScreen("insufficient",{detail:message});}
 function showPurchaseSuccessScreen(label){showActionScreen("success",{detail:`Pembelian ${label||"produk"} berhasil. Produk sudah aktif di akun kamu.`});}
 
@@ -2764,6 +2779,7 @@ if(configured){
       cleanupSession();
       if(unsubUserStatus){unsubUserStatus();unsubUserStatus=null;}
       appView.classList.add("hidden");document.body.classList.remove("hf-authenticated");
+      const staleBanOverlay=document.getElementById("hfActionScreen");if(staleBanOverlay)staleBanOverlay.remove();
       loginView.classList.remove("hidden");
       // Pada pemeriksaan Firebase pertama, pertahankan tab yang dipilih pengguna.
       // Reset ke Login hanya setelah sesi yang sudah aktif benar-benar berakhir.
