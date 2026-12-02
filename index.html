@@ -2609,7 +2609,7 @@ function renderFzhCreator(){
   }catch(e){const msg=e?.message||"Permintaan gagal.";output.textContent="Belum dapat membuat konsep.\n\n"+msg+"\n\nPastikan Firebase Function fzhCreatorGenerate sudah dipasang dan GEMINI_API_KEY sudah dikonfigurasi oleh Owner.";state.textContent="GAGAL / BELUM DIKONFIGURASI";toast(msg)}
   finally{btn.disabled=false;btn.textContent="✨ BUAT KONSEP DENGAN AI"}
  };
- try{const status=await httpsCallable(functionsClient,"fzhCreatorStatus")({});const d=status.data||{};$("fzhcCredits").textContent=d.unlimited?"Tanpa batas":`${d.remainingCredits??0} kredit tersisa hari ini`}catch(e){$("fzhcCredits").textContent="Backend belum aktif"}
+ void (async()=>{try{const status=await httpsCallable(functionsClient,"fzhCreatorStatus")({});const d=status.data||{};$("fzhcCredits").textContent=d.unlimited?"Tanpa batas":`${d.remainingCredits??0} kredit tersisa hari ini`}catch(e){$("fzhcCredits").textContent="Backend belum aktif"}})();
 }
 
 let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="videoHome")renderVideoHome();else if(page==="fzhCreator")renderFzhCreator();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
@@ -3017,10 +3017,14 @@ if(configured){
 
       setTopProfile();
       startAnnouncements();startOwnerNotifications();startOwnerVotes();startOwnerControlState();
-      if(!isRestoredSession) await playWelcomeIntro(user.uid);
+      // Jangan menahan perpindahan dari halaman Login karena video intro.
+      // Setelah autentikasi + PIN valid, dashboard langsung dibuka; intro berjalan terpisah.
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
       showPage("dashboard");
+      if(!isRestoredSession){
+        try{void playWelcomeIntro(user.uid);}catch(introErr){console.warn("Intro dilewati:",introErr);}
+      }
     }catch(e){
       console.error("Auth bootstrap error:",e);
       // Jangan blank putih. Firebase Auth sudah sukses, jadi masuk ke app
