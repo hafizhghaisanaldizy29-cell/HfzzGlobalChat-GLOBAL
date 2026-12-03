@@ -2663,7 +2663,15 @@ async function renderBugPage(){
    <div class="hf-wa-codebox" id="hfWaCodeBox"><div class="hf-wa-code-label">KODE PAIRING RESMI DARI WHATSAPP</div><div class="hf-wa-code" id="hfWaCode">—</div><button type="button" class="hf-wa-btn" id="hfWaCopy">COPY CODE</button></div>
    <div class="hf-wa-steps"><b>Cara menautkan:</b><br>1. Buka WhatsApp di ponsel.<br>2. Pilih <b>Perangkat Tertaut</b> → <b>Tautkan perangkat</b>.<br>3. Pilih <b>Tautkan dengan nomor telepon</b>.<br>4. Masukkan kode 8 karakter yang tampil di atas.</div>
    <p class="hf-wa-note" id="hfWaMessage" aria-live="polite">Masukkan nomor dengan kode negara, tanpa tanda +. Contoh Indonesia: 62812xxxxxxx.</p>
-   <p class="hf-wa-note">Koneksi membutuhkan backend Node.js aktif dengan penyimpanan sesi permanen. Kode hanya ditampilkan setelah diterima dari WhatsApp. Jangan bagikan kode pairing kepada siapa pun. Tidak ada fitur membaca atau mengirim pesan.</p>
+   <p class="hf-wa-note">Koneksi membutuhkan backend Node.js aktif dengan penyimpanan sesi permanen. Kode hanya ditampilkan setelah diterima dari WhatsApp. Jangan bagikan kode pairing kepada siapa pun.</p>
+  </section>
+  <section class="hf-wa-panel" aria-label="Send selected bug type" style="margin-top:0;border-color:rgba(128,151,238,.3);background:linear-gradient(145deg,rgba(35,39,83,.72),rgba(12,23,40,.98))">
+   <div class="hf-wa-top"><div class="hf-wa-icon" style="background:#7e8cff20;border-color:#8e9cff55;color:#c4ccff">➤</div><div><h3 class="hf-wa-title">SEND NOW</h3><p class="hf-wa-sub">Kirim tipe yang dipilih ke nomor target melalui WhatsApp pengirim yang sudah terhubung.</p></div></div>
+   <div id="hfWaSelectedType" class="hf-wa-status" style="border-color:#8795ff44;background:#10152b">Belum ada BUG TYPE yang dipilih.</div>
+   <label for="hfWaTarget" style="display:block;margin-top:13px;color:#d7dcff;font-size:10px;font-weight:800">TARGET NUMBER</label>
+   <input id="hfWaTarget" class="hf-wa-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="Contoh: 6281234567890" maxlength="18" style="border-color:#8795ff66">
+   <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfWaSendNow" style="border-color:#9ba5ff88;background:linear-gradient(110deg,#596be866,#7659d944)">SEND NOW</button></div>
+   <p class="hf-wa-note" id="hfWaSendStatus" aria-live="polite">Pilih satu BUG TYPE, hubungkan nomor pengirim, lalu masukkan nomor target. Pengiriman mengirim notifikasi WhatsApp berisi tipe terpilih; tidak menjalankan payload yang merusak aplikasi/perangkat.</p>
   </section>
   ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
@@ -2683,6 +2691,8 @@ async function renderBugPage(){
    const active=b.dataset.bugChoice===selectedBug;b.classList.toggle("is-selected",active);
    b.querySelector(".hf-bug-select").textContent=active?"SELECTED":"SELECT";
   });
+  const selectedLabel=document.getElementById("hfWaSelectedType");
+  if(selectedLabel)selectedLabel.textContent=selectedBug?"BUG TYPE DIPILIH: "+(tools.find(t=>t.id===selectedBug)?.name||selectedBug):"Belum ada BUG TYPE yang dipilih.";
   if(owner){
    const editor=document.getElementById("hfBugFunctionEditor"),hint=document.getElementById("hfBugEditorHint"),saveBtn=document.getElementById("hfBugSaveCode");
    if(selectedBug){editor.value=bugCodeData[selectedBug]??makeSafeDefault(selectedBug);editor.disabled=false;saveBtn.disabled=false;hint.textContent="Mengedit: "+tools.find(t=>t.id===selectedBug).name;}
@@ -2692,6 +2702,19 @@ async function renderBugPage(){
  pageContent.querySelectorAll("[data-bug-choice]").forEach(btn=>btn.addEventListener("click",()=>{
   selectedBug=selectedBug===btn.dataset.bugChoice?null:btn.dataset.bugChoice;updateSelection();
  }));
+ document.getElementById("hfWaSendNow")?.addEventListener("click",async()=>{
+  const target=(document.getElementById("hfWaTarget")?.value||"").replace(/\D/g,"");
+  const status=document.getElementById("hfWaSendStatus"),button=document.getElementById("hfWaSendNow");
+  if(!selectedBug){if(status)status.textContent="Pilih BUG TYPE terlebih dahulu.";return}
+  if(target.length<10||target.length>15){if(status)status.textContent="TARGET NUMBER tidak valid. Gunakan kode negara, contoh 6281234567890.";return}
+  button.disabled=true;if(status)status.textContent="Mengirim tipe terpilih melalui sesi WhatsApp…";
+  try{
+   const data=await waRequest("/api/whatsapp/send-type","POST",{targetNumber:target,bugType:selectedBug});
+   if(status)status.textContent=data.message||"Notifikasi tipe berhasil dikirim.";
+   toast("Pengiriman WhatsApp berhasil.");
+  }catch(e){if(status)status.textContent="Pengiriman gagal: "+e.message;toast("Pengiriman gagal: "+e.message)}
+  finally{button.disabled=false}
+ });
  if(owner){
   const editor=document.getElementById("hfBugFunctionEditor");
   editor.addEventListener("input",()=>{
