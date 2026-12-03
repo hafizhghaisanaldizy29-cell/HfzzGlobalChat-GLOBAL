@@ -1566,6 +1566,10 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 @keyframes hfOwnerReveal{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}@keyframes hfOwnerPulse{50%{opacity:.35;transform:scale(.75)}}
 @media(max-width:600px){.hf-owner-event-banner{margin:8px 9px 0;border-radius:17px}.hf-owner-event-inner{grid-template-columns:42px minmax(0,1fr) 30px;gap:9px;padding:11px}.hf-owner-event-crown{width:40px;height:40px;font-size:20px}.hf-owner-event-copy p{font-size:11px}.hf-owner-event-copy strong{font-size:12px}}
 </style>
+<script>
+  // Ganti URL ini setelah backend WhatsApp Pairing berhasil di-deploy (gunakan HTTPS).
+  window.FZH_WA_API_BASE = "";
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -2637,43 +2641,43 @@ async function renderBugPage(){
  .hf-bug-editor h3{margin:0 0 8px;color:#c9dcff;font-size:13px}.hf-bug-editor p{font-size:11px;line-height:1.6;color:#9eacc2}
  .hf-bug-editor textarea{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;border:1px solid #7893c344;border-radius:12px;background:#070e1a;color:#d9e6ff;padding:12px;font:11px/1.6 ui-monospace,monospace}
  .hf-bug-save{margin-top:10px;border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(100deg,#536fe5,#7858d9);color:white;font-weight:800}
- .hf-wa-panel{margin:0 2px 20px;padding:17px;border-radius:19px;border:1px solid rgba(94,190,157,.25);background:linear-gradient(145deg,rgba(19,54,53,.72),rgba(12,23,40,.96));box-shadow:0 12px 30px #0003}
- .hf-wa-top{display:flex;align-items:center;gap:12px}.hf-wa-icon{width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;background:#25d36620;border:1px solid #25d36655;color:#7ce6a2;font-size:22px}
+ .hf-wa-panel{margin:20px 2px 20px;padding:18px;border-radius:20px;border:1px solid rgba(94,190,157,.28);background:linear-gradient(145deg,rgba(19,54,53,.72),rgba(12,23,40,.98));box-shadow:0 12px 30px #0003}
+ .hf-wa-top{display:flex;align-items:center;gap:12px}.hf-wa-icon{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:grid;place-items:center;background:#25d36620;border:1px solid #25d36655;color:#7ce6a2;font-size:23px}
  .hf-wa-title{margin:0;color:#e9fff2;font-size:14px;font-weight:900}.hf-wa-sub{margin:4px 0 0;color:#9fb9ad;font-size:10px;line-height:1.5}
  .hf-wa-status{display:flex;align-items:center;gap:9px;margin:15px 0 12px;padding:11px 12px;border-radius:12px;background:#07151a;border:1px solid #5b9c8040;color:#d9f8e6;font-size:12px;font-weight:800}
- .hf-wa-dot{width:9px;height:9px;border-radius:50%;background:#a9b5c5;box-shadow:0 0 10px currentColor}.hf-wa-actions{display:flex;gap:8px;flex-wrap:wrap}
- .hf-wa-btn{border:1px solid #76c99a55;border-radius:10px;padding:9px 11px;background:#1c8c5722;color:#dfffea;font-size:10px;font-weight:800}.hf-wa-btn.secondary{border-color:#8ea3c344;background:#7288a21a;color:#d7e3f7}
- .hf-wa-note{margin:10px 0 0;color:#8fa99d;font-size:9px;line-height:1.55}
+ .hf-wa-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#a9b5c5;box-shadow:0 0 10px currentColor}.hf-wa-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ .hf-wa-btn{border:1px solid #76c99a66;border-radius:11px;padding:11px 15px;background:linear-gradient(110deg,#16824f44,#1c8c5722);color:#dfffea;font-size:10px;font-weight:900;letter-spacing:.4px}.hf-wa-btn:disabled{opacity:.5}.hf-wa-btn.secondary{border-color:#8ea3c344;background:#7288a21a;color:#d7e3f7}
+ .hf-wa-input{display:block;width:100%;box-sizing:border-box;margin-top:14px;padding:13px 14px;border-radius:12px;border:1px solid #76c99a55;background:#07131a;color:#effff5;font-size:13px;outline:none}.hf-wa-input:focus{border-color:#5ce69b;box-shadow:0 0 0 3px #25d36618}.hf-wa-codebox{display:none;margin-top:14px;padding:15px;border-radius:14px;background:#07151a;border:1px dashed #65d99b77;text-align:center}.hf-wa-code-label{font-size:9px;letter-spacing:1.4px;color:#9fb9ad;font-weight:900}.hf-wa-code{margin:8px 0;color:#8df0b4;font-size:27px;font-weight:1000;letter-spacing:5px;word-break:break-word}.hf-wa-steps{margin:13px 0 0;padding:12px 14px;border-radius:12px;background:#ffffff08;color:#b8c9c1;font-size:10px;line-height:1.8}.hf-wa-steps b{color:#e6fff0}.hf-wa-note{margin:11px 0 0;color:#8fa99d;font-size:9px;line-height:1.6}.hf-wa-error{color:#ffb4b4!important}
+ @media(max-width:360px){.hf-wa-code{font-size:23px;letter-spacing:3px}}
  @media(max-width:360px){.hf-bug-grid{gap:9px}.hf-bug-card{min-height:170px;padding:17px 7px}.hf-bug-name{font-size:10px}}
  </style>
  <section class="hf-bug-wrap">
   <header class="hf-bug-head"><div class="hf-bug-handle"></div><h2 class="hf-bug-title">BUG TYPE</h2><div class="hf-bug-count">${tools.length} tersedia · pilih satu</div></header>
-  <section class="hf-wa-panel" aria-label="Status koneksi WhatsApp pribadi">
-   <div class="hf-wa-top"><div class="hf-wa-icon">◉</div><div><h3 class="hf-wa-title">WHATSAPP PERSONAL</h3><p class="hf-wa-sub">Panel pemeriksaan status Perangkat Tertaut akun pribadimu.</p></div></div>
-   <div class="hf-wa-status"><span class="hf-wa-dot" id="hfWaStatusDot"></span><span id="hfWaStatusText">Belum diverifikasi</span></div>
-   <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfWaOpen">BUKA WHATSAPP</button><button type="button" class="hf-wa-btn secondary" id="hfWaRefresh">PERBARUI STATUS</button></div>
-   <p class="hf-wa-note">Status diperbarui secara manual setelah kamu memeriksa Perangkat Tertaut di WhatsApp. Website tidak dapat mendeteksi koneksi akun pribadi secara otomatis dan tidak membaca atau mengirim pesan.</p>
-  </section>
   <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}</div>
+  <section class="hf-wa-panel" aria-label="WhatsApp Pairing">
+   <div class="hf-wa-top"><div class="hf-wa-icon">◉</div><div><h3 class="hf-wa-title">WHATSAPP PAIRING</h3><p class="hf-wa-sub">Hubungkan akun WhatsApp milikmu melalui kode perangkat tertaut.</p></div></div>
+   <div class="hf-wa-status"><span class="hf-wa-dot" id="hfWaStatusDot"></span><span id="hfWaStatusText">Memeriksa backend…</span></div>
+   <label for="hfWaPhone" style="display:block;margin-top:13px;color:#cce7d6;font-size:10px;font-weight:800">NOMOR WHATSAPP</label>
+   <input id="hfWaPhone" class="hf-wa-input" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Contoh: 6281234567890" maxlength="18">
+   <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfWaConnect">CONNECT</button><button type="button" class="hf-wa-btn secondary" id="hfWaRefresh">PERBARUI STATUS</button><button type="button" class="hf-wa-btn secondary" id="hfWaDisconnect" style="display:none">DISCONNECT</button></div>
+   <div class="hf-wa-codebox" id="hfWaCodeBox"><div class="hf-wa-code-label">KODE PAIRING RESMI DARI WHATSAPP</div><div class="hf-wa-code" id="hfWaCode">—</div><button type="button" class="hf-wa-btn" id="hfWaCopy">COPY CODE</button></div>
+   <div class="hf-wa-steps"><b>Cara menautkan:</b><br>1. Buka WhatsApp di ponsel.<br>2. Pilih <b>Perangkat Tertaut</b> → <b>Tautkan perangkat</b>.<br>3. Pilih <b>Tautkan dengan nomor telepon</b>.<br>4. Masukkan kode 8 karakter yang tampil di atas.</div>
+   <p class="hf-wa-note" id="hfWaMessage" aria-live="polite">Masukkan nomor dengan kode negara, tanpa tanda +. Contoh Indonesia: 62812xxxxxxx.</p>
+   <p class="hf-wa-note">Koneksi membutuhkan backend Node.js aktif dengan penyimpanan sesi permanen. Kode hanya ditampilkan setelah diterima dari WhatsApp. Jangan bagikan kode pairing kepada siapa pun. Tidak ada fitur membaca atau mengirim pesan.</p>
+  </section>
   ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
- const waStatusKey="fzhProjectWhatsAppManualStatus_v1";
- const waStatusLabels={unknown:"Belum diverifikasi",connected:"Terhubung (ditandai manual)",disconnected:"Belum terhubung (ditandai manual)"};
- const paintWaStatus=()=>{
-  let value="unknown";try{value=localStorage.getItem(waStatusKey)||"unknown"}catch(_){}
-  if(!waStatusLabels[value])value="unknown";
-  const label=document.getElementById("hfWaStatusText"),dot=document.getElementById("hfWaStatusDot");
-  if(label)label.textContent=waStatusLabels[value];
-  if(dot){dot.style.background=value==="connected"?"#45dc87":value==="disconnected"?"#f0a35e":"#a9b5c5";dot.style.color=dot.style.background}
- };
- document.getElementById("hfWaOpen")?.addEventListener("click",()=>{window.open("https://wa.me/","_blank","noopener,noreferrer")});
- document.getElementById("hfWaRefresh")?.addEventListener("click",()=>{
-  const choice=prompt("Pilih status setelah memeriksa WhatsApp > Perangkat Tertaut:\n1 = Terhubung\n2 = Belum terhubung\n0 = Belum diverifikasi", "0");
-  if(choice===null)return;
-  const value=choice.trim()==="1"?"connected":choice.trim()==="2"?"disconnected":"unknown";
-  try{localStorage.setItem(waStatusKey,value);paintWaStatus();toast("Status WhatsApp diperbarui secara manual.")}catch(_){toast("Browser tidak mengizinkan penyimpanan status.")}
- });
- paintWaStatus();
+ // Setelah backend aktif, isi URL backend di window.FZH_WA_API_BASE pada bagian konfigurasi di bawah ini.
+ const waApiBase=(window.FZH_WA_API_BASE||localStorage.getItem("fzhWaApiBase")||"").replace(/\/$/,"");
+ const waStatusText=document.getElementById("hfWaStatusText"),waStatusDot=document.getElementById("hfWaStatusDot"),waMessage=document.getElementById("hfWaMessage"),waCodeBox=document.getElementById("hfWaCodeBox"),waCode=document.getElementById("hfWaCode"),waConnect=document.getElementById("hfWaConnect"),waDisconnect=document.getElementById("hfWaDisconnect");
+ const paintWa=(state,message)=>{const labels={connected:"CONNECTED · WhatsApp tertaut",connecting:"CONNECTING · Menunggu konfirmasi WhatsApp",pairing:"PAIRING CODE · Menunggu tautan di ponsel",disconnected:"DISCONNECTED · Tidak terhubung",idle:"BELUM TERHUBUNG",unknown:"STATUS TIDAK DIKETAHUI"};if(waStatusText)waStatusText.textContent=labels[state]||labels.unknown;if(waStatusDot){waStatusDot.style.background=state==="connected"?"#45dc87":state==="pairing"||state==="connecting"?"#e8c66f":state==="disconnected"?"#f0a35e":"#a9b5c5";waStatusDot.style.color=waStatusDot.style.background}if(waDisconnect)waDisconnect.style.display=state==="connected"?"inline-block":"none";if(waMessage){waMessage.textContent=message||"";waMessage.classList.toggle("hf-wa-error",!!(message&&/gagal|error|tidak dapat/i.test(message)))}};
+ const waRequest=async(path,method="GET",body)=>{if(!waApiBase)throw new Error("Backend belum dikonfigurasi. Atur FZH_WA_API_BASE pada file HTML terlebih dahulu.");if(!auth?.currentUser)throw new Error("Sesi login website tidak ditemukan. Silakan login ulang.");const token=await auth.currentUser.getIdToken();const response=await fetch(waApiBase+path,{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},...(body?{body:JSON.stringify(body)}:{})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Permintaan ke backend gagal ("+response.status+")");return data};
+ const refreshWa=async()=>{try{const data=await waRequest("/api/whatsapp/status");paintWa(data.state,data.message||"");if(data.pairingCode){waCode.textContent=data.pairingCode;waCodeBox.style.display="block"}else if(data.state!=="pairing"){waCodeBox.style.display="none"}}catch(e){paintWa("unknown",e.message)}};
+ waConnect?.addEventListener("click",async()=>{const input=document.getElementById("hfWaPhone"),number=(input?.value||"").replace(/[^0-9]/g,"");if(number.length<10||number.length>15){paintWa("idle","Nomor tidak valid. Gunakan kode negara, misalnya 6281234567890.");return}waConnect.disabled=true;paintWa("connecting","Menghubungi backend dan meminta kode pairing asli dari WhatsApp…");try{const data=await waRequest("/api/whatsapp/connect","POST",{phoneNumber:number});if(data.pairingCode){waCode.textContent=data.pairingCode;waCodeBox.style.display="block"}paintWa(data.state||"pairing",data.message||"Masukkan kode di menu Perangkat Tertaut WhatsApp.");await refreshWa()}catch(e){paintWa("disconnected",e.message)}finally{waConnect.disabled=false}});
+ document.getElementById("hfWaRefresh")?.addEventListener("click",refreshWa);
+ document.getElementById("hfWaCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(waCode.textContent);toast("Kode pairing disalin.")}catch(_){toast("Gagal menyalin kode. Silakan salin manual.")}});
+ waDisconnect?.addEventListener("click",async()=>{if(!confirm("Putuskan tautan WhatsApp dari backend ini?"))return;waDisconnect.disabled=true;try{const data=await waRequest("/api/whatsapp/disconnect","POST",{});waCodeBox.style.display="none";paintWa(data.state||"disconnected",data.message||"WhatsApp berhasil diputuskan.")}catch(e){paintWa("unknown",e.message)}finally{waDisconnect.disabled=false}});
+ refreshWa();const waPoll=setInterval(()=>{if(!document.getElementById("hfWaStatusText")){clearInterval(waPoll);return}refreshWa()},12000);
  const updateSelection=()=>{
   pageContent.querySelectorAll("[data-bug-choice]").forEach(b=>{
    const active=b.dataset.bugChoice===selectedBug;b.classList.toggle("is-selected",active);
