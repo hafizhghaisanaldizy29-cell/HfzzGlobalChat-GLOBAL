@@ -2801,7 +2801,24 @@ async function renderBugAccessSettings(){
 }
 
 let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents","bugAccess"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');document.body.classList.toggle('hf-page-fzhai',page==='fzhAI');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="bug")renderBugPage();else if(page==="bugAccess")renderBugAccessSettings();else if(page==="videoHome")renderVideoHome();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="fzhAI"){if(typeof window.renderFzhAI==="function")window.renderFzhAI();else{pageContent.innerHTML="<div class=\"panel\">FzhAI sedang dimuat. Silakan coba kembali.</div>";console.error("FzhAI renderer belum tersedia.");}}else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
-$("hfBackButton")?.addEventListener("click",()=>{const previous=hfPageHistory.pop();showPage(previous||"dashboard",true);closeHfDrawer();toggleNotificationPanel(false)});
+function handleFzhBack(){
+ const previous=hfPageHistory.pop();
+ if(previous){showPage(previous,true)}
+ else if(hfCurrentPage!=="dashboard"){showPage("dashboard",true)}
+ closeHfDrawer();toggleNotificationPanel(false);
+}
+$("hfBackButton")?.addEventListener("click",handleFzhBack);
+// Keep one WebView history entry alive so Android hardware Back is handled
+// by the app's own page stack instead of closing the WebView/activity.
+(function installFzhHardwareBack(){
+ if(window.__fzhHardwareBackInstalled)return;
+ window.__fzhHardwareBackInstalled=true;
+ try{history.replaceState({...(history.state||{}),fzhBackGuard:true},"",location.href);history.pushState({fzhBackGuard:true},"",location.href);}catch(e){console.warn("Fzh back guard unavailable:",e);}
+ window.addEventListener("popstate",function(){
+  handleFzhBack();
+  try{history.pushState({fzhBackGuard:true},"",location.href);}catch(e){console.warn("Fzh back guard restore failed:",e);}
+ });
+})();
 $("notificationBtn")?.addEventListener("click",e=>{e.stopPropagation();toggleNotificationPanel()});$("markNotificationsRead")?.addEventListener("click",markAllNotificationsRead);document.addEventListener("click",e=>{if(!e.target.closest(".notification-wrap"))toggleNotificationPanel(false)});document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(!nav)return;e.preventDefault();toggleNotificationPanel(false);showPage(nav.dataset.page)});
 document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".login-hero-video,#welcomeIntroVideo").forEach(v=>{try{v.preload="auto";v.load()}catch(_){}});
