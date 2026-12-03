@@ -2579,18 +2579,53 @@ async function loadBugMenuAccess(){
 }
 async function renderBugPage(){
  cleanup();await loadBugMenuAccess();
- if(currentUser?.isAdmin){
-  pageHeader("Bug","BUG REPORT · COMING SOON");
-  pageContent.innerHTML="";
-  return;
- }
-
- if(hfBugEffectiveLocked()){
+ if(!currentUser?.isAdmin&&hfBugEffectiveLocked()){
   pageHeader("Bug","FEATURE ACCESS · RESTRICTED");
-  pageContent.innerHTML=`<section style="max-width:560px;margin:34px auto 0;padding:30px 24px 28px;border:1px solid rgba(173,190,220,.16);border-radius:25px;background:radial-gradient(ellipse at 50% -10%,rgba(93,119,174,.2),transparent 58%),linear-gradient(155deg,#121d30 0%,#0a1220 70%);box-shadow:0 22px 65px rgba(0,0,0,.34);text-align:center;position:relative;overflow:hidden"><div style="width:78px;height:78px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#263955,#17243a);border:1px solid rgba(184,202,232,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.25);font-size:32px">🔒</div><div style="font-size:10px;letter-spacing:2.4px;font-weight:800;color:#91a8ce;margin-bottom:10px">HFZZ GLOBALCHAT · ACCESS CONTROL</div><h2 style="margin:0 0 11px;color:#f1f5ff;font-size:23px;letter-spacing:-.5px">${esc(hfBugLockTitle)}</h2><p style="margin:0 auto;max-width:390px;color:#aab8ce;font-size:13px;line-height:1.8">${esc(hfBugLockMessage)}</p><div id="bugLockCountdown" aria-live="polite" style="${hfBugScheduledOpenAt?'':'display:none;'}margin:22px auto 0;padding:13px 16px;max-width:300px;border-radius:14px;background:rgba(133,164,211,.08);border:1px solid rgba(133,164,211,.18);color:#d8bd8b;font:800 13px ui-monospace,monospace;letter-spacing:.8px">${hfBugCountdownText()}</div><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(174,194,225,.22),transparent);margin:24px 0 18px"></div><div style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(181,145,82,.1);border:1px solid rgba(211,174,111,.22);color:#d8bd8b;font-size:10px;font-weight:800;letter-spacing:1.1px"><span style="width:6px;height:6px;border-radius:50%;background:#d8bd8b;box-shadow:0 0 10px #d8bd8b"></span> MEMBER ACCESS RESTRICTED</div></section>`;
+  pageContent.innerHTML=`<section style="max-width:560px;margin:34px auto 0;padding:30px 24px 28px;border:1px solid rgba(173,190,220,.16);border-radius:25px;background:radial-gradient(ellipse at 50% -10%,rgba(93,119,174,.2),transparent 58%),linear-gradient(155deg,#121d30 0%,#0a1220 70%);box-shadow:0 22px 65px rgba(0,0,0,.34);text-align:center;position:relative;overflow:hidden"><div style="width:78px;height:78px;margin:0 auto 20px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#263955,#17243a);border:1px solid rgba(184,202,232,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.25);font-size:32px">🔒</div><div style="font-size:10px;letter-spacing:2.4px;font-weight:800;color:#91a8ce;margin-bottom:10px">FZH PROJECT · ACCESS CONTROL</div><h2 style="margin:0 0 11px;color:#f1f5ff;font-size:23px;letter-spacing:-.5px">${esc(hfBugLockTitle)}</h2><p style="margin:0 auto;max-width:390px;color:#aab8ce;font-size:13px;line-height:1.8">${esc(hfBugLockMessage)}</p><div id="bugLockCountdown" aria-live="polite" style="${hfBugScheduledOpenAt?'':'display:none;'}margin:22px auto 0;padding:13px 16px;max-width:300px;border-radius:14px;background:rgba(133,164,211,.08);border:1px solid rgba(133,164,211,.18);color:#d8bd8b;font:800 13px ui-monospace,monospace;letter-spacing:.8px">${hfBugCountdownText()}</div><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(174,194,225,.22),transparent);margin:24px 0 18px"></div><div style="display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(181,145,82,.1);border:1px solid rgba(211,174,111,.22);color:#d8bd8b;font-size:10px;font-weight:800;letter-spacing:1.1px"><span style="width:6px;height:6px;border-radius:50%;background:#d8bd8b;box-shadow:0 0 10px #d8bd8b"></span> MEMBER ACCESS RESTRICTED</div></section>`;
   hfBugStartCountdown();return;
  }
- pageHeader("Bug","BUG REPORT · COMING SOON");pageContent.innerHTML="";
+
+ pageHeader("Bug","BUG TYPE · LOCAL DEMO");
+ const tools=[
+  {id:"crashinvis",name:"CRASH INVIS",badge:"BARU",tone:"blue",icon:"◷"},
+  {id:"delaycrash",name:"DELAY CRASH",badge:"PRO",tone:"purple",icon:"♙"},
+  {id:"megaCrashFusion",name:"MEGA CRASH FUSION",badge:"PRO",tone:"purple",icon:"♙"},
+  {id:"FrezeNewCrash",name:"FREEZE NEW CRASH",badge:"PRO",tone:"cyan",icon:"✳"},
+  {id:"forceClick",name:"FORCE CLICK",badge:"BARU",tone:"pink",icon:"♙"}
+ ];
+ const tones={
+  blue:"linear-gradient(145deg,rgba(70,91,170,.48),rgba(31,45,83,.82))",
+  purple:"linear-gradient(145deg,rgba(91,64,178,.5),rgba(39,32,91,.84))",
+  cyan:"linear-gradient(145deg,rgba(45,132,151,.48),rgba(27,61,83,.84))",
+  pink:"linear-gradient(145deg,rgba(154,66,139,.48),rgba(72,38,91,.84))"
+ };
+ pageContent.innerHTML=`<style>
+ .hf-bug-wrap{max-width:900px;margin:0 auto;padding:4px 0 28px}
+ .hf-bug-head{text-align:center;padding:4px 0 22px}
+ .hf-bug-handle{width:58px;height:5px;border-radius:99px;background:linear-gradient(90deg,#7d8ca8,#78a9ff);margin:0 auto 17px;box-shadow:0 0 12px rgba(100,154,255,.35)}
+ .hf-bug-title{font-size:19px;font-weight:900;letter-spacing:.7px;color:#b9d8ff;margin:0}
+ .hf-bug-count{font-size:11px;color:#9caecb;margin-top:8px}
+ .hf-bug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 2px}
+ .hf-bug-card{position:relative;min-height:210px;border-radius:22px;padding:22px 10px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1.5px solid var(--bug-border);background:var(--bug-bg);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 9px 24px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .2s,border-color .2s,box-shadow .2s}
+ .hf-bug-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.13),transparent 58%);pointer-events:none}
+ .hf-bug-card:after{content:"✳";position:absolute;right:13px;top:8px;font-size:29px;color:rgba(210,224,255,.055);transform:rotate(18deg);pointer-events:none}
+ .hf-bug-card:active{transform:scale(.975)}
+ .hf-bug-icon{position:relative;width:47px;height:47px;border-radius:50%;display:grid;place-items:center;margin-bottom:13px;color:#edf4ff;font-size:22px;background:rgba(161,178,255,.19);border:1px solid rgba(210,220,255,.17);box-shadow:0 0 24px var(--bug-glow)}
+ .hf-bug-name{position:relative;color:#f4f6ff;font-size:11px;font-weight:900;letter-spacing:.35px;line-height:1.4;text-transform:uppercase;overflow-wrap:anywhere}
+ .hf-bug-badge{position:relative;margin-top:8px;padding:3px 9px;border-radius:99px;font-size:8px;font-weight:900;letter-spacing:.8px;color:var(--bug-badge);border:1px solid var(--bug-badge-border);background:var(--bug-badge-bg)}
+ .hf-bug-status{position:relative;min-height:14px;margin-top:9px;color:#a8e9ce;font-size:9px;line-height:1.4}
+ @media(max-width:360px){.hf-bug-grid{gap:9px}.hf-bug-card{min-height:184px;padding:17px 7px}.hf-bug-name{font-size:10px}}
+ </style>
+ <section class="hf-bug-wrap">
+  <header class="hf-bug-head"><div class="hf-bug-handle"></div><h2 class="hf-bug-title">BUG TYPE</h2><div class="hf-bug-count">${tools.length} tersedia</div></header>
+  <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-demo="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'rgba(133,224,240,.62)':t.tone==='pink'?'rgba(220,128,204,.55)':t.tone==='purple'?'rgba(130,108,242,.55)':'rgba(151,164,255,.58)'};--bug-glow:${t.tone==='cyan'?'rgba(91,220,240,.22)':t.tone==='pink'?'rgba(228,110,207,.2)':'rgba(126,117,255,.22)'};--bug-badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--bug-badge-border:${t.badge==='BARU'?'rgba(232,198,111,.3)':'rgba(190,155,255,.25)'};--bug-badge-bg:${t.badge==='BARU'?'rgba(190,148,48,.13)':'rgba(135,94,205,.13)'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-status" id="bug-demo-status-${t.id}"></span></button>`).join("")}</div>
+  <div class="shop-note" style="margin-top:14px">Mode demo lokal. Tombol hanya menampilkan simulasi di halaman ini dan tidak mengirim pesan atau memengaruhi aplikasi/perangkat lain.</div>
+ </section>`;
+ pageContent.querySelectorAll('[data-bug-demo]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=btn.dataset.bugDemo,status=document.getElementById('bug-demo-status-'+id);
+  btn.disabled=true;status.textContent='Menjalankan simulasi lokal…';
+  setTimeout(()=>{status.textContent='✓ Demo selesai';btn.disabled=false;},650);
+ }));
 }
 async function renderBugAccessSettings(){
  cleanup();
