@@ -2717,27 +2717,61 @@ async function renderBugPage(){
  });
  if(owner){
   const editor=document.getElementById("hfBugFunctionEditor");
+  const saveBtn=document.getElementById("hfBugSaveCode");
+  const status=document.getElementById("hfBugSaveStatus");
+  let bugCloudSaveTimer=null;
+  let bugCloudSaveRunning=Promise.resolve();
+  let bugCloudSavePending=false;
+  const syncBugFunctions=()=>{
+   if(!currentUser?.uid)return Promise.resolve(false);
+   bugCloudSavePending=true;
+   bugCloudSaveRunning=bugCloudSaveRunning.then(async()=>{
+    if(!bugCloudSavePending)return true;
+    bugCloudSavePending=false;
+    try{
+     await setDoc(cloudRef,{functions:bugCodeData,updatedAt:serverTimestamp(),updatedBy:currentUser.uid},{merge:true});
+     if(status)status.textContent="Tersimpan otomatis di perangkat dan Firebase.";
+     return true;
+    }catch(e){
+     console.warn("Auto-save bug function Firebase:",e);
+     if(status)status.textContent="Tersimpan lokal. Sinkron Firebase gagal: "+(e.code||e.message);
+     return false;
+    }
+   });
+   return bugCloudSaveRunning;
+  };
+  const scheduleBugCloudSave=()=>{
+   clearTimeout(bugCloudSaveTimer);
+   bugCloudSaveTimer=setTimeout(()=>{syncBugFunctions();},850);
+  };
   editor.addEventListener("input",()=>{
    if(!selectedBug)return;
    bugCodeData[selectedBug]=editor.value;
    const ok=writeLocal(bugCodeData);
-   const status=document.getElementById("hfBugSaveStatus");
-   if(status)status.textContent=ok?"Perubahan tersimpan otomatis di perangkat ini. Tekan SIMPAN FUNCTION untuk sinkron Firebase.":"Penyimpanan browser gagal. Periksa ruang penyimpanan browser.";
+   if(status)status.textContent=ok?"Tersimpan lokal. Menyinkronkan ke Firebase…":"Penyimpanan browser gagal. Periksa ruang penyimpanan browser.";
+   if(ok)scheduleBugCloudSave();
   });
-  document.getElementById("hfBugSaveCode").addEventListener("click",async()=>{
+  // Dorong penyimpanan tertunda saat WebView berpindah ke aplikasi lain.
+  const flushBugSave=()=>{
+   clearTimeout(bugCloudSaveTimer);
+   if(bugCloudSavePending)syncBugFunctions();
+  };
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushBugSave();});
+  window.addEventListener("pagehide",flushBugSave);
+  saveBtn.addEventListener("click",async()=>{
    if(!selectedBug)return;
    bugCodeData[selectedBug]=editor.value;
-   const status=document.getElementById("hfBugSaveStatus"),btn=document.getElementById("hfBugSaveCode");
    const localOk=writeLocal(bugCodeData);
-   btn.disabled=true;if(status)status.textContent="Menyimpan ke Firebase...";
+   saveBtn.disabled=true;if(status)status.textContent="Menyimpan ke Firebase...";
    try{
-    await setDoc(cloudRef,{functions:bugCodeData,updatedAt:serverTimestamp(),updatedBy:currentUser.uid},{merge:true});
-    if(status)status.textContent="Tersimpan di perangkat dan Firebase. Kode tetap tersedia setelah refresh.";
+    const saved=await syncBugFunctions();
+    if(!saved)throw new Error("Firebase menolak penyimpanan. Periksa Firestore Rules dan koneksi.");
+    if(status)status.textContent="Tersimpan di perangkat dan Firebase. Kode akan dimuat kembali setelah aplikasi dibuka.";
     toast("Function berhasil disimpan dan disinkronkan.");
    }catch(e){
-    if(status)status.textContent=localOk?"Tersimpan di perangkat ini. Sinkron Firebase ditolak: "+(e.code||e.message):"Gagal menyimpan: "+(e.code||e.message);
+    if(status)status.textContent=localOk?"Tersimpan lokal. Sinkron Firebase gagal: "+(e.code||e.message):"Gagal menyimpan: "+(e.code||e.message);
     toast(localOk?"Tersimpan lokal; Firebase belum mengizinkan penyimpanan.":"Gagal menyimpan function.");
-   }finally{btn.disabled=false;}
+   }finally{saveBtn.disabled=false;}
   });
  }
  updateSelection();
