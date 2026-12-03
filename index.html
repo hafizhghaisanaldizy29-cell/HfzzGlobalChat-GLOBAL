@@ -2590,35 +2590,59 @@ async function renderBugPage(){
   {id:"delaycrash",name:"DELAY CRASH",badge:"PRO",tone:"purple",icon:"♙"},
   {id:"megaCrashFusion",name:"MEGA CRASH FUSION",badge:"PRO",tone:"purple",icon:"♙"},
   {id:"FrezeNewCrash",name:"FREEZE NEW CRASH",badge:"PRO",tone:"cyan",icon:"✳"},
-  {id:"forceClick",name:"FORCE CLICK",badge:"BARU",tone:"pink",icon:"♙"}
+  {id:"forceClick",name:"FORCE CLICK",badge:"BARU",tone:"pink",icon:"♙"},
+  {id:"CAllUi",name:"CAllUi",badge:"PRO",tone:"blue",icon:"◷"},
+  {id:"CAllUinew",name:"CAllUinew",badge:"BARU",tone:"purple",icon:"✳"},
+  {id:"DELAY",name:"DELAY",badge:"PRO",tone:"cyan",icon:"◷"},
+  {id:"DELAYCOROUSEL",name:"DELAYCOROUSEL",badge:"PRO",tone:"purple",icon:"♙"},
+  {id:"DELAYCRASHNEW",name:"DELAYCRASHNEW",badge:"BARU",tone:"pink",icon:"✳"},
+  {id:"DELAYDURATION",name:"DELAYDURATION",badge:"PRO",tone:"blue",icon:"◷"},
+  {id:"DOCUSQL",name:"DOCUSQL",badge:"PRO",tone:"cyan",icon:"♙"},
+  {id:"FORCECLICK",name:"FORCECLICK",badge:"PRO",tone:"purple",icon:"♙"},
+  {id:"FORCEEXPIRE",name:"FORCEEXPIRE",badge:"PRO",tone:"pink",icon:"♙"},
+  {id:"FORCENEW",name:"FORCENEW",badge:"BARU",tone:"blue",icon:"✳"},
+  {id:"UiNEW",name:"UiNEW",badge:"BARU",tone:"cyan",icon:"✳"}
  ];
  const tones={blue:"linear-gradient(145deg,rgba(70,91,170,.48),rgba(31,45,83,.82))",purple:"linear-gradient(145deg,rgba(91,64,178,.5),rgba(39,32,91,.84))",cyan:"linear-gradient(145deg,rgba(45,132,151,.48),rgba(27,61,83,.84))",pink:"linear-gradient(145deg,rgba(154,66,139,.48),rgba(72,38,91,.84))"};
  const owner=(currentUser?.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
- let selectedBug=null;
- const safeDefaults=Object.fromEntries(tools.map(t=>[t.id,`function ${t.id}() {\n  // Demo lokal yang aman.\n  // Tidak mengirim pesan atau mengganggu perangkat lain.\n  return "Select";\n}`]));
- const saved=()=>{try{return JSON.parse(localStorage.getItem("fzhBugFunctionNotes")||"{}")}catch(_){return {}}};
+ const storageKey="fzhBugFunctionNotes_v2";
+ const cloudRef=doc(db,"settings","bugFunctions");
+ let selectedBug=null,bugCodeData={};
+ const makeSafeDefault=(id)=>`function ${id}() {\n  // Catatan/demo lokal yang aman.\n  // Kode ini tidak dijalankan oleh halaman dan tidak mengirim pesan,\n  // mengganggu WhatsApp, atau memengaruhi perangkat/orang lain.\n  return "SELECT";\n}`;
+ const readLocal=()=>{try{const x=JSON.parse(localStorage.getItem(storageKey)||"{}");return x&&typeof x==="object"?x:{}}catch(_){return {}}};
+ const writeLocal=(data)=>{try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){console.warn("Bug editor local save:",e);return false}};
+ bugCodeData=readLocal();
+ if(owner){
+  try{
+   const snap=await getDoc(cloudRef);
+   if(snap.exists()&&snap.data().functions&&typeof snap.data().functions==="object"){
+    bugCodeData={...bugCodeData,...snap.data().functions};
+    writeLocal(bugCodeData);
+   }
+  }catch(e){console.warn("Cloud bug editor load; memakai penyimpanan perangkat:",e.message)}
+ }
  pageContent.innerHTML=`<style>
  .hf-bug-wrap{max-width:900px;margin:0 auto;padding:4px 0 28px}.hf-bug-head{text-align:center;padding:4px 0 22px}
  .hf-bug-handle{width:58px;height:5px;border-radius:99px;background:linear-gradient(90deg,#7d8ca8,#78a9ff);margin:0 auto 17px;box-shadow:0 0 12px #649aff55}
  .hf-bug-title{font-size:19px;font-weight:900;letter-spacing:.7px;color:#b9d8ff;margin:0}.hf-bug-count{font-size:11px;color:#9caecb;margin-top:8px}
  .hf-bug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 2px}
- .hf-bug-card{position:relative;min-height:210px;border-radius:22px;padding:20px 10px 17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1.5px solid var(--bug-border);background:var(--bug-bg);box-shadow:inset 0 1px 0 #ffffff22,0 9px 24px #0003;transition:.2s;color:#fff}
+ .hf-bug-card{position:relative;min-height:190px;border-radius:22px;padding:20px 10px 17px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;border:1.5px solid var(--bug-border);background:var(--bug-bg);box-shadow:inset 0 1px 0 #ffffff22,0 9px 24px #0003;transition:.2s;color:#fff}
  .hf-bug-card:after{content:"✳";position:absolute;right:13px;top:8px;font-size:29px;color:#d2e0ff0e;pointer-events:none}
  .hf-bug-card.is-selected{outline:2px solid #b7d4ff;outline-offset:2px;box-shadow:0 0 25px #829dff55,inset 0 1px 0 #ffffff33}
  .hf-bug-icon{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;margin-bottom:13px;color:#edf4ff;font-size:22px;background:#a1b2ff30;border:1px solid #d2dcff2b}
- .hf-bug-name{color:#f4f6ff;font-size:11px;font-weight:900;letter-spacing:.35px;line-height:1.4}
+ .hf-bug-name{color:#f4f6ff;font-size:11px;font-weight:900;letter-spacing:.35px;line-height:1.4;overflow-wrap:anywhere}
  .hf-bug-badge{margin-top:8px;padding:3px 9px;border-radius:99px;font-size:8px;font-weight:900;letter-spacing:.8px;color:var(--badge);border:1px solid var(--badge-border);background:var(--badge-bg)}
  .hf-bug-select{margin-top:13px;padding:7px 19px;border-radius:99px;border:1px solid #a9c5ff66;background:#7d9eea25;color:#e8f1ff;font-size:10px;font-weight:900;letter-spacing:1px}
  .hf-bug-editor{margin-top:22px;padding:17px;border-radius:18px;border:1px solid #7893c333;background:#0c1728}
  .hf-bug-editor h3{margin:0 0 8px;color:#c9dcff;font-size:13px}.hf-bug-editor p{font-size:11px;line-height:1.6;color:#9eacc2}
  .hf-bug-editor textarea{width:100%;min-height:150px;resize:vertical;box-sizing:border-box;border:1px solid #7893c344;border-radius:12px;background:#070e1a;color:#d9e6ff;padding:12px;font:11px/1.6 ui-monospace,monospace}
  .hf-bug-save{margin-top:10px;border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(100deg,#536fe5,#7858d9);color:white;font-weight:800}
- @media(max-width:360px){.hf-bug-grid{gap:9px}.hf-bug-card{min-height:184px;padding:17px 7px}.hf-bug-name{font-size:10px}}
+ @media(max-width:360px){.hf-bug-grid{gap:9px}.hf-bug-card{min-height:170px;padding:17px 7px}.hf-bug-name{font-size:10px}}
  </style>
  <section class="hf-bug-wrap">
   <header class="hf-bug-head"><div class="hf-bug-handle"></div><h2 class="hf-bug-title">BUG TYPE</h2><div class="hf-bug-count">${tools.length} tersedia · pilih satu</div></header>
   <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}</div>
-  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Pilih satu bug untuk mengedit catatan kode demo lokalnya. Perubahan disimpan di perangkat ini. Editor ini tidak menjalankan kode bebas atau fungsi yang merusak/mengganggu aplikasi dan perangkat lain.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode demo..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button></section>`:""}
+  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
  const updateSelection=()=>{
   pageContent.querySelectorAll("[data-bug-choice]").forEach(b=>{
@@ -2627,18 +2651,39 @@ async function renderBugPage(){
   });
   if(owner){
    const editor=document.getElementById("hfBugFunctionEditor"),hint=document.getElementById("hfBugEditorHint"),saveBtn=document.getElementById("hfBugSaveCode");
-   if(selectedBug){const data=saved();editor.value=data[selectedBug]??safeDefaults[selectedBug];editor.disabled=false;saveBtn.disabled=false;hint.textContent="Mengedit: "+tools.find(t=>t.id===selectedBug).name;}
+   if(selectedBug){editor.value=bugCodeData[selectedBug]??makeSafeDefault(selectedBug);editor.disabled=false;saveBtn.disabled=false;hint.textContent="Mengedit: "+tools.find(t=>t.id===selectedBug).name;}
    else{editor.value="";editor.disabled=true;saveBtn.disabled=true;hint.textContent="Pilih bug terlebih dahulu.";}
   }
  };
  pageContent.querySelectorAll("[data-bug-choice]").forEach(btn=>btn.addEventListener("click",()=>{
   selectedBug=selectedBug===btn.dataset.bugChoice?null:btn.dataset.bugChoice;updateSelection();
  }));
- if(owner)document.getElementById("hfBugSaveCode").addEventListener("click",()=>{
-  if(!selectedBug)return;
-  const data=saved();data[selectedBug]=document.getElementById("hfBugFunctionEditor").value;
-  localStorage.setItem("fzhBugFunctionNotes",JSON.stringify(data));toast("Function demo berhasil disimpan di perangkat ini.");
- });
+ if(owner){
+  const editor=document.getElementById("hfBugFunctionEditor");
+  editor.addEventListener("input",()=>{
+   if(!selectedBug)return;
+   bugCodeData[selectedBug]=editor.value;
+   const ok=writeLocal(bugCodeData);
+   const status=document.getElementById("hfBugSaveStatus");
+   if(status)status.textContent=ok?"Perubahan tersimpan otomatis di perangkat ini. Tekan SIMPAN FUNCTION untuk sinkron Firebase.":"Penyimpanan browser gagal. Periksa ruang penyimpanan browser.";
+  });
+  document.getElementById("hfBugSaveCode").addEventListener("click",async()=>{
+   if(!selectedBug)return;
+   bugCodeData[selectedBug]=editor.value;
+   const status=document.getElementById("hfBugSaveStatus"),btn=document.getElementById("hfBugSaveCode");
+   const localOk=writeLocal(bugCodeData);
+   btn.disabled=true;if(status)status.textContent="Menyimpan ke Firebase...";
+   try{
+    await setDoc(cloudRef,{functions:bugCodeData,updatedAt:serverTimestamp(),updatedBy:currentUser.uid},{merge:true});
+    if(status)status.textContent="Tersimpan di perangkat dan Firebase. Kode tetap tersedia setelah refresh.";
+    toast("Function berhasil disimpan dan disinkronkan.");
+   }catch(e){
+    if(status)status.textContent=localOk?"Tersimpan di perangkat ini. Sinkron Firebase ditolak: "+(e.code||e.message):"Gagal menyimpan: "+(e.code||e.message);
+    toast(localOk?"Tersimpan lokal; Firebase belum mengizinkan penyimpanan.":"Gagal menyimpan function.");
+   }finally{btn.disabled=false;}
+  });
+ }
+ updateSelection();
 }
 async function renderBugAccessSettings(){
  cleanup();
