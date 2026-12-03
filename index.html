@@ -1540,7 +1540,6 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
   <button class="nav-btn" data-page="profile" title="My Profile"><span class="ico">👤</span><span class="label">My Profile</span></button>
   <button class="nav-btn" data-page="editProfile" title="Edit Profil"><span class="ico">✏️</span><span class="label">Edit Profil</span></button>
   <button class="nav-btn" data-page="badges" title="Badge Shop"><span class="ico">🏆</span><span class="label">Badge Shop</span></button>
-  <button class="nav-btn" data-page="bug" id="bugMenuNav" title="Bug" style="display:none"><span class="ico">🐞</span><span class="label">Bug</span></button>
   <button class="nav-btn" data-page="reseller" title="Reseller Shop"><span class="ico">🛒</span><span class="label">Reseller Shop</span></button>
   <button class="nav-btn" data-page="roleShop" title="Role Shop"><span class="ico">⭐</span><span class="label">Role Shop</span></button>
   <button class="nav-btn" data-page="wallet" title="Wallet"><span class="ico">💳</span><span class="label">Wallet</span></button>
@@ -2146,11 +2145,11 @@ async function renderDashboard(){
  <button type="button" class="hf-sneak-entry" id="hfOpenSneakPeeks"><span class="hf-sneak-entry-icon">👀</span><span class="hf-sneak-entry-copy"><b>👀 | sneak-peeks</b><small>Lihat cuplikan dan jadwal yang akan datang</small></span><em>›</em></button>
  <div class="hf-section-label hf-quick-label">QUICK ACTION</div>
  <div class="hf-quick-grid"><button class="hf-quick-card hf-daily" id="hfDailyLogin"><span>▦</span><b>Daily Login</b><small>Absen harian komunitas</small></button><button class="hf-quick-card hf-donate" id="hfDonate"><span>♥</span><b>Donasi</b><small>Dukung HfzzGlobalChat</small></button></div>
- <div class="hf-link-list"><button id="openBadgeShopHome"><span class="hf-link-icon green">🏆</span><b>Badge Shop</b><span class="hf-chevron">›</span></button></div>
+ <div class="hf-link-list"><button id="openBadgeShopHome"><span class="hf-link-icon green">🏆</span><b>Badge Shop</b><span class="hf-chevron">›</span></button><button id="openBugHome" style="display:none"><span class="hf-link-icon" style="color:#ffb36b;background:#302014;border:1px solid #704522">🐞</span><b>Bug</b><span class="hf-chevron">›</span></button></div>
  <div class="hf-section-label hf-redeem-label">REDEEM</div><button class="hf-redeem-card hf-card" id="openRedeemHome"><span>🎁</span><b>Redeem Code</b><span class="hf-chevron">›</span></button>
  <div class="hf-home-status hf-card"><div><b>Stories</b><small>Foto/video aktif selama 24 jam</small></div><button data-page="stories">Lihat semua ›</button><div id="homeStatusStrip" class="status-strip"><div class="empty">Memuat status…</div></div></div>
  <audio id="dashboardAudioCompat" preload="none"></audio>`;
- $('openWalletHome').onclick=()=>showPage('wallet');$('openGlobalHome').onclick=()=>showPage('global');$('openBadgeShopHome').onclick=()=>showPage('badges');$('openRedeemHome').onclick=()=>showPage('redeem');
+ $('openWalletHome').onclick=()=>showPage('wallet');$('openGlobalHome').onclick=()=>showPage('global');$('openBadgeShopHome').onclick=()=>showPage('badges');$('openBugHome').onclick=()=>showPage('bug');$('openRedeemHome').onclick=()=>showPage('redeem');
  $('copyWalletId').onclick=async()=>{try{await navigator.clipboard.writeText(String(walletId));toast('Wallet ID disalin.')}catch(e){toast('Wallet ID: '+walletId)}};
  $('chooseMusicHome').onclick=openMusicLibrary;$('musicOpenHome').onclick=e=>{if(!e.target.closest('button'))openMusicLibrary()};$('hfMusicPlayPause').onclick=musicTogglePlayback;try{const saved=JSON.parse(localStorage.getItem(HFZZ_MUSIC_CURRENT)||'null');if(saved&&saved.trackId){musicSetNowPlaying(saved)}}catch(e){}
  loadHomeStatuses();
@@ -2563,7 +2562,7 @@ function renderFloatingMode(){cleanup();pageHeader('Floating Mode','HFZZ Floatin
 let hfBugMenuAccess="owner"; // default aman: hanya Owner yang dapat membuka menu Bug
 async function loadBugMenuAccess(){
  try{const snap=await getDoc(doc(db,"settings","bugMenu"));hfBugMenuAccess=snap.exists()&&snap.data().access==="all"?"all":"owner";}catch(e){console.warn("Bug menu access:",e.message);hfBugMenuAccess="owner";}
- const nav=$("bugMenuNav");if(nav)nav.style.display=(currentUser?.isAdmin||hfBugMenuAccess==="all")?"flex":"none";
+ const home=$("openBugHome");if(home)home.style.display=(currentUser?.isAdmin||hfBugMenuAccess==="all")?"flex":"none";
 }
 async function renderBugPage(){
  cleanup();
