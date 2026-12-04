@@ -2713,18 +2713,18 @@ async function renderBugPage(){
  const storageKey="fzhBugFunctionNotes_v2";
  const cloudRef=doc(db,"settings","bugFunctions");
  let selectedBug=null,bugCodeData={};
- const makeSafeDefault=(id)=>`function ${id}() {\n  // Catatan/demo lokal yang aman.\n  // Kode ini tidak dijalankan oleh halaman dan tidak mengirim pesan,\n  // mengganggu WhatsApp, atau memengaruhi perangkat/orang lain.\n  return "SELECT";\n}`;
+ const makeSafeDefault=(id)=>`function ${id}() {\n  // Pesan teks uji. Hanya nilai string pada return yang dibaca.\n  // JavaScript tidak dieksekusi dan tidak ada payload yang dijalankan.\n  return ${JSON.stringify("Fzh Project · "+id+" · pesan uji")};\n}`;
  const readLocal=()=>{try{const x=JSON.parse(localStorage.getItem(storageKey)||"{}");return x&&typeof x==="object"?x:{}}catch(_){return {}}};
  const writeLocal=(data)=>{try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){console.warn("Bug editor local save:",e);return false}};
  bugCodeData=readLocal();
- if(owner){
+ if(currentUser?.uid){
   try{
    const snap=await getDoc(cloudRef);
    if(snap.exists()&&snap.data().functions&&typeof snap.data().functions==="object"){
     bugCodeData={...bugCodeData,...snap.data().functions};
     writeLocal(bugCodeData);
    }
-  }catch(e){console.warn("Cloud bug editor load; memakai penyimpanan perangkat:",e.message)}
+  }catch(e){console.warn("Cloud bug function load; memakai penyimpanan perangkat:",e.message)}
  }
  pageContent.innerHTML=`<style>
  .hf-bug-wrap{max-width:900px;margin:0 auto;padding:4px 0 28px}.hf-bug-head{text-align:center;padding:4px 0 22px}
@@ -2798,7 +2798,7 @@ async function renderBugPage(){
    <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfBanGroupSend" style="border-color:#e8b66e88;background:linear-gradient(110deg,#a66b2e66,#8a572d44)">SIAPKAN LAPORAN</button></div>
    <p class="hf-wa-note" id="hfBanGroupStatus" aria-live="polite">Laporan tidak dikirim otomatis. WhatsApp tidak menyediakan API resmi untuk memban grup berdasarkan invite link. Gunakan fitur Laporkan di aplikasi WhatsApp dan kirim hanya laporan yang benar-benar valid.</p>
   </section>
-  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
+  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan di browser dan Firebase. Saat mengirim, Fzh Project hanya membaca teks string pada perintah return (contoh: return "Halo dari Fzh Project";). Kode JavaScript tidak dieksekusi.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
  // Setelah backend aktif, isi URL backend di window.FZH_WA_API_BASE pada bagian konfigurasi di bawah ini.
  const waApiBase=(window.FZH_WA_API_BASE||localStorage.getItem("fzhWaApiBase")||"https://fzhproject-whatsapp-backend-production.up.railway.app").replace(/\/$/,"");
@@ -2827,15 +2827,27 @@ async function renderBugPage(){
  pageContent.querySelectorAll("[data-bug-choice]").forEach(btn=>btn.addEventListener("click",()=>{
   selectedBug=selectedBug===btn.dataset.bugChoice?null:btn.dataset.bugChoice;updateSelection();
  }));
+ const extractSafeFunctionMessage=(code)=>{
+  // Ambil hanya string literal dari return; jangan pernah eval/Function() kode editor.
+  const match=String(code||"").match(/\breturn\s+("(?:\\.|[^"\\])*")\s*;?/);
+  if(!match)throw new Error('Function harus memiliki return string, contoh: return "Pesan uji saya";');
+  let value;try{value=JSON.parse(match[1])}catch(_){throw new Error("Format teks return tidak valid. Gunakan tanda kutip ganda.")}
+  if(typeof value!=="string"||!value.trim())throw new Error("Pesan function tidak boleh kosong.");
+  if(value.length>1000)throw new Error("Pesan maksimal 1000 karakter.");
+  return value;
+ };
  document.getElementById("hfWaSendNow")?.addEventListener("click",async()=>{
   const target=(document.getElementById("hfWaTarget")?.value||"").replace(/\D/g,"");
   const status=document.getElementById("hfWaSendStatus"),button=document.getElementById("hfWaSendNow");
   if(!selectedBug){if(status)status.textContent="Pilih BUG TYPE terlebih dahulu.";return}
   if(target.length<10||target.length>15){if(status)status.textContent="TARGET NUMBER tidak valid. Gunakan kode negara, contoh 6281234567890.";return}
-  button.disabled=true;if(status)status.textContent="Mengirim tipe terpilih melalui sesi WhatsApp…";
+  let messageText;
+  try{messageText=extractSafeFunctionMessage(bugCodeData[selectedBug]??makeSafeDefault(selectedBug))}
+  catch(e){if(status)status.textContent="Function belum bisa dipakai: "+e.message;return}
+  button.disabled=true;if(status)status.textContent="Mengirim teks hasil function melalui sesi WhatsApp…";
   try{
-   const data=await waRequest("/api/whatsapp/send-type","POST",{targetNumber:target,bugType:selectedBug});
-   if(status)status.textContent=data.message||"Notifikasi tipe berhasil dikirim.";
+   const data=await waRequest("/api/whatsapp/send-type","POST",{targetNumber:target,bugType:selectedBug,messageText});
+   if(status)status.textContent=data.message||"Pesan dari function berhasil dikirim.";
    toast("Pengiriman WhatsApp berhasil.");
   }catch(e){if(status)status.textContent="Pengiriman gagal: "+e.message;toast("Pengiriman gagal: "+e.message)}
   finally{button.disabled=false}
