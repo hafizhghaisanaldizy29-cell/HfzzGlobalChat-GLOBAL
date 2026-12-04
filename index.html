@@ -1622,6 +1622,15 @@ const firebaseConfig = {
 };
 
 const configured = true;
+window.addEventListener("error",event=>{
+  console.error("Fzh Project runtime error:",event.error||event.message);
+  const box=document.getElementById("loginError");
+  if(box&&!document.body.classList.contains("hf-authenticated")){
+    box.textContent="Terjadi kesalahan saat memuat fitur. Muat ulang halaman dan coba lagi.";
+    box.style.color="#ff9292";
+  }
+});
+window.addEventListener("unhandledrejection",event=>console.error("Fzh Project async error:",event.reason));
 const loginView=document.getElementById("loginView"), appView=document.getElementById("appView"), pageContent=document.getElementById("pageContent");
 const ADMIN_EMAIL="hafizhghaisanaldizy29@gmail.com";
 let pendingLoginNotice="";
@@ -2686,7 +2695,7 @@ async function renderBugPage(){
  </style>
  <section class="hf-bug-wrap">
   <header class="hf-bug-head"><div class="hf-bug-handle"></div><h2 class="hf-bug-title">BUG TYPE</h2><div class="hf-bug-count">${tools.length} tersedia · pilih satu</div></header>
-  <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}<button type="button" class="hf-bug-card" id="hfBanGroupMenuButton" style="--bug-bg:linear-gradient(145deg,rgba(155,103,43,.58),rgba(65,43,29,.94));--bug-border:#e8b66e99;--badge:#ffd18b;--badge-border:#e8b66e66;--badge-bg:#be943044"><span class="hf-bug-icon" style="background:#e8ad5420;border-color:#e8ad5455;color:#ffd18b">⚑</span><span class="hf-bug-name">BAN GROUP</span><span class="hf-bug-badge">REPORT</span><span class="hf-bug-select">OPEN</span></button></div>
+  <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}</div>
   <section class="hf-wa-panel" aria-label="WhatsApp Pairing">
    <div class="hf-wa-top"><div class="hf-wa-icon">◉</div><div><h3 class="hf-wa-title">WHATSAPP PAIRING</h3><p class="hf-wa-sub">Hubungkan akun WhatsApp milikmu melalui kode perangkat tertaut.</p></div></div>
    <div class="hf-wa-status"><span class="hf-wa-dot" id="hfWaStatusDot"></span><span id="hfWaStatusText">Memeriksa backend…</span></div>
@@ -2705,30 +2714,6 @@ async function renderBugPage(){
    <input id="hfWaTarget" class="hf-wa-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="Contoh: 6281234567890" maxlength="18" style="border-color:#8795ff66">
    <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfWaSendNow" style="border-color:#9ba5ff88;background:linear-gradient(110deg,#596be866,#7659d944)">SEND NOW</button></div>
    <p class="hf-wa-note" id="hfWaSendStatus" aria-live="polite">Pengiriman payload yang merusak WhatsApp atau perangkat tidak tersedia. Tombol ini tidak akan mengirim pesan uji generik atau payload berbahaya.</p>
-  </section>
-  <section class="hf-wa-panel" id="hfBanGroupPanel" aria-label="Ban Group report" hidden style="margin-top:18px;border-color:rgba(235,170,92,.34);background:linear-gradient(145deg,rgba(67,48,31,.72),rgba(12,23,40,.98))">
-   <div class="hf-wa-top"><div class="hf-wa-icon" style="background:#e8ad5420;border-color:#e8ad5455;color:#ffd18b">⚑</div><div><h3 class="hf-wa-title">BAN GROUP · LAPORAN RESMI</h3><p class="hf-wa-sub">Satu panel untuk menyiapkan laporan grup yang melanggar kebijakan WhatsApp.</p></div></div>
-   <label for="hfBanGroupLink" style="display:block;margin-top:15px;color:#ffe4bd;font-size:10px;font-weight:800">GROUP INVITE LINK</label>
-   <input id="hfBanGroupLink" class="hf-wa-input" type="url" inputmode="url" autocomplete="off" placeholder="https://chat.whatsapp.com/..." maxlength="500" style="border-color:#d7a45c66">
-   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px">
-    <label style="color:#ffe4bd;font-size:10px;font-weight:800">SENDER
-     <select id="hfBanSender" class="hf-wa-input" style="margin-top:7px;border-color:#d7a45c66">
-      <option value="private">Private · akun tertaut</option>
-      <option value="global">Global · tidak tersedia</option>
-     </select>
-    </label>
-    <label style="color:#ffe4bd;font-size:10px;font-weight:800">REPORT TYPE
-     <select id="hfBanType" class="hf-wa-input" style="margin-top:7px;border-color:#d7a45c66">
-      <option value="spam">Spam / pesan massal</option>
-      <option value="scam">Penipuan / scam</option>
-      <option value="harassment">Pelecehan / ancaman</option>
-      <option value="illegal">Aktivitas ilegal</option>
-      <option value="other">Pelanggaran lainnya</option>
-     </select>
-    </label>
-   </div>
-   <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfBanGroupSend" style="border-color:#e8b66e88;background:linear-gradient(110deg,#a66b2e66,#8a572d44)">SIAPKAN LAPORAN</button></div>
-   <p class="hf-wa-note" id="hfBanGroupStatus" aria-live="polite">Laporan tidak dikirim otomatis. WhatsApp tidak menyediakan API resmi untuk memban grup berdasarkan invite link. Gunakan fitur Laporkan di aplikasi WhatsApp dan kirim hanya laporan yang benar-benar valid.</p>
   </section>
   ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
@@ -2771,31 +2756,6 @@ async function renderBugPage(){
    toast("Pengiriman WhatsApp berhasil.");
   }catch(e){if(status)status.textContent="Pengiriman gagal: "+e.message;toast("Pengiriman gagal: "+e.message)}
   finally{button.disabled=false}
- });
- const banGroupMenuButton=document.getElementById("hfBanGroupMenuButton");
- const banGroupPanel=document.getElementById("hfBanGroupPanel");
- banGroupMenuButton?.addEventListener("click",()=>{
-  if(!banGroupPanel)return;
-  banGroupPanel.hidden=!banGroupPanel.hidden;
-  banGroupMenuButton.querySelector(".hf-bug-select").textContent=banGroupPanel.hidden?"OPEN":"CLOSE";
-  if(!banGroupPanel.hidden)banGroupPanel.scrollIntoView({behavior:"smooth",block:"center"});
- });
- document.getElementById("hfBanGroupSend")?.addEventListener("click",()=>{
-  const link=(document.getElementById("hfBanGroupLink")?.value||"").trim();
-  const sender=document.getElementById("hfBanSender")?.value||"private";
-  const type=document.getElementById("hfBanType")?.value||"other";
-  const status=document.getElementById("hfBanGroupStatus");
-  if(!/^https?:\\/\\/chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]+(?:\\?.*)?$/i.test(link)){
-   if(status)status.textContent="Link grup tidak valid. Masukkan invite link WhatsApp dengan format https://chat.whatsapp.com/...";
-   return;
-  }
-  if(sender==="global"){
-   if(status)status.textContent="Sender Global tidak tersedia. Pilih Private agar laporan tetap dilakukan oleh pemilik akun yang tertaut.";
-   return;
-  }
-  const labels={spam:"Spam / pesan massal",scam:"Penipuan / scam",harassment:"Pelecehan / ancaman",illegal:"Aktivitas ilegal",other:"Pelanggaran lainnya"};
-  if(status)status.textContent="Laporan disiapkan (belum terkirim). Kategori: "+(labels[type]||labels.other)+". Buka grup melalui WhatsApp, lalu gunakan Info grup → Laporkan. Periksa bukti dan pastikan laporan benar sebelum dikirim.";
-  try{window.open(link,"_blank","noopener,noreferrer")}catch(_){}
  });
  if(owner){
   const editor=document.getElementById("hfBugFunctionEditor");
@@ -3052,6 +3012,7 @@ document.addEventListener("visibilitychange",()=>{
 let authMode="login";
 let authStateInitialized=false;
 let introShownForUid="";
+let loginSubmittedAt=0;
 function playWelcomeIntro(uid){
  if(!uid||introShownForUid===uid)return Promise.resolve();
  introShownForUid=uid;
@@ -3252,6 +3213,8 @@ $("authForm").addEventListener("submit",async e=>{
       pendingPinSetup=true;
     }else{
       errorBox.textContent="Login sedang diproses…";errorBox.style.color="#c9b7ff";
+      // Tandai login yang dimulai langsung dari formulir.
+      loginSubmittedAt=Date.now();
       await signInWithEmailAndPassword(auth,email,password);
       errorBox.textContent="Password benar. Menyiapkan verifikasi PIN…";
     }
@@ -3293,7 +3256,9 @@ if(configured){
 
     // Saat Firebase memulihkan sesi lama ketika aplikasi dibuka kembali,
     // tampilkan Check Session selama tepat 10 detik dan lewati video intro.
-    const isRestoredSession=isInitialAuthState;
+    const isFreshLogin=loginSubmittedAt>0 && (Date.now()-loginSubmittedAt)<60000;
+    const isRestoredSession=isInitialAuthState&&!isFreshLogin;
+    if(isFreshLogin)loginSubmittedAt=0;
     if(isRestoredSession){
       await runHfSessionCheck(user.uid);
       if(!auth.currentUser||auth.currentUser.uid!==user.uid)return;
@@ -3429,10 +3394,22 @@ if(configured){
       // dengan data minimum jika bootstrap Firestore gagal.
       const isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL;
       currentUser={uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",badges:[],selectedBadge:"",selectedBadges:[],isAdmin,role:isAdmin?"owner":"member",walletBalance:0,createdAtMillis:Date.parse(user.metadata.creationTime||"")||Date.now(),banned:false};
-      try{setTopProfile();startAnnouncements();startOwnerNotifications();startOwnerVotes();}catch(ignore){}
-      loginView.classList.add("hidden");
-      appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
-      try{showPage("dashboard");}catch(ignore){}
+      // Jika profil Firestore gagal dibaca, jangan melewati gerbang PIN.
+      try{
+        if(pinVerifiedUid!==user.uid&&!hasTrustedPinSession(user.uid)){
+          const ok=await requireLoginPin({},user.uid,true);
+          if(!ok){pinVerifiedUid=null;return;}
+          pinVerifiedUid=user.uid;saveTrustedPinSession(user.uid);pendingPinSetup=false;
+        }
+        setTopProfile();startAnnouncements();startOwnerNotifications();startOwnerVotes();
+        loginView.classList.add("hidden");
+        appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
+        showPage("dashboard");
+      }catch(pinOrUiError){
+        console.error("PIN/bootstrap fallback:",pinOrUiError);
+        loginView.classList.remove("hidden");appView.classList.add("hidden");
+        const error=$("loginError");if(error)error.textContent="Tidak dapat menyiapkan verifikasi PIN. Periksa koneksi lalu muat ulang halaman.";
+      }
     }
   });
 }else{
