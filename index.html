@@ -2319,10 +2319,63 @@ function renderOwnerMenu(){
   {title:"🛡️ Moderasi & Pengguna",items:[['ownerBan','🛡️','Ban Akun','Ban sementara/permanen dan buka blokir akun'],['ownerOnline','🟢','Pengguna Online','Pantau pengguna yang sedang aktif'],['ownerFilter','🔤','Chat Filter','Kelola kata yang diblokir di Global Chat']]},
   {title:"🎁 Hadiah & Akun",items:[['ownerGiftRole','🎁','Gift Role','Kirim role khusus secara gratis'],['badges','🏆','Gift Badge & Verifikasi Badge','Kirim badge dan periksa pesanan badge'],['reseller','💼','Gift Reseller & Verifikasi','Gift role/badge reseller dan verifikasi pesanan'],['redeem','🎟️','Redeem Code','Buat dan kelola kode hadiah']]},
   {title:"💳 Keuangan & Toko",items:[['wallet','💳','Verifikasi Deposit Wallet','Periksa bukti QRIS dan setujui deposit'],['roleShop','⭐','Pengaturan Role Shop','Atur harga, benefit, dan ketersediaan role']]},
-  {title:"📢 Pengumuman & Event",items:[['dashboard','📢','Global Announcement','Buat pengumuman untuk seluruh pengguna'],['ownerEvents','🎉','Owner Events & Vote','Notifikasi Owner dan Vote dengan durasi'],['sneakPeeks','👀','Sneak-peeks','Kelola cuplikan dan jadwal update'],['bugAccess','🐞','Pengaturan Menu Bug','Atur apakah menu Bug hanya untuk Owner atau semua pengguna']]}
+  {title:"📢 Pengumuman & Event",items:[['dashboard','📢','Global Announcement','Buat pengumuman untuk seluruh pengguna'],['ownerEvents','🎉','Owner Events & Vote','Notifikasi Owner dan Vote dengan durasi'],['sneakPeeks','👀','Sneak-peeks','Kelola cuplikan dan jadwal update'],['bugAccess','🐞','Pengaturan Menu Bug','Atur apakah menu Bug hanya untuk Owner atau semua pengguna']]},
+  {title:"⚙️ Kontrol Akses Halaman",items:[['botPageAccess','📱','Visibilitas Halaman Bot','Atur apakah halaman WhatsApp Backend dapat dibuka oleh semua pengguna']]}
  ];
  pageContent.innerHTML=`<div class="panel" style="max-width:none;margin-bottom:16px;border-color:#c99a43!important"><h3>👑 OWNER CONTROL CENTER</h3><p>Semua akses khusus OWNER dikumpulkan di sini. Fitur tetap menggunakan sistem dan penyimpanan yang sudah ada.</p><div class="owner-profile-ribbon">✦ OWNER ACCESS · VERIFIED ACCOUNT ✦</div></div>`+groups.map(g=>`<section style="margin:18px 0"><h3 style="margin:0 0 12px">${g.title}</h3><div class="badge-grid">${g.items.map(([page,icon,title,desc])=>`<button type="button" class="panel" data-owner-target="${page}" style="text-align:left;cursor:pointer;min-height:125px"><div style="font-size:25px;margin-bottom:8px">${icon}</div><strong>${title}</strong><p class="shop-note" style="margin:7px 0 0">${desc}</p><div class="shop-note" style="margin-top:10px;color:#ffe09a">Buka fitur →</div></button>`).join('')}</div></section>`).join('');
  pageContent.querySelectorAll('[data-owner-target]').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.ownerTarget)));
+}
+
+async function renderBotPageAccessSettings(){
+ cleanup();
+ if(!currentUser?.isAdmin){toast("Pengaturan ini hanya dapat diakses OWNER.");showPage("dashboard",true);return;}
+ pageHeader("Visibilitas Halaman Bot","OWNER ACCESS · Atur izin membuka halaman WhatsApp Backend");
+ pageContent.innerHTML=`<div class="panel" style="max-width:820px;margin:0 auto;border:1px solid rgba(205,171,111,.28);background:linear-gradient(145deg,#17243a,#0b1422)">
+  <div style="display:flex;align-items:center;gap:13px;margin-bottom:18px"><div style="width:50px;height:50px;border-radius:16px;background:linear-gradient(145deg,#283d61,#282033);display:grid;place-items:center;font-size:24px">📱</div><div><div style="font-size:10px;letter-spacing:2px;color:#d8bd8b;font-weight:800">FZH PROJECT · OWNER ACCESS</div><h3 style="margin:4px 0 0;color:#f5e6c9">Visibilitas Halaman Bot</h3><small style="color:#9eacc2">Pengaturan ini hanya mengatur izin membuka halaman, bukan mengaktifkan atau mematikan mesin WhatsApp.</small></div></div>
+  <div style="padding:17px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b style="display:block;color:#eef3ff">Izinkan semua pengguna membuka halaman Bot</b><small style="display:block;color:#91a2bb;line-height:1.6;margin-top:5px">Jika NONAKTIF, pengguna biasa tidak dapat masuk ke halaman WhatsApp Backend. Owner tetap dapat membukanya.</small></div><label class="hf-switch"><input id="botPageVisibilitySwitch" type="checkbox" checked><span></span></label></div>
+   <div id="botPageVisibilityState" style="margin-top:14px;font-size:11px;font-weight:800;letter-spacing:1px;color:#7ce2b8">● MEMUAT STATUS…</div>
+  </div>
+  <div class="shop-note" style="margin-top:14px;line-height:1.7">Perubahan disimpan ke Firestore dan berlaku ketika pengguna membuka halaman Bot. Status awal tetap AKTIF agar akses yang sudah ada tidak berubah.</div>
+  <div class="profile-action" style="margin-top:16px"><button class="soft-btn" id="refreshBotPageVisibility" type="button">↻ Muat ulang status</button></div>
+  <div id="botPageVisibilityFeedback" class="shop-note" style="margin-top:10px" aria-live="polite"></div>
+ </div>`;
+ const toggle=$("botPageVisibilitySwitch"),state=$("botPageVisibilityState"),feedback=$("botPageVisibilityFeedback");
+ const settingRef=doc(db,"settings","whatsappBackendPageAccess");
+ let saving=false;
+ async function load(){
+  state.textContent="● MEMUAT STATUS…";feedback.textContent="";
+  try{
+   const snap=await getDoc(settingRef);
+   const enabled=!snap.exists()||snap.data()?.enabled!==false;
+   toggle.checked=enabled;
+   state.textContent=enabled?"● AKTIF · SEMUA PENGGUNA DAPAT MEMBUKA":"● NONAKTIF · HANYA OWNER DAPAT MEMBUKA";
+   state.style.color=enabled?"#7ce2b8":"#ff9292";
+  }catch(error){
+   state.textContent="STATUS TIDAK DAPAT DIMUAT";
+   state.style.color="#ff9292";
+   feedback.textContent="Gagal membaca pengaturan: "+(error.message||error);
+  }
+ }
+ toggle.addEventListener("change",async()=>{
+  if(saving)return;
+  saving=true;toggle.disabled=true;
+  const enabled=toggle.checked;
+  try{
+   await setDoc(settingRef,{enabled,updatedAt:serverTimestamp(),updatedBy:currentUser.email||currentUser.uid},{merge:true});
+   await syncWhatsAppBackendNavAccess();
+   state.textContent=enabled?"● AKTIF · SEMUA PENGGUNA DAPAT MEMBUKA":"● NONAKTIF · HANYA OWNER DAPAT MEMBUKA";
+   state.style.color=enabled?"#7ce2b8":"#ff9292";
+   feedback.textContent=enabled?"Halaman Bot sekarang dapat dibuka semua pengguna.":"Halaman Bot sekarang dikunci untuk pengguna biasa. Owner tetap dapat membuka halaman.";
+   toast(enabled?"Akses halaman Bot diaktifkan.":"Akses halaman Bot dinonaktifkan.");
+  }catch(error){
+   toggle.checked=!enabled;
+   feedback.textContent="Gagal menyimpan perubahan: "+(error.message||error);
+   toast("Pengaturan gagal disimpan.");
+  }finally{saving=false;toggle.disabled=false;}
+ });
+ $("refreshBotPageVisibility").onclick=load;
+ await load();
 }
 
 async function renderOwnerFilter(){
@@ -2898,8 +2951,38 @@ async function renderBugAccessSettings(){
 
 
 let fzhWaRefreshTimer=null;
+async function syncWhatsAppBackendNavAccess(){
+ const nav=document.querySelector('[data-page="whatsappBackend"]');
+ if(!nav)return;
+ if(currentUser?.isAdmin){nav.style.display="";return;}
+ try{
+  const snap=await getDoc(doc(db,"settings","whatsappBackendPageAccess"));
+  const enabled=!snap.exists()||snap.data()?.enabled!==false;
+  nav.style.display=enabled?"":"none";
+ }catch(error){
+  console.warn("Tidak dapat memuat visibilitas menu Bot:",error);
+  nav.style.display="";
+ }
+}
+
 async function renderWhatsAppBackend(){
  if(fzhWaRefreshTimer){clearInterval(fzhWaRefreshTimer);fzhWaRefreshTimer=null;}
+ if(!currentUser?.isAdmin){
+  try{
+   const accessSnap=await getDoc(doc(db,"settings","whatsappBackendPageAccess"));
+   const pageEnabled=!accessSnap.exists()||accessSnap.data()?.enabled!==false;
+   if(!pageEnabled){
+    toast("Halaman WhatsApp Backend sedang dinonaktifkan oleh OWNER.");
+    showPage("dashboard",true);
+    return;
+   }
+  }catch(error){
+   console.warn("Status visibilitas halaman Bot tidak dapat diperiksa:",error);
+   toast("Tidak dapat memverifikasi akses halaman Bot. Coba lagi.");
+   showPage("dashboard",true);
+   return;
+  }
+ }
  pageHeader("WhatsApp Backend","Hubungkan WhatsApp melalui server Fzh Project.");
  const apiBase="https://fzhproject-whatsapp-backend-production.up.railway.app";
  pageContent.innerHTML=`
@@ -3012,7 +3095,7 @@ async function renderWhatsAppBackend(){
  fzhWaRefreshTimer=setInterval(()=>{if(hfCurrentPage==="whatsappBackend")refresh(true)},7000);
 }
 
-let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(page!=="whatsappBackend"&&fzhWaRefreshTimer){clearInterval(fzhWaRefreshTimer);fzhWaRefreshTimer=null;}if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents","bugAccess"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');document.body.classList.toggle('hf-page-fzhai',page==='fzhAI');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="bug")renderBugPage();else if(page==="bugAccess")renderBugAccessSettings();else if(page==="videoHome")renderVideoHome();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="fzhAI"){if(typeof window.renderFzhAI==="function")window.renderFzhAI();else{pageContent.innerHTML="<div class=\"panel\">FzhAI sedang dimuat. Silakan coba kembali.</div>";console.error("FzhAI renderer belum tersedia.");}}else if(page==="whatsappBackend")renderWhatsAppBackend();else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
+let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(page!=="whatsappBackend"&&fzhWaRefreshTimer){clearInterval(fzhWaRefreshTimer);fzhWaRefreshTimer=null;}if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents","bugAccess","botPageAccess"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');document.body.classList.toggle('hf-page-fzhai',page==='fzhAI');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="bug")renderBugPage();else if(page==="bugAccess")renderBugAccessSettings();else if(page==="botPageAccess")renderBotPageAccessSettings();else if(page==="videoHome")renderVideoHome();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="fzhAI"){if(typeof window.renderFzhAI==="function")window.renderFzhAI();else{pageContent.innerHTML="<div class=\"panel\">FzhAI sedang dimuat. Silakan coba kembali.</div>";console.error("FzhAI renderer belum tersedia.");}}else if(page==="whatsappBackend")renderWhatsAppBackend();else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
 function handleFzhBack(){
  const previous=hfPageHistory.pop();
  if(previous){showPage(previous,true)}
@@ -3465,6 +3548,7 @@ if(configured){
       // Buka Dashboard setelah PIN lolos tanpa menunggu file video intro selesai dimuat.
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
+      await syncWhatsAppBackendNavAccess();
       showPage("dashboard");
       if(!isRestoredSession) playWelcomeIntro(user.uid).catch(e=>console.warn("Intro dilewati:",e));
     }catch(e){
@@ -3483,6 +3567,7 @@ if(configured){
         setTopProfile();startAnnouncements();startOwnerNotifications();startOwnerVotes();
         loginView.classList.add("hidden");
         appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
+        await syncWhatsAppBackendNavAccess();
         showPage("dashboard");
       }catch(pinOrUiError){
         console.error("PIN/bootstrap fallback:",pinOrUiError);
