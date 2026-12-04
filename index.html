@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
-<title>Fzh Project V102 — TikTok Video Home</title>
+<title>FZHPROJECT — Executive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -1823,9 +1823,16 @@ img.avatar,img.profile-avatar{box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
  </aside>
  <main class="main">
   <div id="globalAnnouncement" class="global-announcement"></div>
-  <header class="topbar"><button class="hf-back-button" id="hfBackButton" type="button" aria-label="Kembali ke halaman sebelumnya" title="Kembali">←</button><button class="hf-menu-toggle" id="hfMenuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button><div class="top-title"><h2 id="topTitle">Global Chat</h2><span id="topSubtitle">Meet the world in one conversation · APP VERSION V10</span></div><div class="top-actions"><span class="online-pill">● LIVE COMMUNITY</span><div class="notification-wrap"><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifikasi" aria-expanded="false">🔔<span class="notification-badge" id="notificationBadge">0</span></button><div class="notification-panel" id="notificationPanel" aria-hidden="true"><div class="notification-head"><strong>Notifikasi</strong><button type="button" id="markNotificationsRead">Tandai semua dibaca</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">Memuat notifikasi…</div></div><div class="notification-foot">Lonceng hanya untuk pengumuman global. Owner Event tampil terpisah di seluruh menu.</div></div></div><button class="profile-btn" data-page="profile"><img id="topAvatar" class="avatar" alt=""><span id="topName">Profile</span></button></div></header>
+  <header class="topbar"><button class="hf-back-button" id="hfBackButton" type="button" aria-label="Kembali ke halaman sebelumnya" title="Kembali">←</button><button class="hf-menu-toggle" id="hfMenuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button><div class="top-title"><h2 id="topTitle">FZHPROJECT</h2><span id="topSubtitle">Meet the world in one conversation · APP VERSION V10</span></div><div class="top-actions"><span class="online-pill">● LIVE COMMUNITY</span><div class="notification-wrap"><button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifikasi" aria-expanded="false">🔔<span class="notification-badge" id="notificationBadge">0</span></button><div class="notification-panel" id="notificationPanel" aria-hidden="true"><div class="notification-head"><strong>Notifikasi</strong><button type="button" id="markNotificationsRead">Tandai semua dibaca</button></div><div class="notification-list" id="notificationList"><div class="notification-empty">Memuat notifikasi…</div></div><div class="notification-foot">Lonceng hanya untuk pengumuman global. Owner Event tampil terpisah di seluruh menu.</div></div></div><button class="profile-btn" data-page="profile"><img id="topAvatar" class="avatar" alt=""><span id="topName">Profile</span></button></div></header>
   <section class="content" id="pageContent"></section>
  </main>
+ <nav class="fzh-bottom-nav" aria-label="Navigasi utama Fzh Project">
+  <button type="button" data-fzh-bottom-target="dashboard" class="active"><span class="fzh-bottom-icon">⌂</span><small>Home</small></button>
+  <button type="button" data-fzh-bottom-target="bug"><span class="fzh-bottom-icon">♧</span><small>Bug</small></button>
+  <button type="button" data-fzh-bottom-target="settings"><span class="fzh-bottom-icon">ⓘ</span><small>Info</small></button>
+  <button type="button" data-fzh-bottom-target="scriptLibrary"><span class="fzh-bottom-icon">⚒</span><small>Tools</small></button>
+  <button type="button" data-fzh-bottom-target="global"><span class="fzh-bottom-icon">▤</span><small>Chat</small></button>
+ </nav>
 </section>
 <div id="toast" class="toast hidden" role="status" aria-live="polite" aria-atomic="true"></div>
 <style>
@@ -2418,38 +2425,187 @@ const _hfzzOriginalRenderResults=musicRenderResults;
 musicRenderResults=function(tracks,query){window.__hfzzMusicLastResults=tracks;const count=$('musicResultCount');if(count)count.textContent=tracks.length?`${tracks.length} lagu`:'';_hfzzOriginalRenderResults(tracks,query)};
 
 async function renderDashboard(){
- cleanup();loadBugMenuAccess();pageHeader("Home","Fzh Project");
- const u=currentUser||{}, wallet=Number(u.walletBalance||0), name=u.displayName||"Pengguna";
- const badges=badgeHTML(u.selectedBadges|| (u.selectedBadge?[u.selectedBadge]:[]),!!u.isAdmin);
- const role=(u.isAdmin||u.role==="owner")?"👑 OWNER":(u.role==="reseller"?"💼 RESELLER":u.role==="premium"?"⭐ PREMIUM":"👤 MEMBER");
- const walletId=u.walletId||u.uid||u.id||"—";
- const joined=u.createdAt?.toDate?u.createdAt.toDate().toLocaleDateString("id-ID"):"Fzh Project";
- pageContent.innerHTML=`
- <div class="hf-home-profile hf-card">
-  <div class="hf-profile-main"><div class="hf-profile-avatar">${u.photoURL?`<img src="${esc(u.photoURL)}" alt="">`:`<span>${esc(initials(name))}</span>`}</div><div class="hf-profile-info"><strong>${esc(name)}</strong><small>Wallet ID: ${esc(String(walletId).slice(0,24))} <button class="hf-copy-id" id="copyWalletId" title="Salin Wallet ID">▢</button></small></div><button class="hf-chevron" data-page="profile" aria-label="Buka profil">›</button></div>
-  <div class="hf-profile-tags"><span class="hf-role-tag">${esc(role)}</span><span class="hf-active-tag"><i></i> MEMBER AKTIF</span><span class="hf-date-tag">▣ &nbsp;${esc(joined)}</span>${badges?`<span class="hf-badges">${badges}</span>`:""}</div>
- </div>
- <button class="hf-wallet-card hf-card" id="openWalletHome"><span class="hf-wallet-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 14.5A4.5 4.5 0 0 1 12.5 10H37a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H12.5A4.5 4.5 0 0 1 8 33.5v-19Z" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 16H36a4 4 0 0 1 4 4v2H29a5 5 0 0 0 0 10h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M29 22h12v10H29a5 5 0 0 1 0-10Z" fill="#d8b779" fill-opacity=".2" stroke="#e5c68e" stroke-width="2.2"/><circle cx="31" cy="27" r="1.6" fill="#f5dfb4"/></svg></span><span class="hf-wallet-copy"><small>Wallet</small><strong>Rp${wallet.toLocaleString("id-ID")}</strong></span><span class="hf-chevron">›</span></button>
- <section class="hf-card" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;margin-bottom:14px"><div><small style="color:#91a2bd">👥 TOTAL TERDAFTAR</small><div id="hfRegisteredCount" style="font:800 24px Space Grotesk">—</div></div><div><small style="color:#7ce2b8">🟢 SEDANG ONLINE</small><div id="hfOnlineCount" style="font:800 24px Space Grotesk">—</div></div><small style="grid-column:1/-1;color:#8190aa;font-size:10px">APP VERSION <b style="color:#b9caff">V11.1 REALTIME</b></small></section>
- <div class="hf-section-label">NOW PLAYING</div>
- <section class="hf-music-card hf-card" id="musicOpenHome"><img class="hf-music-icon" id="hfMusicArtwork" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b3b2b%22/%3E%3Ctext x=%2250%25%22 y=%2266%25%22 text-anchor=%22middle%22 font-size=%2260%22 fill=%22%2318d17b%22%3E%E2%99%AB%3C/text%3E%3C/svg%3E" alt="" style="object-fit:cover"><div class="hf-music-copy"><strong id="hfMusicTitle">Belum ada lagu</strong><small id="hfMusicSub">Buka Music Library untuk mencari lagu</small></div><div class="hf-music-controls"><button type="button" id="hfMusicPlayPause" aria-label="Putar atau jeda musik">▶</button><button type="button" class="hf-music-library-open" id="chooseMusicHome" aria-label="Buka Music Library">♫</button></div><div id="musicPreviewPlayer"></div></section>
- <section class="hf-global-card hf-card"><div class="hf-card-heading"><span class="hf-global-icon">◉</span><strong>Global Chat</strong><i class="hf-online-dot"></i></div><div class="hf-chat-preview" id="hfChatPreview">Memuat pesan terbaru…</div><button class="hf-open-chat" id="openGlobalHome"><span>▢</span> Buka</button></section>
- <button class="hf-special-card" id="hfSpecialUpdate"><span class="hf-special-flame">♨</span><span><b>SPECIAL UPDATE</b><small>SPECIAL UPDATE</small></span><em>−35%</em><span class="hf-chevron">›</span></button>
- <button type="button" class="hf-sneak-entry" id="hfOpenSneakPeeks"><span class="hf-sneak-entry-icon">👀</span><span class="hf-sneak-entry-copy"><b>👀 | sneak-peeks</b><small>Lihat cuplikan dan jadwal yang akan datang</small></span><em>›</em></button>
- <div class="hf-section-label hf-quick-label">QUICK ACTION</div>
- <div class="hf-quick-grid"><button class="hf-quick-card hf-daily" id="hfDailyLogin"><span>▦</span><b>Daily Login</b><small>Absen harian komunitas</small></button><button class="hf-quick-card hf-donate" id="hfDonate"><span>♥</span><b>Donasi</b><small>Dukung Fzh Project</small></button></div>
- <div class="hf-link-list"><button id="openBadgeShopHome"><span class="hf-link-icon green">🏆</span><b>Badge Shop</b><span class="hf-chevron">›</span></button><button id="openBugHome"><span class="hf-link-icon" style="color:#ffb36b;background:#302014;border:1px solid #704522">🐞</span><span style="display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1"><b>Bug</b><small id="bugHomeStatus" style="font-size:10px;color:#9aa9c2">Fitur terbatas</small><small id="bugHomeCountdown" style="display:none;font-size:10px;color:#d8bd8b;font-family:ui-monospace,monospace;letter-spacing:.3px"></small></span><span class="hf-bug-lock-pill" id="bugHomeLock">🔒 LOCKED</span><span class="hf-chevron">›</span></button></div>
- <div class="hf-section-label hf-redeem-label">REDEEM</div><button class="hf-redeem-card hf-card" id="openRedeemHome"><span>🎁</span><b>Redeem Code</b><span class="hf-chevron">›</span></button>
- <div class="hf-home-status hf-card"><div><b>Stories</b><small>Foto/video aktif selama 24 jam</small></div><button data-page="stories">Lihat semua ›</button><div id="homeStatusStrip" class="status-strip"><div class="empty">Memuat status…</div></div></div>
- <audio id="dashboardAudioCompat" preload="none"></audio>`;
- $('openWalletHome').onclick=()=>showPage('wallet');$('openGlobalHome').onclick=()=>showPage('global');$('openBadgeShopHome').onclick=()=>showPage('badges');$('openBugHome').onclick=()=>showPage('bug');$('openRedeemHome').onclick=()=>showPage('redeem');
- $('copyWalletId').onclick=async()=>{try{await navigator.clipboard.writeText(String(walletId));toast('Wallet ID disalin.')}catch(e){toast('Wallet ID: '+walletId)}};
- $('chooseMusicHome').onclick=openMusicLibrary;$('musicOpenHome').onclick=e=>{if(!e.target.closest('button'))openMusicLibrary()};$('hfMusicPlayPause').onclick=musicTogglePlayback;try{const saved=JSON.parse(localStorage.getItem(HFZZ_MUSIC_CURRENT)||'null');if(saved&&saved.trackId){musicSetNowPlaying(saved)}}catch(e){}
- loadHomeStatuses();
- loadCommunityStats();
- loadHfVideoFeed();
- try{const q=query(collection(db,'globalMessages'),orderBy('createdAt','desc'),limit(1));const snap=await getDocs(q);const box=$('hfChatPreview');if(box){if(snap.empty)box.textContent='Belum ada pesan. Jadilah yang pertama mengobrol!';else{const m=snap.docs[0].data();box.textContent=(m.displayName||'Pengguna')+': '+(m.text||'').slice(0,90)}}}catch(e){const box=$('hfChatPreview');if(box)box.textContent='Ketuk Buka untuk bergabung ke Global Chat.'}
- $('hfSpecialUpdate').onclick=()=>showPage('badges');$('hfDailyLogin').onclick=()=>showPage('dailyLogin');$('hfDonate').onclick=()=>showPage('wallet');$('hfOpenSneakPeeks').onclick=()=>showPage('sneakPeeks');
+  cleanup();
+  loadBugMenuAccess();
+  pageHeader("Home","Fzh Project");
+
+  const u=currentUser||{};
+  const wallet=Number(u.walletBalance||0);
+  const name=u.displayName||"Pengguna";
+  const isOwner=!!(u.isAdmin||u.role==="owner");
+  const heroName=isOwner?"FZH":name; // Brand alias: RAFZ → FZH; do not rewrite the account's stored name.
+  const badges=badgeHTML(u.selectedBadges||(u.selectedBadge?[u.selectedBadge]:[]),!!u.isAdmin);
+  const role=isOwner?"OWNER":(u.role==="reseller"?"RESELLER":u.role==="premium"?"PREMIUM":"MEMBER");
+  const walletId=u.walletId||u.uid||u.id||"—";
+  const joined=u.createdAt?.toDate?u.createdAt.toDate().toLocaleDateString("id-ID"):"Fzh Project";
+  const photo=u.photoURL?`<img src="${esc(u.photoURL)}" alt="Foto profil ${esc(name)}">`:`<span>${esc(initials(name))}</span>`;
+  const emblem="assets/fzh-project-emblem.webp";
+  const savedLocation=localStorage.getItem("fzhPrayerLocation")||"Kota Tegal";
+
+  pageContent.innerHTML=`
+  <div class="fzh-reference-home" id="fzhReferenceHome">
+    <section class="fzh-home-banner-wrap" aria-label="Fzh Project banner">
+      <div class="fzh-home-banner fzh-banner-slide-one" id="fzhHomeBanner">
+        <div class="fzh-banner-copy">
+          <span class="fzh-banner-kicker">WELCOME TO</span>
+          <strong>FZHPROJECT</strong>
+          <small>ONE COMMUNITY · ONE PROJECT</small>
+          <span class="fzh-banner-cta">EXPLORE NOW <b>↗</b></span>
+        </div>
+        <img class="fzh-banner-emblem" src="${emblem}" alt="Fzh Project emblem" onerror="this.style.display='none'">
+        <div class="fzh-banner-shine"></div>
+      </div>
+      <div class="fzh-banner-caption"><span>⚓</span><b>FZHPROJECT</b><span>⚓</span></div>
+      <div class="fzh-banner-dots" aria-label="Banner slide"><i class="active"></i><i></i></div>
+    </section>
+
+    <section class="fzhgram-card" aria-label="FZHGRAM stories">
+      <div class="fzh-module-head">
+        <div class="fzh-module-title"><span class="fzh-module-camera">▣</span><b>FZHGRAM</b></div>
+        <button type="button" class="fzh-status-pill" data-page="stories">STATUS</button>
+      </div>
+      <div id="homeStatusStrip" class="fzhgram-stories">
+        <button class="fzh-story-item fzh-story-add" type="button" data-page="stories"><span class="fzh-story-ring"><b>＋</b></span><small>Buat</small></button>
+        <div class="fzh-story-loading">Memuat status…</div>
+      </div>
+    </section>
+
+    <section class="fzh-owner-dashboard" aria-label="Fzh Project dashboard overview">
+      <div class="fzh-owner-topline">
+        <div class="fzh-owner-mark"><img src="${emblem}" alt="FZH" onerror="this.style.display='none'"><span>FZH</span></div>
+        <div class="fzh-owner-title"><small>WELCOME BACK</small><strong>${esc(heroName)}</strong><span class="fzh-owner-role">${esc(role)}</span></div>
+        <button type="button" class="fzh-user-avatar" data-page="profile" aria-label="Buka profil">${photo}</button>
+      </div>
+      <div class="fzh-owner-dashboard-title">• FZHPROJECT DASHBOARD •</div>
+      <div class="fzh-owner-stats">
+        <div class="fzh-stat-block"><span class="fzh-stat-ring fzh-stat-yellow">♟</span><b id="hfRegisteredCount">—</b><small>MEMBERS</small></div>
+        <div class="fzh-stat-block"><span class="fzh-stat-ring fzh-stat-purple">↗</span><b id="hfOnlineCount">—</b><small>ONLINE</small></div>
+        <div class="fzh-stat-block"><span class="fzh-stat-ring fzh-stat-orange">▣</span><b>${esc(u.expiresAt?.toDate?u.expiresAt.toDate().toLocaleDateString("en-CA"):"9999-99-99")}</b><small>EXPIRATION</small></div>
+      </div>
+      <div class="fzh-owner-bottom"><span class="fzh-live-chip"><i></i> LIVE</span><span>WALLET ID <b>${esc(String(walletId).slice(0,12))}</b></span><button type="button" id="copyWalletId" title="Salin Wallet ID" aria-label="Salin Wallet ID">▢</button></div>
+      ${badges?`<div class="fzh-owner-badges">${badges}</div>`:""}
+    </section>
+
+    <section class="fzh-quick-section" aria-label="Quick actions">
+      <div class="fzh-section-heading">
+        <span class="fzh-heading-icon">ϟ</span>
+        <div><b>QUICK ACTIONS</b><small>Beberapa menu tambahan</small></div>
+        <span class="fzh-section-pill">● FZHPROJECT</span>
+      </div>
+      <div class="fzh-action-carousel" id="fzhActionCarousel">
+        <button type="button" class="fzh-action-card fzh-action-purple" data-page="whatsappBackend"><span class="fzh-action-icon">◉</span><span class="fzh-action-tap">Tap →</span><b>Manage Sender</b><small>Manage your active sender</small><span class="fzh-action-watermark">◉</span></button>
+        <button type="button" class="fzh-action-card fzh-action-cyan" id="openGlobalHome"><span class="fzh-action-icon">▣</span><span class="fzh-action-tap">Tap →</span><b>Chat Room</b><small id="hfChatPreview">Memuat pesan terbaru…</small><span class="fzh-action-watermark">▤</span></button>
+        <a class="fzh-action-card fzh-action-blue" href="https://whatsapp.com/channel/0029Vb900DtE50UhtpcxRW1N" target="_blank" rel="noopener"><span class="fzh-action-icon">➤</span><span class="fzh-action-tap">Tap →</span><b>Join Channel</b><small>Ikuti channel Fzh Project</small><span class="fzh-action-watermark">➤</span></a>
+        <button type="button" class="fzh-action-card fzh-action-green" id="fzhSnakeComingSoon"><span class="fzh-action-icon">♧</span><span class="fzh-action-tap">Tap →</span><b>Game Ular</b><small>Mini game seru</small><span class="fzh-action-watermark">♧</span></button>
+        <button type="button" class="fzh-action-card fzh-action-purple" id="hfDailyLogin"><span class="fzh-action-icon">▦</span><span class="fzh-action-tap">Tap →</span><b>Daily Login</b><small>Absen harian komunitas</small><span class="fzh-action-watermark">▦</span></button>
+        <button type="button" class="fzh-action-card fzh-action-orange" id="hfDonate"><span class="fzh-action-icon">♥</span><span class="fzh-action-tap">Tap →</span><b>Donasi</b><small>Dukung Fzh Project</small><span class="fzh-action-watermark">♥</span></button>
+        <button type="button" class="fzh-action-card fzh-action-purple" id="hfSpecialUpdate"><span class="fzh-action-icon">♨</span><span class="fzh-action-tap">Tap →</span><b>Special Update</b><small>Promo dan pembaruan</small><span class="fzh-action-watermark">✦</span></button>
+        <button type="button" class="fzh-action-card fzh-action-blue" id="openMusicLibraryAction"><span class="fzh-action-icon">♫</span><span class="fzh-action-tap">Tap →</span><b>Music Library</b><small>Cari dan putar musik</small><span class="fzh-action-watermark">♫</span></button>
+        <button type="button" class="fzh-action-card fzh-action-cyan" id="hfOpenSneakPeeks"><span class="fzh-action-icon">◈</span><span class="fzh-action-tap">Tap →</span><b>Sneak Peeks</b><small>Cuplikan yang akan datang</small><span class="fzh-action-watermark">◈</span></button>
+      </div>
+      <div class="fzh-carousel-progress"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="fzh-latest-section" aria-label="Latest updates">
+      <div class="fzh-simple-heading"><span>▦</span><b>LATEST UPDATES</b></div>
+      <div class="fzh-updates-empty"><span class="fzh-update-spark">✦</span><p>No updates available</p></div>
+    </section>
+
+    <section class="fzh-prayer-card" aria-label="Jadwal sholat contoh">
+      <div class="fzh-prayer-head">
+        <span class="fzh-prayer-mosque">⌂</span>
+        <div class="fzh-prayer-title"><b>JADWAL<br>SHOLAT</b><small id="fzhPrayerLocation">${esc(savedLocation)}</small></div>
+        <button type="button" class="fzh-prayer-setting" id="fzhPrayerSettings" aria-label="Pengaturan jadwal">⚙</button>
+        <button type="button" class="fzh-prayer-change" id="fzhPrayerChange">◉ GANTI</button>
+      </div>
+      <div class="fzh-prayer-next"><span class="fzh-prayer-dot"></span><b>Menuju Isya : 19:04</b><small>PREVIEW</small></div>
+      <div class="fzh-prayer-times">
+        <div><span>☾</span><small>SUBUH</small><b>03:54</b></div>
+        <div><span>☼</span><small>DZUHUR</small><b>11:34</b></div>
+        <div><span>☁</span><small>ASHAR</small><b>15:00</b></div>
+        <div><span>◒</span><small>MAGHRIB</small><b>18:03</b></div>
+        <div><span>☾</span><small>ISYA</small><b>19:04</b></div>
+      </div>
+      <div class="fzh-prayer-note">Waktu pada kartu ini masih contoh visual dari video referensi.</div>
+    </section>
+
+    <section class="fzh-hadith-card" id="fzhHadithCard" aria-label="Hadith of the day">
+      <div class="fzh-hadith-head"><span class="fzh-hadith-icon">▤</span><div><b>HADITH OF THE DAY</b><small>Sahih Muslim · Tap card to read full</small></div></div>
+      <div class="fzh-hadith-arabic" dir="rtl">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى</div>
+      <div class="fzh-hadith-translation">Sesungguhnya setiap amalan tergantung pada niatnya.</div>
+      <div class="fzh-hadith-foot"><span>▤ &nbsp; Muslim #1</span><button type="button" id="fzhHadithToggle">♧ &nbsp; Tap card</button></div>
+      <p class="fzh-hadith-extra" id="fzhHadithExtra" hidden>Hadith ini mengingatkan bahwa niat menjadi dasar dari setiap amal. (Sahih Muslim #1907)</p>
+    </section>
+
+    <div class="fzh-executive-mark">FZHPROJECT EXECUTIVE</div>
+
+    <section class="fzh-preserved-tools" aria-label="Menu akun dan fitur lainnya">
+      <button type="button" id="openBadgeShopHome"><span>🏆</span><b>Badge Shop</b><i>›</i></button>
+      <button type="button" id="openBugHome"><span>🐞</span><b>Bug <small id="bugHomeStatus">Fitur terbatas</small><small id="bugHomeCountdown" style="display:none"></small></b><em id="bugHomeLock">LOCKED</em><i>›</i></button>
+      <button type="button" id="openRedeemHome"><span>🎁</span><b>Redeem Code</b><i>›</i></button>
+      <button type="button" id="openWalletHome"><span>💳</span><b>Wallet</b><i>›</i></button>
+      <button type="button" data-page="stories"><span>◉</span><b>Stories</b><i>›</i></button>
+    </section>
+
+    <section class="fzh-music-mini" id="musicOpenHome">
+      <img class="fzh-music-art" id="hfMusicArtwork" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b3b67%22/%3E%3Ctext x=%2250%25%22 y=%2266%25%22 text-anchor=%22middle%22 font-size=%2260%22 fill=%22%235bd6ff%22%3E%E2%99%AB%3C/text%3E%3C/svg%3E" alt="Artwork musik">
+      <div><b id="hfMusicTitle">Belum ada lagu</b><small id="hfMusicSub">Buka Music Library untuk mencari lagu</small></div>
+      <div class="fzh-music-controls"><button type="button" id="hfMusicPlayPause" aria-label="Putar atau jeda musik">▶</button><button type="button" id="chooseMusicHome" class="fzh-music-open" aria-label="Buka Music Library">♫</button></div>
+      <div id="musicPreviewPlayer"></div>
+    </section>
+    <audio id="dashboardAudioCompat" preload="none"></audio>
+  </div>`;
+
+  // Restore all established home actions and the listeners expected by the existing features.
+  $('openWalletHome').onclick=()=>showPage('wallet');
+  $('openGlobalHome').onclick=()=>showPage('global');
+  $('copyWalletId').onclick=async()=>{try{await navigator.clipboard.writeText(String(walletId));toast('Wallet ID disalin.')}catch(e){toast('Wallet ID: '+walletId)}};
+  $('openBadgeShopHome').onclick=()=>showPage('badges');
+  $('openBugHome').onclick=()=>showPage('bug');
+  $('openRedeemHome').onclick=()=>showPage('redeem');
+  $('hfSpecialUpdate').onclick=()=>showPage('badges');
+  $('hfDailyLogin').onclick=()=>showPage('dailyLogin');
+  $('hfDonate').onclick=()=>showPage('wallet');
+  $('hfOpenSneakPeeks').onclick=()=>showPage('sneakPeeks');
+  $('fzhSnakeComingSoon').onclick=()=>toast('Game Ular akan segera hadir.');
+  $('openMusicLibraryAction').onclick=e=>{e.stopPropagation();openMusicLibrary()};
+  $('chooseMusicHome').onclick=e=>{e.stopPropagation();openMusicLibrary()};
+  $('musicOpenHome').onclick=e=>{if(!e.target.closest('button'))openMusicLibrary()};
+  $('hfMusicPlayPause').onclick=e=>{e.stopPropagation();musicTogglePlayback()};
+  try{const saved=JSON.parse(localStorage.getItem(HFZZ_MUSIC_CURRENT)||'null');if(saved&&saved.trackId)musicSetNowPlaying(saved)}catch(e){}
+
+  // The original community loaders remain active; their target IDs are retained above.
+  loadHomeStatuses();
+  loadCommunityStats();
+  loadHfVideoFeed();
+  try{
+    const q=query(collection(db,'globalMessages'),orderBy('createdAt','desc'),limit(1));
+    const snap=await getDocs(q);
+    const box=$('hfChatPreview');
+    if(box){if(snap.empty)box.textContent='Belum ada pesan. Jadilah yang pertama mengobrol!';else{const m=snap.docs[0].data();box.textContent=(m.displayName||'Pengguna')+': '+(m.text||'').slice(0,90)}}
+  }catch(e){const box=$('hfChatPreview');if(box)box.textContent='Ketuk untuk bergabung ke Global Chat.'}
+
+  // A small banner rotation matching the reference's changing top carousel.
+  const banner=$('fzhHomeBanner'),dots=pageContent.querySelectorAll('.fzh-banner-dots i');
+  if(banner){let slide=0;const bannerTimer=setInterval(()=>{if(!document.getElementById('fzhHomeBanner')){clearInterval(bannerTimer);return}slide=(slide+1)%2;banner.classList.toggle('fzh-banner-slide-two',slide===1);banner.classList.toggle('fzh-banner-slide-one',slide===0);dots.forEach((dot,i)=>dot.classList.toggle('active',i===slide));},6200)}
+
+  const prayerChange=$('fzhPrayerChange'),prayerSettings=$('fzhPrayerSettings');
+  const openPrayerLocation=()=>{
+    const current=localStorage.getItem('fzhPrayerLocation')||'Kota Tegal';
+    const modal=document.createElement('div');modal.className='fzh-prayer-modal';
+    modal.innerHTML=`<div class="fzh-prayer-modal-card" role="dialog" aria-modal="true" aria-labelledby="fzhPrayerModalTitle"><div class="fzh-prayer-modal-grab"></div><h3 id="fzhPrayerModalTitle">Ganti Lokasi</h3><label for="fzhPrayerCity">Kota / lokasi</label><input id="fzhPrayerCity" maxlength="70" value="${esc(current)}" placeholder="Contoh: Kota Tegal"><p>Lokasi ini disimpan di perangkat. Data waktu sholat pada kartu masih berupa contoh visual.</p><div><button type="button" data-prayer-cancel>Batal</button><button type="button" data-prayer-save>Simpan</button></div></div>`;
+    document.body.appendChild(modal);const input=modal.querySelector('#fzhPrayerCity');input.focus();
+    modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-prayer-cancel]'))modal.remove()});
+    modal.querySelector('[data-prayer-save]').onclick=()=>{const value=input.value.trim();if(!value){input.focus();return}localStorage.setItem('fzhPrayerLocation',value);const label=$('fzhPrayerLocation');if(label)label.textContent=value;modal.remove()};
+  };
+  prayerChange.onclick=openPrayerLocation;prayerSettings.onclick=openPrayerLocation;
+  $('fzhHadithToggle').onclick=()=>{const extra=$('fzhHadithExtra');extra.hidden=!extra.hidden;$('fzhHadithToggle').innerHTML=extra.hidden?'♧ &nbsp; Tap card':'⌃ &nbsp; Tutup'};
+
+  // Bottom navigation is delegated once, and it routes through the existing SPA router.
+  if(!window.__FZH_BOTTOM_NAV_BOUND){
+    window.__FZH_BOTTOM_NAV_BOUND=true;
+    document.addEventListener('click',e=>{const nav=e.target.closest('[data-fzh-bottom-target]');if(!nav)return;e.preventDefault();showPage(nav.dataset.fzhBottomTarget)});
+  }
 }
 function loadCommunityStats(){
  const totalBox=$("hfRegisteredCount"),onlineBox=$("hfOnlineCount");if(!totalBox||!onlineBox)return;
@@ -3273,7 +3429,7 @@ async function renderWhatsAppBackend(){
  fzhWaRefreshTimer=setInterval(()=>{if(hfCurrentPage==="whatsappBackend")refresh(true)},7000);
 }
 
-let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(page!=="whatsappBackend"&&fzhWaRefreshTimer){clearInterval(fzhWaRefreshTimer);fzhWaRefreshTimer=null;}if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents","bugAccess","accessPackages"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');document.body.classList.toggle('hf-page-fzhai',page==='fzhAI');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="accessPackages")renderAccessPackagesOwner();else if(page==="bug")renderBugPage();else if(page==="bugAccess")renderBugAccessSettings();else if(page==="videoHome")renderVideoHome();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="fzhAI"){if(typeof window.renderFzhAI==="function")window.renderFzhAI();else{pageContent.innerHTML="<div class=\"panel\">FzhAI sedang dimuat. Silakan coba kembali.</div>";console.error("FzhAI renderer belum tersedia.");}}else if(page==="whatsappBackend")renderWhatsAppBackend();else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
+let hfPageHistory=[];let hfCurrentPage="dashboard";function showPage(page,fromBack=false){if(page!=="whatsappBackend"&&fzhWaRefreshTimer){clearInterval(fzhWaRefreshTimer);fzhWaRefreshTimer=null;}if(["ownerMenu","ownerBan","ownerOnline","ownerFilter","ownerGiftRole","ownerEvents","bugAccess","accessPackages"].includes(page)&&!currentUser?.isAdmin){toast("Menu ini hanya dapat diakses OWNER.");page="dashboard";fromBack=true}if(!fromBack&&hfCurrentPage&&hfCurrentPage!==page){hfPageHistory.push(hfCurrentPage);if(hfPageHistory.length>30)hfPageHistory.shift()}hfCurrentPage=page;document.body.classList.toggle('hf-page-dashboard',page==='dashboard');document.body.classList.toggle('hf-page-global',page==='global');document.body.classList.toggle('hf-page-fzhai',page==='fzhAI');if(page!=='videoHome'&&window.hfVideoObserver){window.hfVideoObserver.disconnect();document.querySelectorAll('#hfVideoFeed video').forEach(v=>v.pause())}document.body.classList.toggle('hf-video-immersive',page==='videoHome');activateNav(page);document.querySelectorAll("[data-fzh-bottom-target]").forEach(b=>b.classList.toggle("active",b.dataset.fzhBottomTarget===page));document.querySelectorAll("[data-social-page]").forEach(b=>b.classList.toggle("active",b.dataset.socialPage===page));if(page==="ownerMenu")renderOwnerMenu();else if(page==="accessPackages")renderAccessPackagesOwner();else if(page==="bug")renderBugPage();else if(page==="bugAccess")renderBugAccessSettings();else if(page==="videoHome")renderVideoHome();else if(page==="publicProfile")renderHfPublicProfile(window.hfSelectedProfileUid);else if(page==="dashboard")renderDashboard();else if(page==="global")renderGlobal();else if(page==="fzhAI"){if(typeof window.renderFzhAI==="function")window.renderFzhAI();else{pageContent.innerHTML="<div class=\"panel\">FzhAI sedang dimuat. Silakan coba kembali.</div>";console.error("FzhAI renderer belum tersedia.");}}else if(page==="whatsappBackend")renderWhatsAppBackend();else if(page==="profile")renderProfile();else if(page==="editProfile")renderEditProfile();else if(page==="discover")renderDiscover();else if(page==="private")renderPrivateChats();else if(page==="badges")renderBadgeShop();else if(page==="reseller")renderResellerShop();else if(page==="wallet")renderWallet();else if(page==="dailyLogin")renderDailyLogin();else if(page==="redeem")renderRedeemCode();else if(page==="settings")renderSettings();else if(page==="floatingMode")renderFloatingMode();else if(page==="ownerBan")renderOwnerBan();else if(page==="ownerOnline")renderOwnerOnline();else if(page==="ownerFilter")renderOwnerFilter();else if(page==="stories")renderStories();else if(page==="friends")renderFriends();else if(page==="scriptLibrary")renderScriptLibrary();else if(page==="roleShop")renderRoleShop();else if(page==="ownerGiftRole")renderOwnerGiftRole();else if(page==="ownerEvents")renderOwnerEvents();else if(page==="sneakPeeks")renderSneakPeeks();else if(page==="games")renderDashboard();else renderDashboard();if(page==="dashboard")setTimeout(renderAnnouncementsAdmin,0)}
 function handleFzhBack(){
  const previous=hfPageHistory.pop();
  if(previous){showPage(previous,true)}
@@ -5107,4 +5263,246 @@ body{overflow:hidden!important}
 
 /* Do not blur the entire wallpaper through the parent card; only the individual glass controls blur. */
 #loginView .login-card{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style>
+
+
+<style id="fzh-interior-reference-v6">
+/* FZH PROJECT — mobile interior UI aligned to the supplied VOLTEX app video. */
+:root{--fzh-app-blue:#0877c7;--fzh-app-cyan:#39c4f0;--fzh-app-ink:#10253d;--fzh-app-muted:#7390a8;--fzh-app-paper:#f4fbff;--fzh-app-line:#d6e9f5}
+html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){height:100%;min-height:100%;overflow:hidden!important;background:#eaf7ff!important;color:var(--fzh-app-ink)!important}
+#appView.app:not(.hidden){position:relative!important;display:block!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;background:linear-gradient(180deg,#e8f7ff 0%,#f6fcff 50%,#dff3ff 100%)!important;color:var(--fzh-app-ink)!important}
+#appView .main{position:relative!important;display:flex!important;overflow:hidden!important;flex-direction:column!important;width:100%!important;height:100dvh!important;min-height:0!important;margin:0!important;background:transparent!important}
+#appView .topbar{position:fixed!important;z-index:1000!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:calc(62px + env(safe-area-inset-top,0px))!important;min-height:calc(62px + env(safe-area-inset-top,0px))!important;padding:env(safe-area-inset-top,0px) 12px 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;border:0!important;border-radius:0 0 17px 17px!important;background:linear-gradient(105deg,#075ca9 0%,#087ec8 48%,#2fc0e9 100%)!important;box-shadow:0 7px 24px rgba(10,94,158,.22)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+#appView .hf-back-button{display:none!important}
+#appView .hf-menu-toggle{display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;border:0!important;border-radius:11px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;font-size:22px!important;box-shadow:none!important}
+#appView .top-title{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;flex:1!important;min-width:0!important;text-align:left!important}
+#appView .top-title:before{content:"FZH";width:31px!important;height:31px!important;flex:0 0 31px!important;display:grid!important;place-items:center!important;border-radius:50%!important;border:1.5px solid rgba(255,255,255,.85)!important;background:linear-gradient(145deg,#113a75,#0d67b5)!important;color:#fff!important;font:900 9px/1 'Space Grotesk',sans-serif!important;letter-spacing:.5px!important;box-shadow:0 0 0 2px rgba(255,255,255,.17),0 3px 10px #03487c55!important}
+#appView .top-title h2{margin:0!important;font-size:0!important;line-height:1!important;overflow:hidden!important;white-space:nowrap!important;color:#fff!important}
+#appView .top-title h2:after{content:'FZHPROJECT';display:block;font:800 clamp(14px,4vw,19px)/1 'Orbitron','Space Grotesk',sans-serif!important;letter-spacing:clamp(1.6px,.65vw,3.4px)!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,36,80,.28)!important}
+#appView .top-title span{display:none!important}
+#appView .top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important}
+#appView .online-pill{display:none!important}
+#appView .notification-btn,#appView .profile-btn{display:grid!important;place-items:center!important;position:relative!important;width:38px!important;height:38px!important;min-width:38px!important;padding:3px!important;border:1.3px solid rgba(255,255,255,.48)!important;border-radius:50%!important;background:rgba(255,255,255,.13)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important}
+#appView .notification-btn{font-size:0!important}
+#appView .notification-btn:before{content:"🎧";font:700 17px/1 "DM Sans",sans-serif!important;color:#fff!important}
+#appView .notification-btn .notification-badge{right:-3px!important;top:-3px!important;border-color:#087bc4!important}
+#appView .profile-btn .avatar{width:30px!important;height:30px!important;border:1.5px solid rgba(255,255,255,.75)!important}
+#appView .profile-btn span{display:none!important}
+#appView #pageContent.content{position:absolute!important;inset:0!important;display:block!important;flex:none!important;width:100%!important;height:auto!important;min-height:0!important;max-width:none!important;margin:0!important;padding:calc(75px + env(safe-area-inset-top,0px)) 13px calc(97px + env(safe-area-inset-bottom,0px))!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;background:linear-gradient(180deg,#e9f8ff 0%,#f8fdff 50%,#e1f4ff 100%)!important;color:var(--fzh-app-ink)!important}
+#appView #pageContent.content::-webkit-scrollbar{display:none!important}
+#appView .global-announcement{position:fixed!important;left:10px!important;right:10px!important;top:calc(62px + env(safe-area-inset-top,0px))!important;z-index:1001!important;margin:0 0 10px!important;border-radius:13px!important;box-shadow:0 5px 14px #0b4d7520!important}
+#appView .sidebar{z-index:1003!important;top:0!important;bottom:0!important;width:min(300px,84vw)!important;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,#075ba4,#07366d 55%,#071e49)!important;border-right:1px solid #ffffff28!important;box-shadow:18px 0 55px #04284c66!important}
+#appView .sidebar .brand strong,#appView .sidebar .nav-btn{color:#fff!important}
+#appView .sidebar .nav-label{color:#9fdbff!important}
+#appView .sidebar .nav-btn .ico{background:#ffffff16!important;border-color:#ffffff29!important;color:#fff!important}
+#appView .sidebar .nav-btn.active{background:#ffffff1c!important;border-color:#ffffff3a!important;box-shadow:inset 3px 0 #ffe27a!important}
+#appView .hf-drawer-backdrop{z-index:1002!important}
+.fzh-bottom-nav{position:fixed!important;z-index:1001!important;left:14px!important;right:14px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;height:61px!important;max-width:620px!important;margin:0 auto!important;padding:5px 8px!important;display:flex!important;align-items:center!important;justify-content:space-around!important;gap:2px!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:34px!important;background:rgba(255,255,255,.91)!important;box-shadow:0 9px 28px rgba(33,105,151,.18),inset 0 1px 0 #fff!important;backdrop-filter:blur(18px) saturate(1.35)!important;-webkit-backdrop-filter:blur(18px) saturate(1.35)!important}
+.fzh-bottom-nav button{position:relative!important;flex:1 1 0!important;min-width:0!important;height:51px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;border:0!important;border-radius:27px!important;background:transparent!important;color:#91b3ca!important;padding:1px 0!important;box-shadow:none!important}
+.fzh-bottom-nav .fzh-bottom-icon{width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border-radius:50%!important;color:#84b8d8!important;font:600 23px/1 'DM Sans',sans-serif!important;transition:transform .2s,background .2s,box-shadow .2s!important}
+.fzh-bottom-nav small{display:block!important;margin-top:-2px!important;font:500 9px/1.1 'Share Tech Mono','DM Sans',monospace!important;letter-spacing:.5px!important;color:inherit!important}
+.fzh-bottom-nav button.active{color:#076db4!important}
+.fzh-bottom-nav button.active .fzh-bottom-icon{background:linear-gradient(145deg,#0c9de5,#0875bf)!important;color:#fff!important;box-shadow:0 5px 15px #087bc455!important;transform:translateY(-4px)!important}
+.fzh-reference-home{display:flex!important;flex-direction:column!important;gap:13px!important;width:100%!important;max-width:760px!important;margin:0 auto!important;color:#10253d!important;font-family:'DM Sans',sans-serif!important}
+.fzh-home-banner-wrap{width:100%!important}
+.fzh-home-banner{position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:158px!important;height:clamp(154px,43vw,220px)!important;overflow:hidden!important;padding:17px 17px 16px 20px!important;border:1px solid rgba(255,255,255,.57)!important;border-radius:22px!important;background:#082b62 url('assets/fzh-login-background-v4.webp') center 69%/cover no-repeat!important;box-shadow:0 10px 27px rgba(4,55,106,.24),inset 0 1px 0 rgba(255,255,255,.24)!important;transition:background-position .65s ease,filter .4s ease!important}
+.fzh-home-banner:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,19,53,.87),rgba(4,48,105,.55) 52%,rgba(1,25,65,.25)),radial-gradient(circle at 78% 45%,#38c5ff55,transparent 38%)!important}
+.fzh-home-banner:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.13) 48%,transparent 62%);transform:translateX(-110%);animation:fzhBannerGlint 8s ease-in-out infinite!important}
+.fzh-banner-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:66%;color:#fff;text-shadow:0 2px 9px #001938aa}
+.fzh-banner-kicker{font:800 9px/1 'Space Grotesk',sans-serif;letter-spacing:2.7px;color:#bdeaff;margin-bottom:9px}
+.fzh-banner-copy strong{font:900 clamp(21px,6vw,34px)/1.05 'Orbitron','Space Grotesk',sans-serif;letter-spacing:1.4px;color:#fff;text-shadow:0 0 14px #9edaff66,0 3px 8px #00122e}
+.fzh-banner-copy small{margin-top:8px;font:500 8px/1.4 'Share Tech Mono',monospace;letter-spacing:1.3px;color:#d0e9ff}
+.fzh-banner-cta{margin-top:13px;padding:6px 9px;border:1px solid #ffffff64;border-radius:20px;background:#ffffff1c;font:800 8px/1 'Space Grotesk',sans-serif;letter-spacing:1px;color:#fff}
+.fzh-banner-cta b{margin-left:8px;color:#ffe36e}
+.fzh-banner-emblem{position:relative;z-index:2;width:clamp(82px,25vw,142px);height:clamp(82px,25vw,142px);flex:none;border-radius:50%;object-fit:cover;border:2px solid #d9b857;box-shadow:0 0 0 4px #267cc777,0 0 27px #68cfffaa,0 12px 25px #001a40aa}
+.fzh-banner-slide-two{background-position:50% 82%!important;filter:saturate(1.12)!important}
+.fzh-banner-slide-two .fzh-banner-copy strong{letter-spacing:2.6px!important}
+.fzh-banner-slide-two .fzh-banner-kicker{color:#ffe08a!important}
+.fzh-banner-shine{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle at 15% 10%,#6ed8ff38,transparent 29%),radial-gradient(circle at 88% 90%,#ffc65a22,transparent 28%)}
+.fzh-banner-caption{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;margin:8px 0 1px!important;color:#4599c2!important;font:700 12px/1 'Space Grotesk',sans-serif!important;letter-spacing:2px!important}
+.fzh-banner-caption span{font-size:13px;color:#78b9d5}
+.fzh-banner-dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.fzh-banner-dots i{display:block;width:6px;height:6px;border-radius:6px;background:#a9d4e9;transition:width .25s,background .25s}
+.fzh-banner-dots i.active{width:19px;background:#087fc7}
+.fzhgram-card,.fzh-hadith-card,.fzh-updates-empty{border:1px solid #d2e6f2!important;border-radius:20px!important;background:rgba(255,255,255,.91)!important;box-shadow:0 8px 22px rgba(40,105,142,.11),inset 0 1px 0 #fff!important}
+.fzhgram-card{padding:13px 14px 12px!important}
+.fzh-module-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fzh-module-title{display:flex;align-items:center;gap:8px;color:#1478ad;font:900 13px/1 'Space Grotesk',sans-serif;letter-spacing:1.5px}
+.fzh-module-camera{font-size:16px;color:#248bc1}
+.fzh-status-pill{border:1px solid #a5cde2!important;border-radius:20px!important;background:#edf8ff!important;color:#327da4!important;padding:6px 12px!important;font:800 9px/1 'Space Grotesk',sans-serif!important;letter-spacing:1px!important}
+.fzhgram-stories{display:flex!important;align-items:flex-start!important;gap:11px!important;min-height:72px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 3px!important;scrollbar-width:none!important;scroll-snap-type:x mandatory!important}
+.fzhgram-stories::-webkit-scrollbar{display:none!important}
+.fzhgram-stories .status-item,.fzhgram-stories .fzh-story-item{width:48px!important;min-width:48px!important;flex:0 0 48px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;background:transparent!important;border:0!important;padding:0!important;color:#526f85!important;font-size:9px!important;scroll-snap-align:start!important}
+.fzhgram-stories .status-ring,.fzhgram-stories .fzh-story-ring{width:46px!important;height:46px!important;padding:3px!important;margin:0 auto!important;border-radius:50%!important;background:linear-gradient(135deg,#e7f7ff,#aacde1)!important;box-shadow:0 0 0 1px #d7e8f2!important}
+.fzhgram-stories .status-ring img,.fzhgram-stories .status-ring .status-initial,.fzhgram-stories .fzh-story-ring b{width:100%!important;height:100%!important;border-radius:50%!important;border:2px solid #fff!important;object-fit:cover!important;display:grid!important;place-items:center!important;background:#e8f5fb!important;color:#197db5!important;font-weight:900!important}
+.fzhgram-stories .status-initial{position:absolute!important;inset:3px!important}
+.fzhgram-stories .status-item>div:last-child,.fzhgram-stories .fzh-story-item small{font:500 9px/1.1 'Share Tech Mono',monospace!important;color:#668297!important;white-space:nowrap!important}
+.fzh-story-loading{align-self:center;color:#87a4b6;font-size:10px}
+.fzh-owner-dashboard{position:relative!important;overflow:hidden!important;padding:16px 15px 12px!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:22px!important;background:linear-gradient(135deg,#075cae 0%,#0b8acb 52%,#38b9e7 100%)!important;box-shadow:0 13px 28px rgba(0,98,167,.22),inset 0 1px 0 rgba(255,255,255,.26)!important;color:#fff!important}
+.fzh-owner-dashboard:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:url('assets/fzh-login-background-v4.webp') center 76%/cover no-repeat!important;mix-blend-mode:screen!important}
+.fzh-owner-dashboard:after{content:"";position:absolute;right:-72px;bottom:-115px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,#a9eaff42,transparent 70%);pointer-events:none}
+.fzh-owner-topline,.fzh-owner-dashboard-title,.fzh-owner-stats,.fzh-owner-bottom,.fzh-owner-badges{position:relative;z-index:1}
+.fzh-owner-topline{display:flex;align-items:center;gap:10px;min-width:0}
+.fzh-owner-mark{width:54px;height:54px;position:relative;flex:none;border-radius:50%;padding:2px;background:linear-gradient(135deg,#ffe18b,#fff,#3fd5ff);box-shadow:0 0 0 2px #ffffff48,0 5px 16px #003e7b44}
+.fzh-owner-mark img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.fzh-owner-mark span{position:absolute;inset:0;display:grid;place-items:center;font:900 10px 'Orbitron',sans-serif;color:#fff;text-shadow:0 2px 6px #000}
+.fzh-owner-title{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.fzh-owner-title small{font:700 8px/1 'Space Grotesk',sans-serif;letter-spacing:1.5px;color:#c7edff}
+.fzh-owner-title strong{font:900 20px/1 'Orbitron','Space Grotesk',sans-serif;letter-spacing:1.1px;color:#fff;text-shadow:0 2px 9px #003b7b}
+.fzh-owner-role{align-self:flex-start;padding:4px 8px;border:1px solid #ffffff4c;border-radius:20px;background:#ffffff1c;color:#e5f6ff;font:800 8px/1 'Space Grotesk',sans-serif;letter-spacing:1px}
+.fzh-user-avatar{width:42px;height:42px;flex:none;padding:2px;border:1px solid #ffffff77;border-radius:50%;background:#ffffff20;overflow:hidden}
+.fzh-user-avatar img,.fzh-user-avatar span{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;object-fit:cover;background:#e7f6ff;color:#197bb5;font-weight:900}
+.fzh-owner-dashboard-title{margin:14px 0 11px;padding:10px 8px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff13;text-align:center;color:#eafaff;font:700 10px/1 'Space Grotesk',sans-serif;letter-spacing:2px}
+.fzh-owner-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.fzh-stat-block{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;padding:5px 2px 7px;border:0;background:transparent;color:#fff;text-align:center}
+.fzh-stat-ring{width:51px;height:51px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);border-radius:50%;font-size:21px;box-shadow:0 0 0 4px rgba(255,255,255,.07),inset 0 0 13px rgba(255,255,255,.12)}
+.fzh-stat-yellow{color:#ffe35a;border-color:#ffe35a;background:#ffe35a1b}.fzh-stat-purple{color:#f4b5ff;border-color:#ec9bff;background:#df86ff1b}.fzh-stat-orange{color:#ffd18a;border-color:#ffca73;background:#ffbd501b}
+.fzh-stat-block>b{font:900 16px/1 'Orbitron','Space Grotesk',sans-serif;color:#092c55;text-shadow:0 1px #ffffff88}
+.fzh-stat-block>small{font:700 7px/1 'Share Tech Mono',monospace;letter-spacing:1px;color:#e4f7ff}
+.fzh-stat-date{cursor:pointer}
+.fzh-owner-bottom{display:flex;align-items:center;gap:8px;margin-top:5px;padding-top:9px;border-top:1px solid #ffffff35;color:#d8f1ff;font:700 8px/1 'Share Tech Mono',monospace;letter-spacing:1px}
+.fzh-owner-bottom>span:nth-child(2){margin-left:auto;opacity:.85}
+.fzh-owner-bottom>span b{color:#fff}
+.fzh-owner-bottom button{width:24px;height:24px;border:1px solid #ffffff55;border-radius:7px;background:#ffffff1b;color:#fff;font-size:14px}
+.fzh-live-chip{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #e4e65b88;border-radius:20px;color:#fff5a0!important;background:#a4a92230}
+.fzh-live-chip i{width:6px;height:6px;border-radius:50%;background:#d8ff57;box-shadow:0 0 8px #efff74}
+.fzh-owner-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.fzh-quick-section,.fzh-latest-section{display:flex;flex-direction:column;gap:11px}
+.fzh-section-heading{display:flex;align-items:center;gap:10px;padding:1px 2px}
+.fzh-heading-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid #f6e38f;border-radius:12px;background:#fffceb;color:#d6a90c;font-size:24px;box-shadow:0 5px 12px #ad9b3b17}
+.fzh-section-heading>div{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.fzh-section-heading>div b,.fzh-simple-heading b{font:800 15px/1 'Orbitron','Space Grotesk',sans-serif;letter-spacing:.5px;color:#112b43}
+.fzh-section-heading>div small{font:500 10px/1 'Share Tech Mono',monospace;letter-spacing:.5px;color:#7694a9}
+.fzh-section-pill{padding:7px 10px;border:1px solid #e6e8ad;border-radius:20px;background:#ffffe8;color:#b3a324;font:800 8px/1 'Space Grotesk',sans-serif;white-space:nowrap}
+.fzh-action-carousel{display:flex!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 12px!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}
+.fzh-action-carousel::-webkit-scrollbar{display:none!important}
+.fzh-action-card{position:relative!important;isolation:isolate!important;display:flex!important;flex:0 0 clamp(230px,76vw,310px)!important;min-height:154px!important;overflow:hidden!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:6px!important;padding:17px!important;border:1px solid rgba(255,255,255,.38)!important;border-radius:23px!important;color:#fff!important;text-align:left!important;text-decoration:none!important;scroll-snap-align:start!important;box-shadow:0 10px 20px rgba(32,76,110,.17),inset 0 1px 0 #ffffff40!important;transition:transform .2s,filter .2s!important}
+.fzh-action-card:active{transform:scale(.98)!important}
+.fzh-action-card{min-height:160px!important}
+.fzh-action-purple{background:linear-gradient(130deg,#8344a4,#3a1558)!important}
+.fzh-action-cyan{background:linear-gradient(130deg,#21c8c4,#008d99)!important}
+.fzh-action-blue{background:linear-gradient(130deg,#329de3,#1453a9)!important}
+.fzh-action-green{background:linear-gradient(130deg,#4ebd81,#16834f)!important}
+.fzh-action-orange{background:linear-gradient(130deg,#f2a343,#c66321)!important}
+.fzh-action-icon{position:absolute;top:16px;left:17px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff44;background:#ffffff2a;color:#fff;font-size:21px;box-shadow:0 0 0 7px #ffffff12}
+.fzh-action-tap{position:absolute;top:24px;right:17px;padding:8px 11px;border-radius:20px;background:#ffffff29;color:#fff;font:700 9px/1 'Space Grotesk',sans-serif}
+.fzh-action-card>b{position:relative;z-index:2;font:800 18px/1 'Space Grotesk',sans-serif;color:#fff}
+.fzh-action-card>small{position:relative;z-index:2;font:500 10px/1.35 'Share Tech Mono',monospace;color:#f0fbffb8;max-width:80%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fzh-action-watermark{position:absolute;right:8px;bottom:-26px;z-index:0;font-size:115px;line-height:1;color:#ffffff14;transform:rotate(-12deg);pointer-events:none}
+.fzh-carousel-progress{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:-7px}
+.fzh-carousel-progress i{width:6px;height:6px;border-radius:50%;background:#bedce9}
+.fzh-carousel-progress i:first-child{width:19px;border-radius:8px;background:#f1d400}
+.fzh-simple-heading{display:flex;align-items:center;gap:10px;padding:0 3px;color:#1985b6}
+.fzh-simple-heading span{font-size:20px;color:#1488c0}
+.fzh-updates-empty{min-height:95px;display:grid;place-items:center;padding:18px!important;text-align:center}
+.fzh-updates-empty p{margin:0;color:#7896aa;font:500 12px/1.4 'Share Tech Mono',monospace;letter-spacing:.5px}
+.fzh-update-spark{display:none}
+.fzh-prayer-card{padding:15px 14px 13px!important;border:1px solid #20232d!important;border-radius:22px!important;background:linear-gradient(145deg,#18191f,#101116 75%)!important;color:#f2f3f6!important;box-shadow:0 12px 26px #0c13242d,inset 0 1px 0 #ffffff0e!important}
+.fzh-prayer-head{display:flex;align-items:center;gap:10px}
+.fzh-prayer-mosque{width:46px;height:46px;display:grid;place-items:center;border:1px solid #4b4d55;border-radius:14px;background:#26272e;color:#d6d8df;font-size:26px}
+.fzh-prayer-title{display:flex;flex-direction:column;gap:4px;flex:1}
+.fzh-prayer-title b{font:700 14px/1.1 'Orbitron','Space Grotesk',sans-serif;color:#f5f5fa;letter-spacing:.5px}
+.fzh-prayer-title small{font:500 10px/1 'Share Tech Mono',monospace;color:#93959e;letter-spacing:.6px}
+.fzh-prayer-setting,.fzh-prayer-change{height:38px;border:1px solid #3a3b43;border-radius:30px;background:#24252b;color:#b4b6bf;padding:0 11px;font-size:14px}
+.fzh-prayer-change{background:#34353b;color:#f0f0f3;font:800 9px/1 'Space Grotesk',sans-serif;letter-spacing:.7px}
+.fzh-prayer-next{display:flex;align-items:center;gap:8px;margin:13px 0 12px;padding:12px 13px;border:1px solid #3b3d44;border-radius:30px;background:#292a30;color:#e5e6eb}
+.fzh-prayer-dot{width:8px;height:8px;border-radius:50%;background:#63666d;box-shadow:0 0 0 5px #ffffff0c}
+.fzh-prayer-next b{font:600 12px/1 'DM Sans',sans-serif;flex:1}
+.fzh-prayer-next small{padding:5px 8px;border:1px solid #474951;border-radius:16px;color:#9a9da7;font:700 7px/1 'Space Grotesk',sans-serif;letter-spacing:1px}
+.fzh-prayer-times{display:flex;gap:9px;overflow-x:auto;padding:1px 1px 3px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.fzh-prayer-times::-webkit-scrollbar{display:none}
+.fzh-prayer-times>div{flex:1 0 84px;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 7px 12px;border:1px solid #34353f;border-radius:19px;background:linear-gradient(145deg,#302f40,#282735);scroll-snap-align:start}
+.fzh-prayer-times span{font-size:19px;color:#e4e5ef}
+.fzh-prayer-times small{font:700 8px/1 'Share Tech Mono',monospace;letter-spacing:1px;color:#a3a4b0}
+.fzh-prayer-times b{font:800 17px/1 'Orbitron','Space Grotesk',sans-serif;color:#f2f0fb}
+.fzh-prayer-note{margin-top:8px;color:#777a84;font:500 8px/1.4 'Share Tech Mono',monospace;text-align:right}
+.fzh-prayer-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));background:#0613258c;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.fzh-prayer-modal-card{width:min(430px,100%);padding:20px;border:1px solid #d5e6f1;border-radius:22px;background:#fff;color:#10253d;box-shadow:0 20px 50px #001c3d40}
+.fzh-prayer-modal-grab{width:40px;height:4px;margin:0 auto 16px;border-radius:9px;background:#c8d9e5}
+.fzh-prayer-modal-card h3{margin:0 0 14px;font:800 17px 'Space Grotesk',sans-serif}
+.fzh-prayer-modal-card label{display:block;margin-bottom:6px;color:#617d91;font-size:11px;font-weight:700}
+.fzh-prayer-modal-card input{width:100%;height:44px;padding:0 12px;border:1px solid #c6dce9;border-radius:11px;background:#f7fbfe;color:#163048;outline:none}
+.fzh-prayer-modal-card p{font-size:10px;line-height:1.5;color:#7d92a2}
+.fzh-prayer-modal-card>div:last-child{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.fzh-prayer-modal-card button{padding:10px 16px;border:1px solid #c8dbe8;border-radius:11px;background:#f3f8fb;color:#44647a;font-weight:800}
+.fzh-prayer-modal-card [data-prayer-save]{border-color:#087ac3;background:#087ac3;color:#fff}
+.fzh-hadith-card{padding:14px!important;display:flex;flex-direction:column;gap:11px;margin-top:0!important}
+.fzh-hadith-head{display:flex;align-items:center;gap:11px}
+.fzh-hadith-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:50%;background:#dff3fc;color:#1688bd;font-size:22px}
+.fzh-hadith-head>div{display:flex;flex-direction:column;gap:5px}
+.fzh-hadith-head b{font:800 14px/1 'Orbitron','Space Grotesk',sans-serif;color:#122c43}
+.fzh-hadith-head small{font:500 9px/1 'Share Tech Mono',monospace;color:#7894a6;letter-spacing:.5px}
+.fzh-hadith-arabic,.fzh-hadith-translation{padding:16px 13px;border:1px solid #34343b;border-radius:16px;background:#111216;color:#f3f3f4;font-size:14px;line-height:1.7;text-align:center}
+.fzh-hadith-arabic{font-size:19px;line-height:2.1;color:#e2ecff}
+.fzh-hadith-translation{font:italic 500 11px/1.7 'Share Tech Mono',monospace;color:#c6d3df;text-align:left}
+.fzh-hadith-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fzh-hadith-foot span,.fzh-hadith-foot button{padding:8px 10px;border:1px solid #c0dbe9;border-radius:10px;background:#eef8fd;color:#2678a3;font:700 9px/1 'Share Tech Mono',monospace}
+.fzh-hadith-foot button{background:#fff;color:#69869a}
+.fzh-hadith-extra{margin:0;padding:11px;border-radius:12px;background:#f0f8fd;color:#58778c;font-size:11px;line-height:1.6}
+.fzh-executive-mark{padding:5px 0 1px;text-align:center;color:#8dbbd4;font:500 12px/1.4 'Orbitron','Space Grotesk',sans-serif;letter-spacing:3.2px}
+.fzh-preserved-tools{display:grid;grid-template-columns:1fr;gap:7px;padding:11px;border:1px solid #d5e8f3;border-radius:18px;background:#ffffffb8}
+.fzh-preserved-tools button{min-height:43px;display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e0edf5;border-radius:12px;background:#f8fcff;color:#294e68;text-align:left}
+.fzh-preserved-tools button>span{width:28px;text-align:center;font-size:17px}
+.fzh-preserved-tools button>b{display:flex;flex:1;flex-direction:column;gap:2px;font-size:11px}
+.fzh-preserved-tools button small{color:#7692a5;font-size:9px;font-weight:500}
+.fzh-preserved-tools button em{font-style:normal;font-size:8px;color:#c07b31}
+.fzh-preserved-tools button>i{font-style:normal;font-size:19px;color:#8ba9bb}
+.fzh-music-mini{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #d0e4f0;border-radius:17px;background:#ffffffdd;box-shadow:0 5px 15px #2a7eaa12}
+.fzh-music-art{width:43px;height:43px;flex:none;border-radius:12px;object-fit:cover;background:#e4f5fd}
+.fzh-music-mini>div:nth-child(2){min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.fzh-music-mini>div:nth-child(2) b{font-size:11px;color:#193c55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fzh-music-mini>div:nth-child(2) small{font-size:9px;color:#7b96a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fzh-music-controls{display:flex;gap:5px}
+.fzh-music-controls button{width:32px;height:32px;border:1px solid #bad7e8;border-radius:50%;background:#ecf8ff;color:#1476b4;font-size:14px}
+.fzh-music-mini #musicPreviewPlayer{display:none!important}
+/* Keep the rest of the SPA on the same light-blue reference shell and natural vertical scroll. */
+#appView #pageContent>.panel,#appView #pageContent>.room-card,#appView #pageContent>.showcase,#appView #pageContent>.badge-card,#appView #pageContent>.limited-card,#appView #pageContent>.order-card,#appView #pageContent>.wallet-deposit-card{border-color:#d3e6f1!important;box-shadow:0 8px 22px rgba(35,101,138,.10)!important}
+#appView #pageContent .welcome h1,#appView #pageContent .panel h3{color:#18354b!important}
+#appView #pageContent .welcome p,#appView #pageContent .panel>p{color:#6f8ba0!important}
+#appView #pageContent .field label,#appView #pageContent .auth-field label{color:#52748b!important}
+#appView #pageContent .field input,#appView #pageContent .field textarea,#appView #pageContent .search-row input{background:#f7fbfe!important;border-color:#c8dce9!important;color:#17364f!important}
+#appView #pageContent .primary-btn{background:linear-gradient(105deg,#0875bc,#21a9df)!important;border-color:#65c5ed!important}
+#appView #pageContent .soft-btn{background:#edf7fc!important;border-color:#c8deeb!important;color:#2a668a!important}
+#appView #pageContent .room-card{background:#fff!important}
+#appView #pageContent .room-head,#appView #pageContent .composer{background:#f3faff!important;border-color:#d8eaf4!important}
+#appView #pageContent .messages{background:#f9fdff!important}
+#appView #pageContent .bubble{background:#e9f6fd!important;border-color:#d0e6f1!important;color:#17364f!important}
+#appView #pageContent .mine .bubble{background:linear-gradient(135deg,#1689ce,#0877be)!important;color:#fff!important}
+#appView #pageContent .composer textarea{background:#fff!important;border-color:#c8deeb!important;color:#17364f!important}
+#appView .notification-panel{top:48px!important;background:#fff!important;border-color:#cfe2ef!important;color:#17364f!important}
+#appView .notification-head,#appView .notification-item{border-color:#e3eef5!important}
+#appView .notification-item .ni-title{color:#17364f!important}
+#appView .notification-item .ni-body{color:#6b879a!important}
+@keyframes fzhBannerGlint{0%,65%{transform:translateX(-110%);opacity:0}72%{opacity:1}100%{transform:translateX(110%);opacity:0}}
+@media(min-width:720px){
+ #appView #pageContent.content{padding-left:clamp(20px,4vw,42px)!important;padding-right:clamp(20px,4vw,42px)!important}
+ .fzh-reference-home{gap:17px!important}
+ .fzh-home-banner{height:230px!important}
+ .fzh-owner-dashboard{padding:22px!important}
+ .fzh-action-card{flex-basis:280px!important;min-height:175px!important}
+ .fzh-preserved-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ #appView .topbar{gap:7px!important;padding-left:8px!important;padding-right:9px!important}
+ #appView .hf-menu-toggle{width:34px!important;height:36px!important;flex-basis:34px!important}
+ #appView .top-title{gap:6px!important}
+ #appView .top-title:before{width:28px!important;height:28px!important;flex-basis:28px!important}
+ #appView .top-title h2{font-size:14px!important;letter-spacing:2px!important}
+ #appView .notification-btn,#appView .profile-btn{width:34px!important;height:34px!important;min-width:34px!important}
+ .fzh-home-banner{min-height:150px!important;padding:14px!important}
+ .fzh-banner-emblem{width:82px!important;height:82px!important}
+ .fzh-owner-dashboard{padding:13px 11px 10px!important}
+ .fzh-stat-ring{width:44px!important;height:44px!important}
+ .fzh-stat-block>b{font-size:13px!important}
+ .fzh-prayer-setting{width:33px!important;padding:0!important}
+ .fzh-prayer-change{padding:0 8px!important}
+}
+@media(max-height:720px){
+ #appView #pageContent.content{padding-top:calc(69px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(91px + env(safe-area-inset-bottom,0px))!important}
+ .fzh-home-banner{height:145px!important;min-height:145px!important}
+ .fzh-owner-dashboard{padding-top:12px!important;padding-bottom:9px!important}
+ .fzh-owner-dashboard-title{margin:10px 0 7px!important;padding:8px!important}
+ .fzh-action-card{min-height:138px!important}
+}
+@media(prefers-reduced-motion:reduce){.fzh-home-banner:after{animation:none!important}.fzh-action-card,.fzh-banner-dots i{transition:none!important}}
 </style>
