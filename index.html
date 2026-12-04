@@ -2779,9 +2779,10 @@ async function renderBugPage(){
  const extractSafeFunctionMessage=(source,expectedName)=>{
   const code=String(source||"");
   if(code.length>20000)throw new Error("Kode function terlalu panjang (maksimal 20.000 karakter).");
-  const escaped=String(expectedName).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  const header=new RegExp("\\b(?:async\\s+)?function\\s+"+escaped+"\\s*\\(\\s*target\\s*\\)").test(code);
-  if(!header)throw new Error("Nama function dan parameter harus sesuai BUG TYPE: function "+expectedName+"(target).");
+  // BUG TYPE yang dipilih menentukan slot function. Nama deklarasi di editor
+  // boleh berbeda (mis. XnXxUi), asalkan tepat satu function menerima target.
+  const headers=[...code.matchAll(/\b(?:async\s+)?function\s+[A-Za-z_$][\w$]*\s*\(\s*target\s*\)/g)];
+  if(headers.length!==1)throw new Error("Editor harus berisi tepat satu deklarasi function dengan parameter target, contoh: async function XnXxUi(target).");
   if(/\b(?:relayMessage|viewOnceMessage|interactiveMessage|nativeFlowMessage)\b/.test(code))throw new Error("relayMessage dan payload interaktif mentah tidak didukung. Gunakan aksi teks aman.");
   const returnMatch=code.match(/\breturn\s+("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*;?/);
   let value=null;
