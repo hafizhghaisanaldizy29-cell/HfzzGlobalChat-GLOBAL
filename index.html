@@ -1496,17 +1496,6 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 .fzh-wa-meta small{display:block;color:#8293aa;font-size:9px;margin-bottom:5px}
 .fzh-wa-meta b{display:block;color:#e9f2ff;font-size:12px;overflow-wrap:anywhere}
 .fzh-wa-feedback{min-height:18px;margin:12px 0 0;color:#9db4a6;font-size:11px;line-height:1.5}
-.fzh-wa-compose{display:grid;gap:10px;margin-top:12px}
-.fzh-wa-compose textarea{width:100%;min-height:112px;resize:vertical;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid #365344;background:#081510;color:#f2fff6;outline:none;font:inherit;font-size:13px;line-height:1.55}
-.fzh-wa-compose textarea:focus{border-color:#53d889;box-shadow:0 0 0 3px #25d36618}
-.fzh-wa-compose-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#829a8d;font-size:10px}
-.fzh-wa-history{display:grid;gap:8px;margin-top:12px}
-.fzh-wa-history-item{padding:11px 12px;border:1px solid #293d35;border-radius:12px;background:#0b1715;min-width:0}
-.fzh-wa-history-top{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:10px;color:#91a89a}
-.fzh-wa-history-top b{color:#9af0b5}
-.fzh-wa-history-body{margin-top:6px;color:#d8e7dc;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
-.fzh-wa-send-note{color:#82998c;font-size:10px;line-height:1.6;margin:9px 0 0}
-
 @media(max-width:520px){.fzh-wa-hero{padding:17px}.fzh-wa-panel{padding:15px}.fzh-wa-meta{grid-template-columns:1fr}.fzh-wa-hero h2{font-size:18px}}
 </style>
 
@@ -2697,7 +2686,7 @@ async function renderBugPage(){
  </style>
  <section class="hf-bug-wrap">
   <header class="hf-bug-head"><div class="hf-bug-handle"></div><h2 class="hf-bug-title">BUG TYPE</h2><div class="hf-bug-count">${tools.length} tersedia · pilih satu</div></header>
-  <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}</div>
+  <div class="hf-bug-grid">${tools.map(t=>`<button type="button" class="hf-bug-card" data-bug-choice="${t.id}" style="--bug-bg:${tones[t.tone]};--bug-border:${t.tone==='cyan'?'#85e0f09e':t.tone==='pink'?'#dc80cc8c':t.tone==='purple'?'#826cf28c':'#97a4ff94'};--badge:${t.badge==='BARU'?'#e8c66f':'#c6a9ff'};--badge-border:${t.badge==='BARU'?'#e8c66f4d':'#be9bff40'};--badge-bg:${t.badge==='BARU'?'#be943022':'#875ecd22'}"><span class="hf-bug-icon">${t.icon}</span><span class="hf-bug-name">${t.name}</span><span class="hf-bug-badge">${t.badge}</span><span class="hf-bug-select">SELECT</span></button>`).join("")}<button type="button" class="hf-bug-card" id="hfBanGroupMenuButton" style="--bug-bg:linear-gradient(145deg,rgba(155,103,43,.58),rgba(65,43,29,.94));--bug-border:#e8b66e99;--badge:#ffd18b;--badge-border:#e8b66e66;--badge-bg:#be943044"><span class="hf-bug-icon" style="background:#e8ad5420;border-color:#e8ad5455;color:#ffd18b">⚑</span><span class="hf-bug-name">BAN GROUP</span><span class="hf-bug-badge">REPORT</span><span class="hf-bug-select">OPEN</span></button></div>
   <section class="hf-wa-panel" aria-label="WhatsApp Pairing">
    <div class="hf-wa-top"><div class="hf-wa-icon">◉</div><div><h3 class="hf-wa-title">WHATSAPP PAIRING</h3><p class="hf-wa-sub">Hubungkan akun WhatsApp milikmu melalui kode perangkat tertaut.</p></div></div>
    <div class="hf-wa-status"><span class="hf-wa-dot" id="hfWaStatusDot"></span><span id="hfWaStatusText">Memeriksa backend…</span></div>
@@ -2716,6 +2705,30 @@ async function renderBugPage(){
    <input id="hfWaTarget" class="hf-wa-input" type="tel" inputmode="numeric" autocomplete="off" placeholder="Contoh: 6281234567890" maxlength="18" style="border-color:#8795ff66">
    <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfWaSendNow" style="border-color:#9ba5ff88;background:linear-gradient(110deg,#596be866,#7659d944)">SEND NOW</button></div>
    <p class="hf-wa-note" id="hfWaSendStatus" aria-live="polite">Pengiriman payload yang merusak WhatsApp atau perangkat tidak tersedia. Tombol ini tidak akan mengirim pesan uji generik atau payload berbahaya.</p>
+  </section>
+  <section class="hf-wa-panel" id="hfBanGroupPanel" aria-label="Ban Group report" hidden style="margin-top:18px;border-color:rgba(235,170,92,.34);background:linear-gradient(145deg,rgba(67,48,31,.72),rgba(12,23,40,.98))">
+   <div class="hf-wa-top"><div class="hf-wa-icon" style="background:#e8ad5420;border-color:#e8ad5455;color:#ffd18b">⚑</div><div><h3 class="hf-wa-title">BAN GROUP · LAPORAN RESMI</h3><p class="hf-wa-sub">Satu panel untuk menyiapkan laporan grup yang melanggar kebijakan WhatsApp.</p></div></div>
+   <label for="hfBanGroupLink" style="display:block;margin-top:15px;color:#ffe4bd;font-size:10px;font-weight:800">GROUP INVITE LINK</label>
+   <input id="hfBanGroupLink" class="hf-wa-input" type="url" inputmode="url" autocomplete="off" placeholder="https://chat.whatsapp.com/..." maxlength="500" style="border-color:#d7a45c66">
+   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px">
+    <label style="color:#ffe4bd;font-size:10px;font-weight:800">SENDER
+     <select id="hfBanSender" class="hf-wa-input" style="margin-top:7px;border-color:#d7a45c66">
+      <option value="private">Private · akun tertaut</option>
+      <option value="global">Global · tidak tersedia</option>
+     </select>
+    </label>
+    <label style="color:#ffe4bd;font-size:10px;font-weight:800">REPORT TYPE
+     <select id="hfBanType" class="hf-wa-input" style="margin-top:7px;border-color:#d7a45c66">
+      <option value="spam">Spam / pesan massal</option>
+      <option value="scam">Penipuan / scam</option>
+      <option value="harassment">Pelecehan / ancaman</option>
+      <option value="illegal">Aktivitas ilegal</option>
+      <option value="other">Pelanggaran lainnya</option>
+     </select>
+    </label>
+   </div>
+   <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfBanGroupSend" style="border-color:#e8b66e88;background:linear-gradient(110deg,#a66b2e66,#8a572d44)">SIAPKAN LAPORAN</button></div>
+   <p class="hf-wa-note" id="hfBanGroupStatus" aria-live="polite">Laporan tidak dikirim otomatis. WhatsApp tidak menyediakan API resmi untuk memban grup berdasarkan invite link. Gunakan fitur Laporkan di aplikasi WhatsApp dan kirim hanya laporan yang benar-benar valid.</p>
   </section>
   ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan otomatis di browser dan disinkronkan ke Firebase saat tombol simpan ditekan. Setelah refresh, kode akan dimuat kembali. Kode hanya disimpan sebagai teks dan tidak dieksekusi oleh halaman.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
@@ -2758,6 +2771,31 @@ async function renderBugPage(){
    toast("Pengiriman WhatsApp berhasil.");
   }catch(e){if(status)status.textContent="Pengiriman gagal: "+e.message;toast("Pengiriman gagal: "+e.message)}
   finally{button.disabled=false}
+ });
+ const banGroupMenuButton=document.getElementById("hfBanGroupMenuButton");
+ const banGroupPanel=document.getElementById("hfBanGroupPanel");
+ banGroupMenuButton?.addEventListener("click",()=>{
+  if(!banGroupPanel)return;
+  banGroupPanel.hidden=!banGroupPanel.hidden;
+  banGroupMenuButton.querySelector(".hf-bug-select").textContent=banGroupPanel.hidden?"OPEN":"CLOSE";
+  if(!banGroupPanel.hidden)banGroupPanel.scrollIntoView({behavior:"smooth",block:"center"});
+ });
+ document.getElementById("hfBanGroupSend")?.addEventListener("click",()=>{
+  const link=(document.getElementById("hfBanGroupLink")?.value||"").trim();
+  const sender=document.getElementById("hfBanSender")?.value||"private";
+  const type=document.getElementById("hfBanType")?.value||"other";
+  const status=document.getElementById("hfBanGroupStatus");
+  if(!/^https?:\\/\\/chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]+(?:\\?.*)?$/i.test(link)){
+   if(status)status.textContent="Link grup tidak valid. Masukkan invite link WhatsApp dengan format https://chat.whatsapp.com/...";
+   return;
+  }
+  if(sender==="global"){
+   if(status)status.textContent="Sender Global tidak tersedia. Pilih Private agar laporan tetap dilakukan oleh pemilik akun yang tertaut.";
+   return;
+  }
+  const labels={spam:"Spam / pesan massal",scam:"Penipuan / scam",harassment:"Pelecehan / ancaman",illegal:"Aktivitas ilegal",other:"Pelanggaran lainnya"};
+  if(status)status.textContent="Laporan disiapkan (belum terkirim). Kategori: "+(labels[type]||labels.other)+". Buka grup melalui WhatsApp, lalu gunakan Info grup → Laporkan. Periksa bukti dan pastikan laporan benar sebelum dikirim.";
+  try{window.open(link,"_blank","noopener,noreferrer")}catch(_){}
  });
  if(owner){
   const editor=document.getElementById("hfBugFunctionEditor");
@@ -2874,34 +2912,23 @@ async function renderWhatsAppBackend(){
    <div class="fzh-wa-help" style="margin-top:14px"><b>Cara menautkan:</b><br>1. Buka WhatsApp di ponsel.<br>2. Masuk ke <b>Perangkat tertaut</b>.<br>3. Pilih <b>Tautkan perangkat</b> lalu <b>Tautkan dengan nomor telepon</b>.<br>4. Masukkan kode pairing yang muncul di halaman ini.</div>
    <p class="fzh-wa-feedback" id="fzhWaFeedback" aria-live="polite">Siap menghubungkan akun WhatsApp.</p>
   </section>
-  <section class="fzh-wa-panel" aria-label="Kirim pesan WhatsApp">
-   <h3>Kirim Pesan WhatsApp</h3>
-   <p>Kirim pesan teks biasa dari nomor WhatsApp yang sudah terhubung. Pesan hanya dikirim setelah kamu menekan tombol kirim.</p>
-   <label class="fzh-wa-label" for="fzhWaSendTarget">NOMOR PENERIMA</label>
-   <input class="fzh-wa-input" id="fzhWaSendTarget" type="tel" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Contoh: 6281234567890">
-   <label class="fzh-wa-label" for="fzhWaSendMessage">ISI PESAN</label>
-   <div class="fzh-wa-compose"><textarea id="fzhWaSendMessage" maxlength="1000" placeholder="Tulis pesan WhatsApp di sini…"></textarea><div class="fzh-wa-compose-meta"><span>Pesan teks · maksimal 1.000 karakter</span><span id="fzhWaCharCount">0/1000</span></div></div>
-   <div class="fzh-wa-actions"><button class="fzh-wa-action" id="fzhWaSendButton" type="button" disabled>Kirim Pesan</button></div>
-   <p class="fzh-wa-feedback" id="fzhWaSendFeedback" aria-live="polite">Hubungkan WhatsApp terlebih dahulu untuk mengirim pesan.</p>
-   <p class="fzh-wa-send-note">Gunakan fitur ini hanya untuk menghubungi orang yang setuju menerima pesan. Hindari spam atau pesan berulang.</p>
-   <div style="margin-top:17px"><div class="fzh-wa-label">RIWAYAT PENGIRIMAN DI PERANGKAT INI</div><div class="fzh-wa-history" id="fzhWaSendHistory"><div class="fzh-wa-help">Belum ada riwayat pengiriman.</div></div></div>
-  </section>
   ${currentUser?.isAdmin?`<section class="fzh-wa-panel">
    <h3>Owner · Bot Management</h3><p>Kontrol metadata dan status aktivasi bot bersama. Aktivasi bot tidak memasang source bot baru.</p>
    <label class="fzh-wa-label" for="fzhWaBotNameInput">NAMA BOT</label><input class="fzh-wa-input" id="fzhWaBotNameInput" maxlength="80" placeholder="Nama bot">
    <div class="fzh-wa-actions"><button class="fzh-wa-action" id="fzhWaRename" type="button">Simpan Nama</button><button class="fzh-wa-action" id="fzhWaActivate" type="button">Aktifkan Bot</button><button class="fzh-wa-action danger" id="fzhWaDeactivate" type="button">Nonaktifkan Bot</button></div>
    <p class="fzh-wa-feedback" id="fzhWaOwnerFeedback">Memuat status bot Owner…</p>
    <div id="fzhWaOwnerSessions" class="fzh-wa-help" style="margin-top:12px">Daftar sesi aktif akan ditampilkan di sini.</div>
+  </section>
+  <section class="fzh-wa-panel">
+   <h3>Owner · Test HFZZ AI</h3>
+   <p>Uji koneksi backend Railway ke FzhAI Worker langsung dari halaman ini. Tes ini hanya meminta balasan AI dan tidak mengirim pesan WhatsApp.</p>
+   <label class="fzh-wa-label" for="fzhWaAiTestMessage">PESAN UNTUK AI</label>
+   <textarea class="fzh-wa-input" id="fzhWaAiTestMessage" rows="3" maxlength="4000" style="resize:vertical;min-height:88px" placeholder="Contoh: Halo HFZZ AI, perkenalkan dirimu.">Halo HFZZ AI, perkenalkan dirimu.</textarea>
+   <div class="fzh-wa-actions"><button class="fzh-wa-action" id="fzhWaAiTestButton" type="button">✦ Test HFZZ AI</button></div>
+   <div class="fzh-wa-help" id="fzhWaAiTestResult" role="status" aria-live="polite" style="margin-top:13px;white-space:pre-wrap;overflow-wrap:anywhere">Belum ada pengujian. Tekan tombol untuk mulai.</div>
   </section>`:""}
  </div>`;
  const $id=id=>document.getElementById(id);
- let waIsConnected=false;
- const waHistoryKey="fzh_wa_send_history_"+(currentUser?.uid||"guest");
- const loadWaHistory=()=>{try{const rows=JSON.parse(localStorage.getItem(waHistoryKey)||"[]");return Array.isArray(rows)?rows.slice(0,10):[]}catch(_){return[]}};
- const renderWaHistory=()=>{const box=$id("fzhWaSendHistory");if(!box)return;const rows=loadWaHistory();box.replaceChildren();if(!rows.length){const empty=document.createElement("div");empty.className="fzh-wa-help";empty.textContent="Belum ada riwayat pengiriman.";box.appendChild(empty);return}for(const row of rows){const item=document.createElement("div");item.className="fzh-wa-history-item";const top=document.createElement("div");top.className="fzh-wa-history-top";const status=document.createElement("b");status.textContent=row.ok?"TERKIRIM":"GAGAL";status.style.color=row.ok?"#9af0b5":"#ffaaaa";const when=document.createElement("span");when.textContent=row.at||"";top.append(status,when);const target=document.createElement("div");target.className="fzh-wa-history-body";target.textContent="Ke: "+(row.target||"—")+" · "+(row.text||"");item.append(top,target);box.appendChild(item)}};
- const saveWaHistory=row=>{const rows=[row,...loadWaHistory()].slice(0,10);try{localStorage.setItem(waHistoryKey,JSON.stringify(rows))}catch(_){}renderWaHistory()};
- const setSendFeedback=(msg,isError=false)=>{const el=$id("fzhWaSendFeedback");if(el){el.textContent=msg;el.style.color=isError?"#ffaaaa":"#9db4a6"}};
- const setSendEnabled=()=>{const btn=$id("fzhWaSendButton");if(btn)btn.disabled=!waIsConnected};
  const setFeedback=(msg,isError=false)=>{const el=$id("fzhWaFeedback");if(el){el.textContent=msg;el.style.color=isError?"#ffaaaa":"#9db4a6"}};
  const request=async(path,method="GET",body)=>{
   if(!auth?.currentUser)throw new Error("Sesi login Firebase tidak ditemukan. Silakan login ulang.");
@@ -2913,8 +2940,6 @@ async function renderWhatsAppBackend(){
  };
  const paint=(session={},bot={})=>{
   const state=session.state||"disconnected";
-  waIsConnected=state==="connected";
-  setSendEnabled();
   const labels={connected:"CONNECTED · WhatsApp berhasil tertaut",connecting:"CONNECTING · Sedang menghubungkan",pairing:"PAIRING · Menunggu kode dimasukkan",disconnected:"DISCONNECTED · Belum terhubung"};
   const stateText=$id("fzhWaStateText"),dot=$id("fzhWaStateDot");
   if(stateText)stateText.textContent=labels[state]||"STATUS TIDAK DIKETAHUI";
@@ -2929,7 +2954,7 @@ async function renderWhatsAppBackend(){
  };
  const refresh=async(silent=false)=>{
   try{const data=await request("/api/bot/status");paint(data.session||{},data.bot||{});if(currentUser?.isAdmin)await refreshOwner(silent)}
-  catch(e){waIsConnected=false;setSendEnabled();const stateText=$id("fzhWaStateText");if(stateText)stateText.textContent="BACKEND / AUTENTIKASI BELUM TERSEDIA";setFeedback(e.message,true)}
+  catch(e){const stateText=$id("fzhWaStateText");if(stateText)stateText.textContent="BACKEND / AUTENTIKASI BELUM TERSEDIA";setFeedback(e.message,true)}
  };
  const refreshOwner=async(silent=false)=>{
   try{const data=await request("/api/bot/owner/status");const bot=data.bot||{};if($id("fzhWaBotNameInput"))$id("fzhWaBotNameInput").value=bot.name||"";if($id("fzhWaOwnerFeedback"))$id("fzhWaOwnerFeedback").textContent=`Status: ${bot.enabled?"AKTIF":"NONAKTIF"} · Instalasi: ${bot.installed?"TERPASANG":"BELUM TERPASANG"} · Versi: ${bot.version||"—"}`;const box=$id("fzhWaOwnerSessions");if(box){const sessions=data.activeSessions||[];box.innerHTML="<b>Sesi aktif ("+sessions.length+")</b><br>"+(sessions.length?sessions.map(x=>`${String(x.phone||"Nomor tidak diketahui")} · ${String(x.state||"unknown")}`).join("<br>"):"Belum ada sesi WhatsApp aktif.")}}
@@ -2951,25 +2976,23 @@ async function renderWhatsAppBackend(){
   catch(e){setFeedback(e.message,true)}finally{btn.disabled=false}
  };
  $id("fzhWaCopy").onclick=async()=>{try{await navigator.clipboard.writeText($id("fzhWaCode").textContent);setFeedback("Kode pairing berhasil disalin.")}catch(_){setFeedback("Tidak dapat menyalin otomatis. Salin kode secara manual.",true)}};
- const messageInput=$id("fzhWaSendMessage"),charCount=$id("fzhWaCharCount"),sendButton=$id("fzhWaSendButton");
- messageInput?.addEventListener("input",()=>{if(charCount)charCount.textContent=(messageInput.value.length)+"/1000"});
- renderWaHistory();setSendEnabled();
- sendButton?.addEventListener("click",async()=>{
-  const target=($id("fzhWaSendTarget").value||"").replace(/\D/g,"");
-  const message=(messageInput.value||"").trim();
-  if(!waIsConnected){setSendFeedback("WhatsApp belum CONNECTED. Hubungkan terlebih dahulu.",true);return}
-  if(target.length<10||target.length>15){setSendFeedback("Nomor penerima tidak valid. Gunakan kode negara, contoh 6281234567890.",true);return}
-  if(!message){setSendFeedback("Tulis pesan terlebih dahulu.",true);return}
-  if(message.length>1000){setSendFeedback("Pesan melebihi batas 1.000 karakter.",true);return}
-  sendButton.disabled=true;sendButton.textContent="Mengirim…";setSendFeedback("Mengirim pesan melalui WhatsApp…");
-  try{const data=await request("/api/whatsapp/send-message","POST",{targetNumber:target,message});setSendFeedback(data.message||"Pesan berhasil dikirim.");saveWaHistory({ok:true,target,text:message.slice(0,120),at:new Date().toLocaleString("id-ID")});messageInput.value="";if(charCount)charCount.textContent="0/1000"}
-  catch(e){setSendFeedback(e.message,true);saveWaHistory({ok:false,target,text:message.slice(0,120),at:new Date().toLocaleString("id-ID")})}
-  finally{sendButton.textContent="Kirim Pesan";setSendEnabled()}
- });
  if(currentUser?.isAdmin){
   $id("fzhWaRename")?.addEventListener("click",async()=>{const name=$id("fzhWaBotNameInput").value.trim();if(!name||name.length>80){$id("fzhWaOwnerFeedback").textContent="Nama bot wajib 1–80 karakter.";return}try{const data=await request("/api/bot/rename","POST",{name});$id("fzhWaOwnerFeedback").textContent=data.message||"Nama bot diperbarui.";await refresh(true)}catch(e){$id("fzhWaOwnerFeedback").textContent=e.message}});
   $id("fzhWaActivate")?.addEventListener("click",async()=>{try{const data=await request("/api/bot/activate","POST",{});$id("fzhWaOwnerFeedback").textContent=data.message||"Bot diaktifkan.";await refresh(true)}catch(e){$id("fzhWaOwnerFeedback").textContent=e.message}});
   $id("fzhWaDeactivate")?.addEventListener("click",async()=>{try{const data=await request("/api/bot/deactivate","POST",{});$id("fzhWaOwnerFeedback").textContent=data.message||"Bot dinonaktifkan.";await refresh(true)}catch(e){$id("fzhWaOwnerFeedback").textContent=e.message}});
+  $id("fzhWaAiTestButton")?.addEventListener("click",async()=>{
+   const button=$id("fzhWaAiTestButton"),result=$id("fzhWaAiTestResult");
+   const message=($id("fzhWaAiTestMessage")?.value||"").trim();
+   if(!message){if(result)result.textContent="Tulis pesan tes terlebih dahulu.";return;}
+   button.disabled=true;button.textContent="Menghubungi HFZZ AI…";
+   if(result)result.textContent="Mengirim permintaan dari backend ke FzhAI Worker…";
+   try{
+    const data=await request("/api/bot/ai/test","POST",{message});
+    if(!data.reply)throw new Error("Worker merespons, tetapi balasan tidak ditemukan pada hasil API.");
+    if(result)result.textContent="✅ HFZZ AI BERHASIL DIUJI\nHTTP Worker: "+(data.workerHttpStatus||"—")+"\n\nBalasan AI:\n"+String(data.reply);
+   }catch(error){if(result)result.textContent="❌ TEST GAGAL\n"+(error.message||"Terjadi kesalahan saat menguji HFZZ AI.");}
+   finally{button.disabled=false;button.textContent="✦ Test HFZZ AI";}
+  });
  }
  await refresh();
  fzhWaRefreshTimer=setInterval(()=>{if(hfCurrentPage==="whatsappBackend")refresh(true)},7000);
