@@ -1600,6 +1600,12 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 @media(max-width:600px){.hf-owner-event-banner{margin:8px 9px 0;border-radius:17px}.hf-owner-event-inner{grid-template-columns:42px minmax(0,1fr) 30px;gap:9px;padding:11px}.hf-owner-event-crown{width:40px;height:40px;font-size:20px}.hf-owner-event-copy p{font-size:11px}.hf-owner-event-copy strong{font-size:12px}}
 </style>
 <script>
+  // Diagnostik awal tetap aktif jika modul utama gagal dimuat.
+  window.addEventListener("error", function(event){
+    if(event && event.target && event.target !== window){
+      console.error("Fzh Project resource gagal dimuat:", event.target.src || event.target.href || event.target.tagName);
+    }
+  }, true);
   // Backend WhatsApp Pairing Fzh Project (Railway).
   window.FZH_WA_API_BASE = "https://fzhproject-whatsapp-backend-production.up.railway.app";
 </script>
@@ -2786,7 +2792,14 @@ async function renderBugPage(){
   const sender=document.getElementById("hfBanSender")?.value||"private";
   const type=document.getElementById("hfBanType")?.value||"other";
   const status=document.getElementById("hfBanGroupStatus");
-  if(!/^https?:\\/\\/chat\\.whatsapp\\.com\\/[A-Za-z0-9_-]+(?:\\?.*)?$/i.test(link)){
+  let parsedGroupLink=null;
+  try{parsedGroupLink=new URL(link)}catch(_){parsedGroupLink=null}
+  const validGroupLink=!!parsedGroupLink
+    && parsedGroupLink.protocol==="https:"
+    && parsedGroupLink.hostname.toLowerCase()==="chat.whatsapp.com"
+    && parsedGroupLink.pathname.length>1
+    && !parsedGroupLink.pathname.slice(1).includes("/");
+  if(!validGroupLink){
    if(status)status.textContent="Link grup tidak valid. Masukkan invite link WhatsApp dengan format https://chat.whatsapp.com/...";
    return;
   }
@@ -3064,9 +3077,20 @@ function playWelcomeIntro(uid){
  try{video.load()}catch(_){}
  return new Promise(resolve=>{
   let finished=false;
-  const finish=()=>{if(finished)return;finished=true;video.pause();video.removeEventListener("ended",finish);skip.removeEventListener("click",finish);audioBtn.removeEventListener("click",startWithSound);screen.classList.add("hidden");resolve();};
-  const startWithSound=async()=>{try{video.muted=false;video.defaultMuted=false;video.volume=1;await video.play();audioBtn.classList.add("hidden");}catch(e){console.warn("Intro audio gagal diputar:",e);audioBtn.textContent="🔊 Coba aktifkan suara lagi";audioBtn.classList.remove("hidden");}};
-  video.addEventListener("ended",finish,{once:true});skip.addEventListener("click",finish,{once:true});audioBtn.addEventListener("click",startWithSound);
+  let safetyTimer=null;
+  const finish=()=>{
+   if(finished)return;finished=true;
+   if(safetyTimer)clearTimeout(safetyTimer);
+   try{video.pause()}catch(_){}
+   video.removeEventListener("ended",finish);video.removeEventListener("error",finish);
+   skip?.removeEventListener("click",finish);audioBtn?.removeEventListener("click",startWithSound);
+   screen.classList.add("hidden");resolve();
+  };
+  const startWithSound=async()=>{try{video.muted=false;video.defaultMuted=false;video.volume=1;await video.play();audioBtn?.classList.add("hidden");}catch(e){console.warn("Intro audio gagal diputar:",e);if(audioBtn){audioBtn.textContent="🔊 Coba aktifkan suara lagi";audioBtn.classList.remove("hidden");}}};
+  video.addEventListener("ended",finish,{once:true});video.addEventListener("error",finish,{once:true});
+  skip?.addEventListener("click",finish,{once:true});audioBtn?.addEventListener("click",startWithSound);
+  // Failsafe agar media yang gagal dimuat tidak mengunci layar lebih dari 15 detik.
+  safetyTimer=setTimeout(finish,15000);
   const attempt=video.play();
   if(attempt&&typeof attempt.catch==="function")attempt.catch(async()=>{
    // Browser may block autoplay with sound. Retry muted, then expose a manual fallback.
@@ -3093,7 +3117,15 @@ async function requireLoginPin(userData,uid,setup=false){
   return new Promise(resolve=>{
     let done=false; const finish=ok=>{if(done)return;done=true;submit.onclick=null;cancel.onclick=null;input.onkeydown=null;if(confirm)confirm.onkeydown=null;closePinGate();resolve(ok)};
     cancel.onclick=async()=>{clearTrustedPinSession();try{await signOut(auth)}catch(_){}finish(false)};
-    submit.onclick=async()=>{error.textContent="";const pin=input.value.trim();if(!validPin(pin)){error.textContent="PIN harus tepat 6 angka.";input.focus();return}if(setup){if(!confirm||pin!==confirm.value.trim()){error.textContent="Konfirmasi PIN tidak cocok.";confirm?.focus();return}try{const salt=randomPinSalt(),hash=await hashLoginPin(pin,salt);await updateDoc(doc(db,"users",uid),{pinHash:hash,pinSalt:salt,pinVersion:1,pinUpdatedAt:serverTimestamp()});finish(true)}catch(e){error.textContent="Gagal menyimpan PIN: "+(e.message||e)}return}try{const expected=await hashLoginPin(pin,userData.pinSalt||"");if(expected!==userData.pinHash){pinAttempts++;if(pinAttempts>=5){error.textContent="PIN salah 5 kali. Sesi dikeluarkan.";setTimeout(async()=>{try{await signOut(auth)}catch(_){}finish(false)},350);return}error.textContent=`PIN salah. Sisa percobaan: ${5-pinAttempts}.`;input.value="";input.focus();return}finish(true)}catch(e){error.textContent="Verifikasi PIN gagal: "+(e.message||e)}};
+    submit.onclick=async()=>{error.textContent="";const pin=input.value.trim();if(!validPin(pin)){error.textContent="PIN harus tepat 6 angka.";input.focus();return}if(setup){if(!confirm||pin!==confirm.value.trim()){error.textContent="Konfirmasi PIN tidak cocok.";confirm?.focus();return}try{
+      const salt=randomPinSalt(),hash=await hashLoginPin(pin,salt);
+      // setDoc + merge juga membuat dokumen profil apabila belum ada.
+      await setDoc(doc(db,"users",uid),{
+        uid,email:auth?.currentUser?.email||"",pinHash:hash,pinSalt:salt,
+        pinVersion:1,pinUpdatedAt:serverTimestamp(),updatedAt:serverTimestamp()
+      },{merge:true});
+      finish(true)
+    }catch(e){error.textContent="Gagal menyimpan PIN: "+(e.message||e)}return}try{const expected=await hashLoginPin(pin,userData.pinSalt||"");if(expected!==userData.pinHash){pinAttempts++;if(pinAttempts>=5){error.textContent="PIN salah 5 kali. Sesi dikeluarkan.";setTimeout(async()=>{try{await signOut(auth)}catch(_){}finish(false)},350);return}error.textContent=`PIN salah. Sisa percobaan: ${5-pinAttempts}.`;input.value="";input.focus();return}finish(true)}catch(e){error.textContent="Verifikasi PIN gagal: "+(e.message||e)}};
     const key=e=>{if(e.key==="Enter")submit.click()};input.onkeydown=key;if(confirm)confirm.onkeydown=key;
   });
 }
@@ -3254,8 +3286,13 @@ $("authForm").addEventListener("submit",async e=>{
       pendingPinSetup=true;
     }else{
       errorBox.textContent="Login sedang diproses…";errorBox.style.color="#c9b7ff";
-      // Tandai login yang dimulai langsung dari formulir.
+      // Setiap login manual selalu meminta PIN lagi, termasuk ketika sesi lama
+      // masih tersimpan di WebView.
       loginSubmittedAt=Date.now();
+      pinVerifiedUid=null;
+      clearTrustedPinSession();
+      // Memastikan observer Auth mendapat perubahan state saat akun sama login ulang.
+      if(auth.currentUser) await signOut(auth);
       await signInWithEmailAndPassword(auth,email,password);
       errorBox.textContent="Password benar. Menyiapkan verifikasi PIN…";
     }
@@ -3371,7 +3408,7 @@ if(configured){
       };
 
       // Password Firebase berhasil. PIN WAJIB diverifikasi sebelum dashboard dibuka.
-      if(pinVerifiedUid!==user.uid&&!hasTrustedPinSession(user.uid)){
+      if(pinVerifiedUid!==user.uid&&(isFreshLogin||!hasTrustedPinSession(user.uid))){
         const setup=pendingPinSetup||!(saved.pinHash&&saved.pinSalt);
         const ok=await requireLoginPin(saved,user.uid,setup);
         if(!ok){pinVerifiedUid=null;return;}
@@ -3425,10 +3462,11 @@ if(configured){
 
       setTopProfile();
       startAnnouncements();startOwnerNotifications();startOwnerVotes();startOwnerControlState();
-      if(!isRestoredSession) await playWelcomeIntro(user.uid);
+      // Buka Dashboard setelah PIN lolos tanpa menunggu file video intro selesai dimuat.
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");document.body.classList.add("hf-authenticated");
       showPage("dashboard");
+      if(!isRestoredSession) playWelcomeIntro(user.uid).catch(e=>console.warn("Intro dilewati:",e));
     }catch(e){
       console.error("Auth bootstrap error:",e);
       // Jangan blank putih. Firebase Auth sudah sukses, jadi masuk ke app
@@ -3437,7 +3475,7 @@ if(configured){
       currentUser={uid:user.uid,email:user.email||"",displayName:user.displayName||"Pengguna",photoURL:user.photoURL||"",bio:"",coverURL:"",badges:[],selectedBadge:"",selectedBadges:[],isAdmin,role:isAdmin?"owner":"member",walletBalance:0,createdAtMillis:Date.parse(user.metadata.creationTime||"")||Date.now(),banned:false};
       // Jika profil Firestore gagal dibaca, jangan melewati gerbang PIN.
       try{
-        if(pinVerifiedUid!==user.uid&&!hasTrustedPinSession(user.uid)){
+        if(pinVerifiedUid!==user.uid&&(isFreshLogin||!hasTrustedPinSession(user.uid))){
           const ok=await requireLoginPin({},user.uid,true);
           if(!ok){pinVerifiedUid=null;return;}
           pinVerifiedUid=user.uid;saveTrustedPinSession(user.uid);pendingPinSetup=false;
