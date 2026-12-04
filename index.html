@@ -2427,13 +2427,13 @@ musicRenderResults=function(tracks,query){window.__hfzzMusicLastResults=tracks;c
 async function renderDashboard(){
   cleanup();
   loadBugMenuAccess();
-  pageHeader("Home","Fzh Project");
+  pageHeader("Home","FZHPROJECT");
 
   const u=currentUser||{};
   const wallet=Number(u.walletBalance||0);
   const name=u.displayName||"Pengguna";
   const isOwner=!!(u.isAdmin||u.role==="owner");
-  const heroName=isOwner?"FZH":name; // Brand alias: RAFZ → FZH; do not rewrite the account's stored name.
+  const heroName=(isOwner||String(name).trim().toUpperCase()==="RAFZ")?"FZH":name; // Display alias only; stored account data remains unchanged.
   const badges=badgeHTML(u.selectedBadges||(u.selectedBadge?[u.selectedBadge]:[]),!!u.isAdmin);
   const role=isOwner?"OWNER":(u.role==="reseller"?"RESELLER":u.role==="premium"?"PREMIUM":"MEMBER");
   const walletId=u.walletId||u.uid||u.id||"—";
@@ -4968,6 +4968,59 @@ body.fzh-package-dialog-open{overflow:hidden!important}
 .fzh-owner-package-active{display:flex;align-items:center;gap:8px;color:#d9e5fa;font-size:12px}.fzh-owner-package-row [data-pkg-remove]{align-self:center}
 @media(max-width:390px){#loginView .fzh-package-sheet{padding-left:18px;padding-right:18px}#loginView .fzh-package-card{min-height:116px}}
 </style>
+
+<style id="fzh-interior-reference-v7">
+/* Reference calibration: header, card rhythm and fixed navigation. UI-only overrides. */
+#appView .topbar{height:calc(70px + env(safe-area-inset-top,0px))!important;min-height:calc(70px + env(safe-area-inset-top,0px))!important;padding:env(safe-area-inset-top,0px) 14px 0!important;gap:11px!important;border-radius:0 0 18px 18px!important;background:linear-gradient(105deg,#0874bd 0%,#0789cf 52%,#29bce2 100%)!important;box-shadow:0 8px 24px rgba(8,103,163,.22)!important}
+#appView .hf-menu-toggle{width:38px!important;height:38px!important;flex-basis:38px!important;border-radius:12px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.12)!important;font-size:23px!important}
+#appView .top-title{display:grid!important;grid-template-columns:35px minmax(0,1fr)!important;grid-template-rows:13px 23px!important;column-gap:9px!important;row-gap:0!important;align-content:center!important;align-items:center!important;justify-content:start!important;text-align:left!important;min-width:0!important;flex:1 1 auto!important}
+#appView .top-title:before{content:""!important;grid-column:1!important;grid-row:1/3!important;width:35px!important;height:35px!important;flex:none!important;border:1.5px solid rgba(255,255,255,.88)!important;border-radius:50%!important;background:#063b78 url('assets/fzh-project-emblem.webp') center/cover no-repeat!important;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 3px 11px #03487c55!important}
+#appView .top-title h2{grid-column:2!important;grid-row:1!important;display:block!important;margin:0!important;overflow:visible!important;font:700 10px/1 'Space Grotesk',sans-serif!important;letter-spacing:2.5px!important;color:#eaf8ff!important;text-shadow:none!important}
+#appView .top-title h2:after{content:none!important;display:none!important}
+#appView .top-title span{grid-column:2!important;grid-row:2!important;display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:clip!important;margin:0!important;font:800 clamp(14px,4.2vw,19px)/1 'Orbitron','Space Grotesk',sans-serif!important;letter-spacing:clamp(1.2px,.55vw,2.7px)!important;color:#fff!important;text-shadow:0 1px 4px rgba(0,36,80,.24)!important}
+#appView .top-actions{gap:8px!important}
+#appView .notification-btn,#appView .profile-btn{width:39px!important;height:39px!important;min-width:39px!important;border:1.4px solid rgba(255,255,255,.56)!important;background:rgba(255,255,255,.14)!important}
+#appView .notification-btn:before{content:"♧"!important;font-size:19px!important}
+#appView #pageContent.content{padding-top:calc(83px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(91px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,#e8f7ff 0%,#f4fbff 43%,#e3f5ff 100%)!important}
+#appView #pageContent.content:before{content:"";position:fixed;inset:calc(70px + env(safe-area-inset-top,0px)) 0 calc(70px + env(safe-area-inset-bottom,0px));z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 28%,rgba(74,184,226,.11),transparent 34%),radial-gradient(ellipse at 95% 72%,rgba(28,145,205,.09),transparent 38%)}
+.fzh-reference-home{gap:13px!important;max-width:760px!important}
+.fzh-home-banner{height:clamp(150px,42vw,180px)!important;min-height:150px!important;border-radius:20px!important;background-position:center 75%!important;box-shadow:0 9px 24px rgba(4,55,106,.2),inset 0 1px 0 rgba(255,255,255,.25)!important}
+.fzh-home-banner:before{background:linear-gradient(90deg,rgba(3,19,53,.78),rgba(4,48,105,.32) 55%,rgba(1,25,65,.12)),radial-gradient(circle at 78% 45%,#38c5ff55,transparent 38%)!important}
+.fzh-banner-copy{max-width:63%!important}
+.fzh-banner-copy strong{font-size:clamp(20px,5.6vw,30px)!important;letter-spacing:1.2px!important}
+.fzh-banner-emblem{width:clamp(88px,25vw,126px)!important;height:clamp(88px,25vw,126px)!important;border-color:#d9b857!important}
+.fzh-banner-caption{margin:7px 0 0!important;font-size:11px!important;letter-spacing:2px!important}
+.fzhgram-card{padding:13px 14px 11px!important;border-radius:19px!important}
+.fzhgram-stories{gap:12px!important;min-height:75px!important}
+.fzhgram-stories .status-item,.fzhgram-stories .fzh-story-item{width:54px!important;min-width:54px!important;flex-basis:54px!important}
+.fzhgram-stories .status-ring,.fzhgram-stories .fzh-story-ring{width:48px!important;height:48px!important}
+.fzh-owner-dashboard{padding:15px 15px 12px!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(8,112,188,.94),rgba(31,173,222,.89))!important}
+.fzh-owner-dashboard:before{opacity:.27!important;background-position:center 74%!important;mix-blend-mode:soft-light!important}
+.fzh-owner-dashboard-title{margin:13px 0 10px!important;background:rgba(255,255,255,.12)!important}
+.fzh-owner-stats{gap:7px!important}
+.fzh-stat-ring{width:54px!important;height:54px!important}
+.fzh-quick-section,.fzh-latest-section{gap:10px!important}
+.fzh-section-heading{padding:0 2px!important;gap:10px!important}
+.fzh-section-heading>div b,.fzh-simple-heading b{font-size:15px!important;letter-spacing:.4px!important}
+.fzh-action-carousel{gap:13px!important;padding-bottom:13px!important;scroll-snap-type:x mandatory!important}
+.fzh-action-card{flex-basis:clamp(245px,78vw,330px)!important;min-height:154px!important;border-radius:22px!important}
+.fzh-updates-empty{min-height:101px!important;border-radius:19px!important}
+.fzh-prayer-card{border-radius:21px!important}
+.fzh-hadith-card{border-radius:20px!important}
+.fzh-bottom-nav{left:13px!important;right:13px!important;bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;height:61px!important;padding:5px 8px!important;background:rgba(255,255,255,.94)!important;border-color:#d9f0fb!important;box-shadow:0 8px 26px rgba(30,119,169,.2),inset 0 1px 0 #fff!important}
+.fzh-bottom-nav button{height:51px!important}
+.fzh-bottom-nav .fzh-bottom-icon{width:36px!important;height:36px!important;font-size:22px!important}
+@media(max-width:420px){
+ #appView .topbar{gap:7px!important;padding-left:9px!important;padding-right:9px!important}
+ #appView .top-title{grid-template-columns:31px minmax(0,1fr)!important;grid-template-rows:12px 21px!important;column-gap:7px!important}
+ #appView .top-title:before{width:31px!important;height:31px!important}
+ #appView .top-title span{font-size:clamp(13px,4vw,17px)!important;letter-spacing:1.25px!important}
+ #appView .notification-btn,#appView .profile-btn{width:35px!important;height:35px!important;min-width:35px!important}
+ .fzh-action-card{flex-basis:78vw!important;min-height:150px!important}
+}
+@media(max-height:720px){#appView #pageContent.content{padding-top:calc(78px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}}
+</style>
+
 </body>
 
 <style id="hf-v102-tiktok-video-home">
