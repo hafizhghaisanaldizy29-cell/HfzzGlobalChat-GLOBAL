@@ -2660,7 +2660,7 @@ async function renderBugPage(){
  const storageKey="fzhBugFunctionNotes_v2";
  const cloudRef=doc(db,"settings","bugFunctions");
  let selectedBug=null,bugCodeData={};
- const makeSafeDefault=(id)=>`function ${id}() {\n  // Catatan/demo lokal yang aman.\n  // Kode ini tidak dijalankan oleh halaman dan tidak mengirim pesan,\n  // mengganggu WhatsApp, atau memengaruhi perangkat/orang lain.\n  return "SELECT";\n}`;
+ const makeSafeDefault=(id)=>`async function ${id}(target, wa) {\n  await wa.sendText(target, { text: "Pesan dari function ${id}" });\n}`;
  const readLocal=()=>{try{const x=JSON.parse(localStorage.getItem(storageKey)||"{}");return x&&typeof x==="object"?x:{}}catch(_){return {}}};
  const writeLocal=(data)=>{try{localStorage.setItem(storageKey,JSON.stringify(data));return true}catch(e){console.warn("Bug editor local save:",e);return false}};
  bugCodeData=readLocal();
@@ -2745,7 +2745,7 @@ async function renderBugPage(){
    <div class="hf-wa-actions"><button type="button" class="hf-wa-btn" id="hfBanGroupSend" style="border-color:#e8b66e88;background:linear-gradient(110deg,#a66b2e66,#8a572d44)">SIAPKAN LAPORAN</button></div>
    <p class="hf-wa-note" id="hfBanGroupStatus" aria-live="polite">Laporan tidak dikirim otomatis. WhatsApp tidak menyediakan API resmi untuk memban grup berdasarkan invite link. Gunakan fitur Laporkan di aplikasi WhatsApp dan kirim hanya laporan yang benar-benar valid.</p>
   </section>
-  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan di browser dan Firebase. SEND NOW memanggil aksi function yang dikenali melalui adapter aman: return teks, wa.sendText(...), atau socket.sendMessage(..., { text: ... }). Kode bebas dan relayMessage/payload malformed tidak dieksekusi.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
+  ${owner?`<section class="hf-bug-editor"><h3>OWNER · FUNCTION EDITOR</h3><p>Isi editor disimpan di browser dan Firebase. Function JavaScript dipanggil saat SEND NOW. Gunakan API wa yang tersedia untuk mengirim teks, gambar, video, dokumen, lokasi, atau polling. Akses socket mentah tidak diberikan.</p><div id="hfBugEditorHint" style="font-size:11px;color:#b9d0f5;margin:8px 0">Pilih bug terlebih dahulu.</div><textarea id="hfBugFunctionEditor" spellcheck="false" placeholder="Pilih bug untuk memuat kode..."></textarea><button class="hf-bug-save" id="hfBugSaveCode" type="button" disabled>SIMPAN FUNCTION</button><div id="hfBugSaveStatus" style="font-size:11px;color:#9eacc2;margin-top:9px" aria-live="polite">Penyimpanan otomatis lokal aktif.</div></section>`:""}
  </section>`;
  // Setelah backend aktif, isi URL backend di window.FZH_WA_API_BASE pada bagian konfigurasi di bawah ini.
  const waApiBase=(window.FZH_WA_API_BASE||localStorage.getItem("fzhWaApiBase")||"https://fzhproject-whatsapp-backend-production.up.railway.app").replace(/\/$/,"");
@@ -2774,50 +2774,39 @@ async function renderBugPage(){
  pageContent.querySelectorAll("[data-bug-choice]").forEach(btn=>btn.addEventListener("click",()=>{
   selectedBug=selectedBug===btn.dataset.bugChoice?null:btn.dataset.bugChoice;updateSelection();
  }));
- // Interpreter terbatas: hanya menerima hasil teks atau satu aksi kirim teks Baileys.
- // Tidak mengeksekusi JavaScript bebas dari editor.
- const extractSafeFunctionMessage=(source,expectedName)=>{
+ // Function Runtime: menjalankan function pilihan di halaman Owner.
+ // wa hanya menyediakan operasi pesan yang diizinkan; socket Baileys tidak diekspos.
+ const runSelectedFunction=async(source,target)=>{
   const code=String(source||"");
-  if(code.length>20000)throw new Error("Kode function terlalu panjang (maksimal 20.000 karakter).");
-  // BUG TYPE yang dipilih menentukan slot function. Nama deklarasi di editor
-  // boleh berbeda (mis. XnXxUi), asalkan tepat satu function menerima target.
-  const headers=[...code.matchAll(/\b(?:async\s+)?function\s+[A-Za-z_$][\w$]*\s*\(\s*target\s*\)/g)];
-  if(headers.length!==1)throw new Error("Editor harus berisi tepat satu deklarasi function dengan parameter target, contoh: async function XnXxUi(target).");
-  if(/\b(?:relayMessage|viewOnceMessage|interactiveMessage|nativeFlowMessage)\b/.test(code))throw new Error("relayMessage dan payload interaktif mentah tidak didukung. Gunakan aksi teks aman.");
-  const returnMatch=code.match(/\breturn\s+("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*;?/);
-  let value=null;
-  if(returnMatch){
-   if(returnMatch[1][0]==='"'){try{value=JSON.parse(returnMatch[1]);}catch(_){throw new Error("Teks pada return tidak valid.");}}
-   else{const inner=returnMatch[1].slice(1,-1);value=inner.replace(/\\(['\\])/g,"$1").replace(/\\n/g,"\n").replace(/\\r/g,"\r").replace(/\\t/g,"\t");}
-  }else{
-   // Bentuk aksi yang diizinkan: await wa.sendText(target, "...")
-   // atau await socket.sendMessage(target, { text: "..." }).
-   const waCall=code.match(/\b(?:await\s+)?wa\.sendText\s*\(\s*target\s*,\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*\)\s*;?/);
-   const baileysCall=code.match(/\b(?:await\s+)?(?:socket|sock|XnXx)\.sendMessage\s*\(\s*target\s*,\s*\{\s*text\s*:\s*("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')\s*\}\s*\)\s*;?/);
-   const call=waCall||baileysCall;
-   if(!call)throw new Error('Function belum memiliki aksi yang didukung. Gunakan return "Pesan"; atau await wa.sendText(target, "Pesan");');
-   const literal=call[1];
-   if(literal[0]==='"'){try{value=JSON.parse(literal);}catch(_){throw new Error("Teks pesan tidak valid.");}}
-   else{const inner=literal.slice(1,-1);value=inner.replace(/\\(['\\])/g,"$1").replace(/\\n/g,"\n").replace(/\\r/g,"\r").replace(/\\t/g,"\t");}
-  }
-  if(typeof value!=="string"||!value.trim())throw new Error("Function harus menghasilkan teks yang tidak kosong.");
-  if(value.length>4000)throw new Error("Pesan function maksimal 4.000 karakter.");
-  return value;
+  if(code.length>20000)throw new Error("Kode function maksimal 20.000 karakter.");
+  const declarations=[...code.matchAll(/\b(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(\s*target(?:\s*,\s*wa)?\s*\)/g)];
+  if(declarations.length!==1)throw new Error("Buat tepat satu function: async function NamaFunction(target, wa) { ... }");
+  const functionName=declarations[0][1];
+  const send=(kind,payload)=>waRequest("/api/whatsapp/send-type","POST",{targetNumber:target,bugType:selectedBug,payload:{kind,...payload}});
+  const wa={
+   sendText:(to,p)=>send("text",{text:typeof p==="string"?p:p?.text}),
+   sendImage:(to,p)=>send("image",{url:p?.url,caption:p?.caption||""}),
+   sendVideo:(to,p)=>send("video",{url:p?.url,caption:p?.caption||""}),
+   sendDocument:(to,p)=>send("document",{url:p?.url,mimetype:p?.mimetype,fileName:p?.fileName}),
+   sendLocation:(to,p)=>send("location",{latitude:p?.latitude,longitude:p?.longitude,name:p?.name||"",address:p?.address||""}),
+   sendPoll:(to,p)=>send("poll",{name:p?.name,values:p?.values,selectableCount:p?.selectableCount??1})
+  };
+  const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+  const execute=new AsyncFunction("target","wa",'"use strict";\n'+code+'\n; return '+functionName+'(target, wa);');
+  return await execute(target,wa);
  };
  document.getElementById("hfWaSendNow")?.addEventListener("click",async()=>{
   const target=(document.getElementById("hfWaTarget")?.value||"").replace(/\D/g,"");
   const status=document.getElementById("hfWaSendStatus"),button=document.getElementById("hfWaSendNow");
   if(!selectedBug){if(status)status.textContent="Pilih BUG TYPE terlebih dahulu.";return}
   if(target.length<10||target.length>15){if(status)status.textContent="TARGET NUMBER tidak valid. Gunakan kode negara, contoh 6281234567890.";return}
-  let messageText;
-  try{messageText=extractSafeFunctionMessage(bugCodeData[selectedBug]??"",selectedBug);}
-  catch(e){if(status)status.textContent="Function belum bisa dipakai: "+e.message;return}
-  button.disabled=true;if(status)status.textContent="Memanggil function terpilih melalui adapter Baileys aman…";
+  if(!owner){if(status)status.textContent="Hanya Owner yang dapat menjalankan Function Editor.";return}
+  button.disabled=true;if(status)status.textContent="Menjalankan function terpilih…";
   try{
-   const data=await waRequest("/api/whatsapp/send-type","POST",{targetNumber:target,bugType:selectedBug,messageText});
-   if(status)status.textContent=data.message||"Notifikasi tipe berhasil dikirim.";
-   toast("Pengiriman WhatsApp berhasil.");
-  }catch(e){if(status)status.textContent="Pengiriman gagal: "+e.message;toast("Pengiriman gagal: "+e.message)}
+   const result=await runSelectedFunction(bugCodeData[selectedBug]??document.getElementById("hfBugFunctionEditor")?.value??"",target);
+   if(status)status.textContent=result?.message||"Function selesai dijalankan. Periksa status pengiriman di atas.";
+   toast("Function selesai dijalankan.");
+  }catch(e){if(status)status.textContent="Function gagal: "+(e?.message||String(e));toast("Function gagal: "+(e?.message||String(e)))}
   finally{button.disabled=false}
  });
  document.getElementById("hfBanGroupSend")?.addEventListener("click",()=>{
