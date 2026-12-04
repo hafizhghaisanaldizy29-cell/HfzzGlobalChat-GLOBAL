@@ -1496,6 +1496,17 @@ body.hf-authenticated #loginView.hidden { display:none !important; }
 .fzh-wa-meta small{display:block;color:#8293aa;font-size:9px;margin-bottom:5px}
 .fzh-wa-meta b{display:block;color:#e9f2ff;font-size:12px;overflow-wrap:anywhere}
 .fzh-wa-feedback{min-height:18px;margin:12px 0 0;color:#9db4a6;font-size:11px;line-height:1.5}
+.fzh-wa-compose{display:grid;gap:10px;margin-top:12px}
+.fzh-wa-compose textarea{width:100%;min-height:112px;resize:vertical;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid #365344;background:#081510;color:#f2fff6;outline:none;font:inherit;font-size:13px;line-height:1.55}
+.fzh-wa-compose textarea:focus{border-color:#53d889;box-shadow:0 0 0 3px #25d36618}
+.fzh-wa-compose-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#829a8d;font-size:10px}
+.fzh-wa-history{display:grid;gap:8px;margin-top:12px}
+.fzh-wa-history-item{padding:11px 12px;border:1px solid #293d35;border-radius:12px;background:#0b1715;min-width:0}
+.fzh-wa-history-top{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:10px;color:#91a89a}
+.fzh-wa-history-top b{color:#9af0b5}
+.fzh-wa-history-body{margin-top:6px;color:#d8e7dc;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.fzh-wa-send-note{color:#82998c;font-size:10px;line-height:1.6;margin:9px 0 0}
+
 @media(max-width:520px){.fzh-wa-hero{padding:17px}.fzh-wa-panel{padding:15px}.fzh-wa-meta{grid-template-columns:1fr}.fzh-wa-hero h2{font-size:18px}}
 </style>
 
@@ -2863,6 +2874,18 @@ async function renderWhatsAppBackend(){
    <div class="fzh-wa-help" style="margin-top:14px"><b>Cara menautkan:</b><br>1. Buka WhatsApp di ponsel.<br>2. Masuk ke <b>Perangkat tertaut</b>.<br>3. Pilih <b>Tautkan perangkat</b> lalu <b>Tautkan dengan nomor telepon</b>.<br>4. Masukkan kode pairing yang muncul di halaman ini.</div>
    <p class="fzh-wa-feedback" id="fzhWaFeedback" aria-live="polite">Siap menghubungkan akun WhatsApp.</p>
   </section>
+  <section class="fzh-wa-panel" aria-label="Kirim pesan WhatsApp">
+   <h3>Kirim Pesan WhatsApp</h3>
+   <p>Kirim pesan teks biasa dari nomor WhatsApp yang sudah terhubung. Pesan hanya dikirim setelah kamu menekan tombol kirim.</p>
+   <label class="fzh-wa-label" for="fzhWaSendTarget">NOMOR PENERIMA</label>
+   <input class="fzh-wa-input" id="fzhWaSendTarget" type="tel" inputmode="numeric" maxlength="18" autocomplete="off" placeholder="Contoh: 6281234567890">
+   <label class="fzh-wa-label" for="fzhWaSendMessage">ISI PESAN</label>
+   <div class="fzh-wa-compose"><textarea id="fzhWaSendMessage" maxlength="1000" placeholder="Tulis pesan WhatsApp di sini…"></textarea><div class="fzh-wa-compose-meta"><span>Pesan teks · maksimal 1.000 karakter</span><span id="fzhWaCharCount">0/1000</span></div></div>
+   <div class="fzh-wa-actions"><button class="fzh-wa-action" id="fzhWaSendButton" type="button" disabled>Kirim Pesan</button></div>
+   <p class="fzh-wa-feedback" id="fzhWaSendFeedback" aria-live="polite">Hubungkan WhatsApp terlebih dahulu untuk mengirim pesan.</p>
+   <p class="fzh-wa-send-note">Gunakan fitur ini hanya untuk menghubungi orang yang setuju menerima pesan. Hindari spam atau pesan berulang.</p>
+   <div style="margin-top:17px"><div class="fzh-wa-label">RIWAYAT PENGIRIMAN DI PERANGKAT INI</div><div class="fzh-wa-history" id="fzhWaSendHistory"><div class="fzh-wa-help">Belum ada riwayat pengiriman.</div></div></div>
+  </section>
   ${currentUser?.isAdmin?`<section class="fzh-wa-panel">
    <h3>Owner · Bot Management</h3><p>Kontrol metadata dan status aktivasi bot bersama. Aktivasi bot tidak memasang source bot baru.</p>
    <label class="fzh-wa-label" for="fzhWaBotNameInput">NAMA BOT</label><input class="fzh-wa-input" id="fzhWaBotNameInput" maxlength="80" placeholder="Nama bot">
@@ -2872,6 +2895,13 @@ async function renderWhatsAppBackend(){
   </section>`:""}
  </div>`;
  const $id=id=>document.getElementById(id);
+ let waIsConnected=false;
+ const waHistoryKey="fzh_wa_send_history_"+(currentUser?.uid||"guest");
+ const loadWaHistory=()=>{try{const rows=JSON.parse(localStorage.getItem(waHistoryKey)||"[]");return Array.isArray(rows)?rows.slice(0,10):[]}catch(_){return[]}};
+ const renderWaHistory=()=>{const box=$id("fzhWaSendHistory");if(!box)return;const rows=loadWaHistory();box.replaceChildren();if(!rows.length){const empty=document.createElement("div");empty.className="fzh-wa-help";empty.textContent="Belum ada riwayat pengiriman.";box.appendChild(empty);return}for(const row of rows){const item=document.createElement("div");item.className="fzh-wa-history-item";const top=document.createElement("div");top.className="fzh-wa-history-top";const status=document.createElement("b");status.textContent=row.ok?"TERKIRIM":"GAGAL";status.style.color=row.ok?"#9af0b5":"#ffaaaa";const when=document.createElement("span");when.textContent=row.at||"";top.append(status,when);const target=document.createElement("div");target.className="fzh-wa-history-body";target.textContent="Ke: "+(row.target||"—")+" · "+(row.text||"");item.append(top,target);box.appendChild(item)}};
+ const saveWaHistory=row=>{const rows=[row,...loadWaHistory()].slice(0,10);try{localStorage.setItem(waHistoryKey,JSON.stringify(rows))}catch(_){}renderWaHistory()};
+ const setSendFeedback=(msg,isError=false)=>{const el=$id("fzhWaSendFeedback");if(el){el.textContent=msg;el.style.color=isError?"#ffaaaa":"#9db4a6"}};
+ const setSendEnabled=()=>{const btn=$id("fzhWaSendButton");if(btn)btn.disabled=!waIsConnected};
  const setFeedback=(msg,isError=false)=>{const el=$id("fzhWaFeedback");if(el){el.textContent=msg;el.style.color=isError?"#ffaaaa":"#9db4a6"}};
  const request=async(path,method="GET",body)=>{
   if(!auth?.currentUser)throw new Error("Sesi login Firebase tidak ditemukan. Silakan login ulang.");
@@ -2883,6 +2913,8 @@ async function renderWhatsAppBackend(){
  };
  const paint=(session={},bot={})=>{
   const state=session.state||"disconnected";
+  waIsConnected=state==="connected";
+  setSendEnabled();
   const labels={connected:"CONNECTED · WhatsApp berhasil tertaut",connecting:"CONNECTING · Sedang menghubungkan",pairing:"PAIRING · Menunggu kode dimasukkan",disconnected:"DISCONNECTED · Belum terhubung"};
   const stateText=$id("fzhWaStateText"),dot=$id("fzhWaStateDot");
   if(stateText)stateText.textContent=labels[state]||"STATUS TIDAK DIKETAHUI";
@@ -2897,7 +2929,7 @@ async function renderWhatsAppBackend(){
  };
  const refresh=async(silent=false)=>{
   try{const data=await request("/api/bot/status");paint(data.session||{},data.bot||{});if(currentUser?.isAdmin)await refreshOwner(silent)}
-  catch(e){const stateText=$id("fzhWaStateText");if(stateText)stateText.textContent="BACKEND / AUTENTIKASI BELUM TERSEDIA";setFeedback(e.message,true)}
+  catch(e){waIsConnected=false;setSendEnabled();const stateText=$id("fzhWaStateText");if(stateText)stateText.textContent="BACKEND / AUTENTIKASI BELUM TERSEDIA";setFeedback(e.message,true)}
  };
  const refreshOwner=async(silent=false)=>{
   try{const data=await request("/api/bot/owner/status");const bot=data.bot||{};if($id("fzhWaBotNameInput"))$id("fzhWaBotNameInput").value=bot.name||"";if($id("fzhWaOwnerFeedback"))$id("fzhWaOwnerFeedback").textContent=`Status: ${bot.enabled?"AKTIF":"NONAKTIF"} · Instalasi: ${bot.installed?"TERPASANG":"BELUM TERPASANG"} · Versi: ${bot.version||"—"}`;const box=$id("fzhWaOwnerSessions");if(box){const sessions=data.activeSessions||[];box.innerHTML="<b>Sesi aktif ("+sessions.length+")</b><br>"+(sessions.length?sessions.map(x=>`${String(x.phone||"Nomor tidak diketahui")} · ${String(x.state||"unknown")}`).join("<br>"):"Belum ada sesi WhatsApp aktif.")}}
@@ -2919,6 +2951,21 @@ async function renderWhatsAppBackend(){
   catch(e){setFeedback(e.message,true)}finally{btn.disabled=false}
  };
  $id("fzhWaCopy").onclick=async()=>{try{await navigator.clipboard.writeText($id("fzhWaCode").textContent);setFeedback("Kode pairing berhasil disalin.")}catch(_){setFeedback("Tidak dapat menyalin otomatis. Salin kode secara manual.",true)}};
+ const messageInput=$id("fzhWaSendMessage"),charCount=$id("fzhWaCharCount"),sendButton=$id("fzhWaSendButton");
+ messageInput?.addEventListener("input",()=>{if(charCount)charCount.textContent=(messageInput.value.length)+"/1000"});
+ renderWaHistory();setSendEnabled();
+ sendButton?.addEventListener("click",async()=>{
+  const target=($id("fzhWaSendTarget").value||"").replace(/\D/g,"");
+  const message=(messageInput.value||"").trim();
+  if(!waIsConnected){setSendFeedback("WhatsApp belum CONNECTED. Hubungkan terlebih dahulu.",true);return}
+  if(target.length<10||target.length>15){setSendFeedback("Nomor penerima tidak valid. Gunakan kode negara, contoh 6281234567890.",true);return}
+  if(!message){setSendFeedback("Tulis pesan terlebih dahulu.",true);return}
+  if(message.length>1000){setSendFeedback("Pesan melebihi batas 1.000 karakter.",true);return}
+  sendButton.disabled=true;sendButton.textContent="Mengirim…";setSendFeedback("Mengirim pesan melalui WhatsApp…");
+  try{const data=await request("/api/whatsapp/send-message","POST",{targetNumber:target,message});setSendFeedback(data.message||"Pesan berhasil dikirim.");saveWaHistory({ok:true,target,text:message.slice(0,120),at:new Date().toLocaleString("id-ID")});messageInput.value="";if(charCount)charCount.textContent="0/1000"}
+  catch(e){setSendFeedback(e.message,true);saveWaHistory({ok:false,target,text:message.slice(0,120),at:new Date().toLocaleString("id-ID")})}
+  finally{sendButton.textContent="Kirim Pesan";setSendEnabled()}
+ });
  if(currentUser?.isAdmin){
   $id("fzhWaRename")?.addEventListener("click",async()=>{const name=$id("fzhWaBotNameInput").value.trim();if(!name||name.length>80){$id("fzhWaOwnerFeedback").textContent="Nama bot wajib 1–80 karakter.";return}try{const data=await request("/api/bot/rename","POST",{name});$id("fzhWaOwnerFeedback").textContent=data.message||"Nama bot diperbarui.";await refresh(true)}catch(e){$id("fzhWaOwnerFeedback").textContent=e.message}});
   $id("fzhWaActivate")?.addEventListener("click",async()=>{try{const data=await request("/api/bot/activate","POST",{});$id("fzhWaOwnerFeedback").textContent=data.message||"Bot diaktifkan.";await refresh(true)}catch(e){$id("fzhWaOwnerFeedback").textContent=e.message}});
