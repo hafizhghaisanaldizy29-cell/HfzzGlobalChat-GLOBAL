@@ -6410,5 +6410,204 @@ html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){overflow:hidden!
 }
 #appView .top-title h2:after{content:"FZHPROJECT"!important}
 </style>
+
+<style id="fzh-professional-polish-v12">
+/* FZHPROJECT — unified professional visual system */
+:root{
+  --fzh-bg:#070d18;
+  --fzh-bg-soft:#0b1423;
+  --fzh-surface:rgba(17,29,48,.82);
+  --fzh-surface-strong:rgba(20,35,57,.96);
+  --fzh-surface-hover:rgba(30,49,76,.92);
+  --fzh-stroke:rgba(154,184,224,.17);
+  --fzh-stroke-strong:rgba(130,174,232,.30);
+  --fzh-text:#f3f7ff;
+  --fzh-muted:#9aabc4;
+  --fzh-accent:#68a9ff;
+  --fzh-accent-2:#8b83ff;
+  --fzh-good:#45d6a0;
+  --fzh-warn:#f2bd69;
+  --fzh-danger:#ff7185;
+  --fzh-shadow:0 18px 55px rgba(0,0,0,.30);
+  --fzh-radius-lg:22px;
+  --fzh-radius-md:16px;
+  --fzh-motion:180ms cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(58,112,190,.15),transparent 34%),
+    radial-gradient(ellipse at 90% 18%,rgba(104,91,205,.10),transparent 32%),
+    var(--fzh-bg);
+  color:var(--fzh-text);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+#appView,.app,.main,.page-content,#pageContent{min-width:0}
+#appView .main{background:transparent}
+#appView .topbar{
+  background:rgba(7,14,26,.82)!important;
+  border-bottom:1px solid var(--fzh-stroke)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+#appView .sidebar{
+  background:linear-gradient(180deg,rgba(13,25,43,.98),rgba(8,16,29,.98))!important;
+  border-right:1px solid var(--fzh-stroke)!important;
+}
+#appView .sidebar .nav-item,
+#appView .sidebar button,
+#appView .bottom-nav button{
+  transition:background var(--fzh-motion),border-color var(--fzh-motion),transform var(--fzh-motion),color var(--fzh-motion);
+}
+#appView .sidebar .nav-item:hover,
+#appView .sidebar button:hover{background:rgba(104,169,255,.10)}
+#appView button:focus-visible,
+#appView a:focus-visible,
+#loginView button:focus-visible,
+#loginView input:focus-visible{
+  outline:2px solid #8ec2ff!important;
+  outline-offset:3px!important;
+}
+#appView .card,#appView .panel,#appView .box,#appView .widget,
+#appView .section-card,#appView .content-card,#appView .dashboard-card,
+#appView .stat-card,#appView .profile-card,#appView .post-card,
+#appView .chat-card,#appView .settings-card,#appView .feature-card{
+  border-color:var(--fzh-stroke)!important;
+  border-radius:var(--fzh-radius-lg)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.18)!important;
+}
+#appView .card:hover,#appView .section-card:hover,#appView .feature-card:hover{
+  border-color:var(--fzh-stroke-strong)!important;
+}
+#appView input,#appView textarea,#appView select,
+#loginView input,#loginView textarea,#loginView select{
+  color:var(--fzh-text);
+  border-color:var(--fzh-stroke-strong);
+}
+#appView input:focus,#appView textarea:focus,#appView select:focus,
+#loginView input:focus{
+  border-color:rgba(104,169,255,.78)!important;
+  box-shadow:0 0 0 3px rgba(104,169,255,.13)!important;
+}
+#appView .primary-btn,#appView button.primary,
+#loginView .primary-btn,#loginView button[type="submit"]{
+  transition:transform var(--fzh-motion),filter var(--fzh-motion),box-shadow var(--fzh-motion);
+}
+#appView .primary-btn:active,#appView button.primary:active,
+#loginView .primary-btn:active{transform:scale(.975)}
+/* Scroll containers: restrained, visible on desktop and touch-friendly on mobile */
+*{scrollbar-width:thin;scrollbar-color:rgba(116,157,211,.48) rgba(7,14,26,.22)}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:rgba(7,14,26,.22);border-radius:99px}
+*::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,rgba(115,171,239,.58),rgba(116,126,221,.48));
+  border:2px solid rgba(7,14,26,.35);
+  border-radius:99px;
+}
+*::-webkit-scrollbar-thumb:hover{background:rgba(145,190,248,.82)}
+/* Profile photos and avatars: consistent crop, ring, and graceful image failure */
+.avatar,.profile-avatar,.profile-photo,.user-avatar,.story-avatar,
+.profile-avatar-button img,.user-mini .avatar,.topbar .avatar,
+[data-profile-avatar],img[data-avatar],.hf-profile-avatar,
+.hf-inbox-story-ring img,.story-viewer-card img{
+  object-fit:cover;
+  object-position:center;
+  image-rendering:auto;
+}
+.avatar,.profile-avatar,.profile-photo,.user-avatar,.hf-profile-avatar,
+.profile-avatar-button{
+  overflow:hidden;
+  isolation:isolate;
+}
+.avatar img,.profile-avatar img,.profile-photo img,.user-avatar img,
+.hf-profile-avatar img,.profile-avatar-button img{
+  display:block;width:100%;height:100%;min-width:100%;min-height:100%;
+  object-fit:cover;object-position:center;border-radius:inherit;
+}
+img.fzh-image-failed{display:none!important}
+.fzh-avatar-image-failed{
+  background:linear-gradient(145deg,#1a3558,#26305c 58%,#40346d)!important;
+  color:#eaf3ff!important;
+  display:grid;place-items:center;
+}
+img{max-width:100%}
+#pageContent{overflow-wrap:anywhere}
+#pageContent :where(h1,h2,h3,h4){text-wrap:balance}
+#pageContent :where(p,.muted,.shop-note){line-height:1.65}
+#pageContent :where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  #appView .card,#appView .panel,#appView .box,#appView .widget,
+  #appView .section-card,#appView .content-card,#appView .dashboard-card,
+  #appView .stat-card,#appView .profile-card,#appView .post-card,
+  #appView .chat-card,#appView .settings-card,#appView .feature-card{
+    border-radius:18px!important;
+  }
+  #pageContent{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  *::-webkit-scrollbar{width:4px;height:4px}
+  .avatar,.profile-avatar,.profile-photo,.user-avatar,.hf-profile-avatar{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
+
+<script id="fzh-runtime-ux-guard-v12">
+(()=>{
+  'use strict';
+  if(window.__fzhRuntimeUxGuardV12)return;
+  window.__fzhRuntimeUxGuardV12=true;
+
+  // Avoid broken profile/media thumbnails leaving a browser broken-image glyph.
+  document.addEventListener('error',event=>{
+    const img=event.target;
+    if(!(img instanceof HTMLImageElement))return;
+    img.classList.add('fzh-image-failed');
+    const host=img.closest(
+      '.avatar,.profile-avatar,.profile-photo,.user-avatar,.hf-profile-avatar,'+
+      '.profile-avatar-button,[data-profile-avatar],.hf-inbox-story-ring'
+    );
+    if(host){
+      host.classList.add('fzh-avatar-image-failed');
+      if(!host.getAttribute('aria-label')&&!host.textContent.trim()){
+        host.setAttribute('aria-label','Foto profil tidak tersedia');
+      }
+    }
+  },true);
+
+  document.addEventListener('load',event=>{
+    const img=event.target;
+    if(img instanceof HTMLImageElement)img.classList.remove('fzh-image-failed');
+  },true);
+
+  // Defer off-screen content images without changing existing avatar/media behavior.
+  const prepareImages=root=>{
+    (root||document).querySelectorAll('img:not([loading])').forEach(img=>{
+      if(img.closest('.avatar,.profile-avatar,.profile-photo,.user-avatar,'+
+        '.hf-profile-avatar,.profile-avatar-button,.story-viewer-card'))return;
+      if(img.getBoundingClientRect().top>window.innerHeight*1.25){
+        img.loading='lazy';
+      }
+      img.decoding='async';
+    });
+  };
+  prepareImages();
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      for(const node of record.addedNodes){
+        if(node.nodeType===1){
+          if(node.matches?.('img'))prepareImages(node.parentElement||document);
+          else if(node.querySelector?.('img'))prepareImages(node);
+        }
+      }
+    }
+  });
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 </html>
