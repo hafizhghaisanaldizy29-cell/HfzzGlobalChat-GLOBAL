@@ -3753,7 +3753,7 @@ if(!window.__fzhPageNavigationV14){
   const target=e.target instanceof Element?e.target:null;
   const nav=target?.closest("[data-page]");
   if(!nav||nav.disabled||!nav.dataset.page)return;
-  if(nav.closest("[aria-hidden="true"]"))return;
+  if(nav.closest('[aria-hidden="true"]'))return;
   e.preventDefault();
   toggleNotificationPanel(false);
   showPage(nav.dataset.page);
