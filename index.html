@@ -6655,77 +6655,96 @@ img{max-width:100%}
 </style>
 
 
-<style id="fzh-scroll-interaction-v15">
-/* Scroll feedback: the interface itself responds to scroll position; reveal animations remain enabled. */
-#appView{--fzh-scroll-progress:0%;--fzh-scroll-shift:0px;--fzh-scroll-header-scale:1;--fzh-scroll-header-opacity:1}
+
+<style id="fzh-reference-scroll-v17">
+/* Reference behavior: the center content travels; header and bottom navigation stay anchored. */
 #appView::after{
-  content:"";position:fixed;z-index:99990;top:var(--fzh-scrollbar-top,0px);left:0;width:var(--fzh-scroll-progress);height:3px;
-  pointer-events:none;background:linear-gradient(90deg,#36c5f4,#5a9cff 55%,#9a82ff);
-  box-shadow:0 0 10px rgba(64,166,255,.55);border-radius:0 99px 99px 0;
-  transition:width .08s linear,opacity .2s ease;opacity:var(--fzh-scroll-header-opacity)
+  content:none!important;
+  display:none!important;
 }
 #appView .topbar{
-  transform:translateZ(0) scaleY(var(--fzh-scroll-header-scale));transform-origin:top center;
-  transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background .22s ease,backdrop-filter .22s ease!important;
-  will-change:transform;
+  position:fixed!important;
+  top:0!important;
+  z-index:1000!important;
+  transform:none!important;
+  transform-origin:center!important;
+  filter:none!important;
+  transition:box-shadow .22s ease,background-color .22s ease!important;
 }
 #appView.fzh-is-scrolled .topbar{
-  background:rgba(5,17,34,.91)!important;
-  -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
-  backdrop-filter:blur(24px) saturate(165%)!important;
-  box-shadow:0 9px 30px rgba(0,0,0,.22),0 1px 0 rgba(128,184,255,.13)!important;
+  transform:none!important;
+  filter:none!important;
 }
 #appView #pageContent.content{
-  background-position:center calc(50% + var(--fzh-scroll-shift))!important;
-  transition:background-position .12s linear!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  touch-action:pan-y pinch-zoom!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  scroll-behavior:smooth!important;
+  scroll-snap-type:none!important;
+  scrollbar-width:none!important;
+  will-change:scroll-position;
 }
+#appView #pageContent.content::-webkit-scrollbar{display:none!important}
 #appView #pageContent.content::before{
-  transform:translate3d(0,calc(var(--fzh-scroll-shift) * -.32),0)!important;
-  transition:transform .12s linear!important;will-change:transform;
+  transform:none!important;
+  transition:background-position .18s linear!important;
+  pointer-events:none!important;
+}
+#appView .fzh-bottom-nav{
+  position:fixed!important;
+  z-index:1300!important;
+  transform:none!important;
+  transition:box-shadow .22s ease,background-color .22s ease!important;
 }
 #appView.fzh-is-scrolled .fzh-bottom-nav{
-  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
-  backdrop-filter:blur(22px) saturate(155%)!important;
-  transform:translateY(-2px)!important;
+  transform:none!important;
 }
-#appView .fzh-bottom-nav{transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,background .24s ease!important}
-#appView.fzh-scroll-down .topbar{box-shadow:0 12px 32px rgba(0,0,0,.2)!important}
+/* Keep the existing reveal animation, but let every card retain its natural dimensions. */
+#appView .fzh-scroll-reveal{
+  backface-visibility:hidden;
+}
 @media(prefers-reduced-motion:reduce){
- #appView::after{transition:none!important}
- #appView .topbar,#appView #pageContent.content,#appView #pageContent.content::before,#appView .fzh-bottom-nav{transition:none!important;transform:none!important}
+  #appView #pageContent.content{scroll-behavior:auto!important}
+  #appView .topbar,#appView .fzh-bottom-nav{transition:none!important}
 }
 </style>
-<script id="fzh-scroll-interaction-v15-js">
+<script id="fzh-reference-scroll-v17-js">
 (()=>{
- 'use strict';
- if(window.__fzhScrollInteractionV15)return;
- window.__fzhScrollInteractionV15=true;
- const app=document.getElementById('appView');
- const scroller=document.getElementById('pageContent');
- if(!app||!scroller)return;
- let raf=0,lastTop=scroller.scrollTop,lastDirection='';
- const update=()=>{
-   raf=0;
-   const max=Math.max(1,scroller.scrollHeight-scroller.clientHeight);
-   const top=Math.max(0,scroller.scrollTop);
-   const progress=Math.min(1,top/max);
-   const header=scroller.closest('#appView')?.querySelector('.topbar')||app.querySelector('.topbar');
-   const headerBottom=header?Math.max(0,header.getBoundingClientRect().bottom):0;
-   app.style.setProperty('--fzh-scroll-progress',(progress*100).toFixed(2)+'%');
-   app.style.setProperty('--fzh-scrollbar-top',headerBottom+'px');
-   app.style.setProperty('--fzh-scroll-shift',Math.min(34,top*.045).toFixed(1)+'px');
-   app.style.setProperty('--fzh-scroll-header-scale',top>18?'.965':'1');
-   app.style.setProperty('--fzh-scroll-header-opacity',top>4?'1':'.0');
-   app.classList.toggle('fzh-is-scrolled',top>12);
-   const direction=top>lastTop+1?'down':top<lastTop-1?'up':lastDirection;
-   if(direction!==lastDirection){app.classList.toggle('fzh-scroll-down',direction==='down');app.classList.toggle('fzh-scroll-up',direction==='up');lastDirection=direction;}
-   lastTop=top;
- };
- const schedule=()=>{if(!raf)raf=requestAnimationFrame(update)};
- scroller.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule,{passive:true});
- if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(scroller);}
- update();
+  'use strict';
+  if(window.__fzhReferenceScrollV17)return;
+  window.__fzhReferenceScrollV17=true;
+  const app=document.getElementById('appView');
+  const scroller=document.getElementById('pageContent');
+  if(!app||!scroller)return;
+
+  let raf=0;
+  let settleTimer=0;
+  let lastTop=scroller.scrollTop;
+
+  const update=()=>{
+    raf=0;
+    const top=Math.max(0,scroller.scrollTop||0);
+    app.classList.toggle('fzh-is-scrolled',top>10);
+    app.style.setProperty('--fzh-scroll-offset',Math.min(42,top*.045).toFixed(2)+'px');
+    lastTop=top;
+  };
+  const onScroll=()=>{
+    if(!raf)raf=requestAnimationFrame(update);
+    app.classList.add('fzh-scroll-active');
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>app.classList.remove('fzh-scroll-active'),140);
+  };
+
+  scroller.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  update();
 })();
 </script>
 
