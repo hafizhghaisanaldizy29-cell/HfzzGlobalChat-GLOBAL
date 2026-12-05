@@ -1883,6 +1883,52 @@ html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){
 
 
 <style id="fzh-v12-light-reduced-motion">@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}</style>
+
+<style id="fzh-v13-premium-native-scroll">
+/* V13: native, continuous touch scrolling — no forced snap on the Home page. */
+html, body { scroll-behavior: smooth; }
+#appView #pageContent.content {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior-y: contain !important;
+  touch-action: pan-y !important;
+  scroll-behavior: smooth !important;
+  scroll-snap-type: none !important;
+  scrollbar-width: none !important;
+  padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+}
+#appView #pageContent.content::-webkit-scrollbar { display: none !important; }
+#appView #fzhReferenceHome {
+  min-height: 0;
+  overflow: visible;
+}
+#appView #fzhReferenceHome > * {
+  scroll-snap-align: none !important;
+  scroll-snap-stop: normal !important;
+}
+#appView .fzh-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity .28s ease, transform .32s cubic-bezier(.2,.72,.22,1) !important;
+  transition-delay: 0ms !important;
+  will-change: auto !important;
+}
+#appView .fzh-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body, #appView #pageContent.content { scroll-behavior: auto !important; }
+  #appView .fzh-scroll-reveal,
+  #appView .fzh-scroll-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="loginView" class="login-wrap">
@@ -2780,14 +2826,6 @@ async function renderDashboard(){
     </section>
 
     <div class="fzh-executive-mark">FZHPROJECT EXECUTIVE</div>
-
-    <section class="fzh-preserved-tools" aria-label="Menu akun dan fitur lainnya">
-      <button type="button" id="openBadgeShopHome"><span>🏆</span><b>Badge Shop</b><i>›</i></button>
-      <button type="button" id="openBugHome"><span>🐞</span><b>Bug <small id="bugHomeStatus">Fitur terbatas</small><small id="bugHomeCountdown" style="display:none"></small></b><em id="bugHomeLock">LOCKED</em><i>›</i></button>
-      <button type="button" id="openRedeemHome"><span>🎁</span><b>Redeem Code</b><i>›</i></button>
-      <button type="button" id="openWalletHome"><span>💳</span><b>Wallet</b><i>›</i></button>
-      <button type="button" data-page="stories"><span>◉</span><b>Stories</b><i>›</i></button>
-    </section>
 
     <section class="fzh-music-mini" id="musicOpenHome">
       <img class="fzh-music-art" id="hfMusicArtwork" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230b3b67%22/%3E%3Ctext x=%2250%25%22 y=%2266%25%22 text-anchor=%22middle%22 font-size=%2260%22 fill=%22%235bd6ff%22%3E%E2%99%AB%3C/text%3E%3C/svg%3E" alt="Artwork musik">
