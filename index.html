@@ -5892,5 +5892,226 @@ html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){overflow:hidden!
 }
 </style>
 
+
+
+<style id="fzh-reference-motion-v10">
+/* FZH PROJECT V10 — visual polish based on the supplied VOLTEX reference recording.
+   Motion-only effects do not change component dimensions, positions or spacing. */
+#appView{
+  --fzh-app-blue:#087fc7;
+  --fzh-app-cyan:#2bbbe3;
+  --fzh-app-ink:#102b43;
+  --fzh-app-muted:#7190a5;
+  --fzh-app-paper:#f4fbff;
+  --fzh-app-line:#d3e9f4;
+}
+
+/* Light sky-blue screen tint and a clear blue fixed header, matching the recording. */
+#appView .topbar{
+  background:linear-gradient(105deg,#075da8 0%,#0788c8 52%,#2db9e0 100%)!important;
+  box-shadow:0 7px 22px rgba(8,93,151,.25)!important;
+  transition:box-shadow .24s ease,filter .24s ease!important;
+}
+#appView.fzh-is-scrolled .topbar{
+  box-shadow:0 8px 25px rgba(4,73,123,.29)!important;
+  filter:saturate(1.04)!important;
+}
+#appView #pageContent.content{
+  background:linear-gradient(180deg,#c9effb 0%,#e4f6fc 28%,#f6fcff 63%,#e1f1f8 100%)!important;
+  scroll-behavior:smooth!important;
+  scroll-padding-top:calc(78px + env(safe-area-inset-top,0px))!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+#appView #pageContent.content:before{
+  background:
+    radial-gradient(ellipse at 8% 24%,rgba(62,181,225,.15),transparent 36%),
+    radial-gradient(ellipse at 96% 68%,rgba(34,146,205,.12),transparent 39%),
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0))!important;
+}
+
+/* Keep the reference's distinct white, bright-blue and charcoal card contrast. */
+#appView .fzhgram-card,
+#appView .fzh-updates-empty,
+#appView .fzh-hadith-card{
+  border-color:#d1e7f2!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 9px 23px rgba(32,102,143,.12),inset 0 1px 0 #fff!important;
+}
+#appView .fzh-owner-dashboard{
+  background:linear-gradient(135deg,#0873ba 0%,#0b91cb 54%,#35b7dd 100%)!important;
+  box-shadow:0 13px 28px rgba(0,98,167,.23),inset 0 1px 0 rgba(255,255,255,.3)!important;
+}
+#appView .fzh-prayer-card{
+  background:linear-gradient(145deg,#191a20 0%,#101116 76%)!important;
+  border-color:#252630!important;
+  box-shadow:0 13px 28px rgba(12,19,36,.19),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+#appView .fzh-prayer-times>div{
+  background:linear-gradient(145deg,#333243 0%,#292836 100%)!important;
+  border-color:#393947!important;
+}
+#appView .fzh-hadith-arabic,
+#appView .fzh-hadith-translation{
+  background:linear-gradient(145deg,#141519,#0f1014)!important;
+  border-color:#34363d!important;
+}
+#appView .fzh-bottom-nav{
+  background:rgba(255,255,255,.96)!important;
+  border-color:rgba(255,255,255,.98)!important;
+  box-shadow:0 10px 29px rgba(30,105,151,.2),inset 0 1px 0 #fff!important;
+  transition:box-shadow .24s ease,transform .24s ease!important;
+}
+#appView.fzh-is-scrolled .fzh-bottom-nav{
+  box-shadow:0 12px 31px rgba(30,105,151,.23),inset 0 1px 0 #fff!important;
+}
+
+/* The carousel keeps native touch momentum and snaps neatly to each large card. */
+#appView .fzhgram-stories,
+#appView .fzh-action-carousel,
+#appView .fzh-prayer-times{
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:contain!important;
+  scroll-snap-stop:always!important;
+}
+#appView .fzhgram-stories,
+#appView .fzh-action-carousel,
+#appView .fzh-prayer-times{
+  scrollbar-width:none!important;
+}
+#appView .fzh-action-card{
+  transition:transform .22s cubic-bezier(.2,.7,.25,1),box-shadow .22s ease,filter .22s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#appView .fzh-action-card:active{
+  transform:scale(.975)!important;
+  filter:brightness(1.04)!important;
+}
+@media(hover:hover){
+  #appView .fzh-action-card:hover{
+    transform:translateY(-3px)!important;
+    box-shadow:0 15px 28px rgba(28,88,128,.23),inset 0 1px 0 #ffffff55!important;
+  }
+  #appView .fzh-bottom-nav button:hover .fzh-bottom-icon{
+    transform:translateY(-2px)!important;
+  }
+}
+#appView .fzhgram-stories .fzh-story-item,
+#appView .fzhgram-stories .status-item,
+#appView .fzh-prayer-times>div,
+#appView .fzh-bottom-nav button{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+#appView .fzhgram-stories .fzh-story-item:active,
+#appView .fzhgram-stories .status-item:active,
+#appView .fzh-prayer-times>div:active{
+  transform:scale(.96)!important;
+}
+#appView .fzh-bottom-nav button.active .fzh-bottom-icon{
+  animation:fzhReferenceNavPop .38s cubic-bezier(.2,.85,.25,1.25)!important;
+}
+@keyframes fzhReferenceNavPop{
+  0%{transform:translateY(0) scale(.92)}
+  65%{transform:translateY(-6px) scale(1.06)}
+  100%{transform:translateY(-4px) scale(1)}
+}
+@keyframes fzhReferenceDashboardDrift{
+  0%,100%{transform:translate3d(-.6%,0,0)}
+  50%{transform:translate3d(.6%,0,0)}
+}
+#appView .fzh-owner-dashboard:before{
+  animation:fzhReferenceDashboardDrift 9s ease-in-out infinite!important;
+}
+
+/* Scroll entrance: gentle fade + lift for the existing home sections; no layout reflow. */
+#appView .fzh-scroll-reveal{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .48s ease,transform .58s cubic-bezier(.2,.72,.22,1);
+  transition-delay:var(--fzh-reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+#appView .fzh-scroll-reveal.is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+@media(prefers-reduced-motion:reduce){
+  #appView .fzh-scroll-reveal{opacity:1!important;transform:none!important;transition:none!important;will-change:auto!important}
+  #appView .fzh-owner-dashboard:before{animation:none!important}
+  #appView .fzh-bottom-nav button.active .fzh-bottom-icon{animation:none!important}
+  #appView .fzh-action-card,#appView .fzh-bottom-nav,#appView .topbar{transition:none!important}
+  #appView #pageContent.content{scroll-behavior:auto!important}
+}
+</style>
+
+<script id="fzh-reference-scroll-motion-v10">
+(()=>{
+  'use strict';
+  const app=document.getElementById('appView');
+  const scroller=document.getElementById('pageContent');
+  if(!app||!scroller)return;
+
+  const themeMeta=document.querySelector('meta[name="theme-color"]');
+  const originalTheme=themeMeta?.getAttribute('content')||'#080d19';
+  const syncTheme=()=>{
+    if(themeMeta) themeMeta.setAttribute('content',app.classList.contains('hidden')?originalTheme:'#087fc7');
+  };
+  const syncScrollState=()=>app.classList.toggle('fzh-is-scrolled',scroller.scrollTop>12);
+
+  let revealObserver=null;
+  let revealFrame=0;
+  const reducedMotion=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const setupHomeReveal=()=>{
+    if(revealObserver){revealObserver.disconnect();revealObserver=null;}
+    const home=scroller.querySelector('#fzhReferenceHome');
+    if(!home)return;
+    const sections=Array.from(home.children).filter(el=>!el.matches('script,style'));
+    if(reducedMotion()||!('IntersectionObserver' in window)){
+      sections.forEach(el=>el.classList.add('fzh-scroll-reveal','is-visible'));
+      return;
+    }
+    revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{root:scroller,threshold:0.06,rootMargin:'0px 0px -5% 0px'});
+
+    const scrollerRect=scroller.getBoundingClientRect();
+    sections.forEach((el,index)=>{
+      el.classList.add('fzh-scroll-reveal');
+      el.style.setProperty('--fzh-reveal-delay',Math.min(index*42,250)+'ms');
+      const rect=el.getBoundingClientRect();
+      const alreadyVisible=rect.bottom>scrollerRect.top+65&&rect.top<scrollerRect.bottom-75;
+      if(alreadyVisible)el.classList.add('is-visible');
+      else el.classList.remove('is-visible');
+      revealObserver.observe(el);
+    });
+  };
+
+  const queueHomeReveal=()=>{
+    if(revealFrame)cancelAnimationFrame(revealFrame);
+    revealFrame=requestAnimationFrame(()=>{revealFrame=0;setupHomeReveal();});
+  };
+
+  const pageObserver=new MutationObserver(records=>{
+    if(records.some(record=>record.type==='childList'))queueHomeReveal();
+  });
+  pageObserver.observe(scroller,{childList:true,subtree:false});
+  app.addEventListener('transitionend',syncTheme,{passive:true});
+  const appObserver=new MutationObserver(syncTheme);
+  appObserver.observe(app,{attributes:true,attributeFilter:['class']});
+  scroller.addEventListener('scroll',syncScrollState,{passive:true});
+
+  syncTheme();
+  syncScrollState();
+  queueHomeReveal();
+})();
+</script>
+
 </body>
 </html>
