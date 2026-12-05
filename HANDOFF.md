@@ -1,7 +1,7 @@
 # HANDOFF.md — HfzzGlobalChat-GLOBAL
 
 Terakhir diperbarui: 2026-12-05
-Status penyimpanan: **BELUM di-commit / di-push ke GitHub.** File ini baru dibuat sebagai template.
+Status penyimpanan: versi sebelumnya sudah tersimpan di branch `main`. **Pembaruan ini BELUM di-commit / di-push** dan menunggu persetujuan user.
 
 Legenda keterangan:
 - **[Dari user]** = disebutkan langsung oleh pemilik project.
@@ -16,13 +16,14 @@ Legenda keterangan:
 - URL: https://github.com/hafizhghaisanaldizy29-cell/HfzzGlobalChat-GLOBAL [Dari user]
 - Branch utama: `main` [Dari user]
 - Repository ini adalah **sumber utama** project. Jangan membuat repository baru. [Dari user]
-- Tujuan project: [Belum diverifikasi — isi sendiri setelah isi repo bisa dibaca]
+- Tujuan project: [Belum diverifikasi — menunggu konfirmasi user]
 
 ## 2. Status project saat ini
 
-- Isi repository **belum bisa dibaca** pada sesi pembuatan file ini (akses ke GitHub gagal karena batas laju permintaan). Isi, struktur file, dan riwayat commit repo belum diketahui.
-- Kode project **belum diubah** sama sekali. [Terverifikasi]
-- Satu file diunggah user ke sesi: `index.html` (sekitar 4,6 MB, 6.403 baris, judul halaman "FZHPROJECT — Executive"). Dikonfirmasi user sebagai file terbaru dan **acuan file website** untuk pekerjaan selanjutnya. [Dari user] Belum dicocokkan dengan isi repository, jadi belum pasti sama dengan versi di `main`. [Belum diverifikasi]
+- Repository publik dan **sudah dapat dibaca melalui URL RAW GitHub** (`raw.githubusercontent.com/hafizhghaisanaldizy29-cell/HfzzGlobalChat-GLOBAL/main/<file>`). `HANDOFF.md` dan `README.md` terbaca penuh; struktur file di root terbaca dari halaman repo. Riwayat commit belum diperiksa. [Terverifikasi]
+- `HANDOFF.md` versi sebelumnya sudah tersimpan di branch `main`. [Terverifikasi]
+- Belum ada perubahan kode website yang dilakukan pada tahap ini. [Terverifikasi]
+- Satu file diunggah user ke sesi: `index.html` (sekitar 4,6 MB, 6.403 baris, judul halaman "FZHPROJECT — Executive"). Dikonfirmasi user sebagai file terbaru dan **acuan file website** untuk pekerjaan selanjutnya. [Dari user] `index.html` di `main` berhasil diakses lewat URL RAW, tetapi baru bagian awalnya yang dibaca (judul dan awal CSS cocok dengan file unggahan). Seluruh isinya belum diperiksa, jadi belum pasti identik dengan file unggahan. [Terverifikasi: akses berhasil; Belum diverifikasi: isi penuh]
 - Pengecekan sintaks JavaScript pada `index.html`: seluruh 8 blok script lolos (`node --check`). Aplikasi belum dijalankan di browser atau di Android. [Terverifikasi]
 
 ## 3. Daftar fitur yang sudah ada
@@ -49,7 +50,7 @@ Isi tabel ini setiap selesai satu tahap kerja.
 
 ## 6. Pekerjaan yang belum selesai
 
-- [ ] Membaca isi repo `main` (struktur file, README, riwayat commit) dan mencocokkannya dengan `index.html` unggahan.
+- [ ] Memeriksa seluruh isi `index.html` di `main`, mencocokkannya dengan `index.html` unggahan, dan memeriksa riwayat commit. (Struktur root dan README sudah dibaca.)
 - [ ] Mengubah desain sesuai referensi dari user (referensi belum dikirim; halaman/bagian yang diubah belum ditentukan). **Status: menunggu instruksi dan referensi dari user; jangan ubah kode dulu.**
 - [ ] Mengisi bagian "Tujuan project" di atas.
 - [ ] Menguji di browser dan di Android setelah perubahan.
