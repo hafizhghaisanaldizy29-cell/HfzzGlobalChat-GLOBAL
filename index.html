@@ -6399,56 +6399,5 @@ html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){overflow:hidden!
 })();
 </script>
 
-
-<style id="fzh-v13-2-native-reference-scroll-fix">
-/* V13.2 — Make the actual app content the one native vertical scroll surface.
-   Header and bottom navigation remain stationary, as in the supplied recording. */
-html:has(#appView:not(.hidden)),
-body:has(#appView:not(.hidden)){
-  width:100%!important; height:100%!important; min-height:100%!important;
-  overflow:hidden!important; overscroll-behavior:none!important;
-}
-#appView.app:not(.hidden){
-  display:flex!important; flex-direction:row!important;
-  width:100%!important; height:100dvh!important; min-height:0!important;
-  overflow:hidden!important;
-}
-#appView.app:not(.hidden)>.main{
-  position:relative!important; display:flex!important; flex:1 1 auto!important;
-  flex-direction:column!important; min-width:0!important; min-height:0!important;
-  height:100dvh!important; max-height:100dvh!important; overflow:hidden!important;
-}
-#appView.app:not(.hidden)>.main>.topbar{
-  position:relative!important; top:auto!important; flex:0 0 auto!important;
-  z-index:1400!important;
-}
-#appView.app:not(.hidden)>.main>#pageContent.content{
-  position:relative!important; inset:auto!important;
-  display:block!important; flex:1 1 0!important;
-  width:100%!important; height:0!important; min-height:0!important; max-height:none!important;
-  margin:0!important; overflow-x:hidden!important; overflow-y:scroll!important;
-  -webkit-overflow-scrolling:touch!important; touch-action:pan-y!important;
-  overscroll-behavior-y:auto!important; scroll-behavior:auto!important;
-  scroll-snap-type:none!important; transform:none!important;
-  contain:none!important; will-change:scroll-position!important;
-  padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
-  scrollbar-width:none!important;
-}
-#appView.app:not(.hidden)>.main>#pageContent.content::-webkit-scrollbar{display:none!important;width:0!important}
-#appView.app:not(.hidden)>.fzh-bottom-nav{
-  position:fixed!important; left:50%!important; bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
-  transform:translateX(-50%)!important; z-index:1500!important;
-}
-/* Avoid entrance transforms changing the perceived speed of the page while scrolling. */
-#appView #pageContent .fzh-scroll-reveal,
-#appView #pageContent .fzh-scroll-reveal.is-visible{
-  opacity:1!important; transform:none!important; transition:none!important;
-  transition-delay:0ms!important; will-change:auto!important;
-}
-@media(prefers-reduced-motion:reduce){
-  #appView.app:not(.hidden)>.main>#pageContent.content{scroll-behavior:auto!important}
-}
-</style>
-
 </body>
 </html>
