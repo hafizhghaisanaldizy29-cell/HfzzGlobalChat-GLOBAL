@@ -1642,6 +1642,243 @@ img.avatar,img.profile-avatar{box-shadow:0 8px 24px rgba(0,0,0,.25)!important}
 
 
 
+
+<style id="fzh-reference-full-color-v11">
+/* FZH PROJECT V11 — full-surface color pass sampled from 455382.mp4.
+   Color-only overrides. Existing dimensions, spacing, layout, scripts and motion are preserved. */
+:root{
+ --fzh-sky-0:#dff5ff;--fzh-sky-1:#eaf8ff;--fzh-sky-2:#f6fcff;
+ --fzh-blue-1:#087fbd;--fzh-blue-2:#12a5d5;--fzh-blue-3:#55c9e8;
+ --fzh-ink:#17364d;--fzh-muted:#6f91a7;--fzh-border:#d4eaf5;
+ --fzh-lavender:#dce3ff;--fzh-lavender-2:#c9d5ff;--fzh-white:#fff;
+}
+html:has(#appView:not(.hidden)),body:has(#appView:not(.hidden)){
+ background:var(--fzh-sky-1)!important;color:var(--fzh-ink)!important;
+}
+#appView.app:not(.hidden){
+ background:linear-gradient(160deg,#dff5ff 0%,#f5fcff 46%,#e4f4ff 100%)!important;
+ color:var(--fzh-ink)!important;
+}
+#appView #pageContent.content{
+ background:
+  radial-gradient(ellipse at 5% 12%,rgba(90,205,239,.18),transparent 33%),
+  radial-gradient(ellipse at 96% 38%,rgba(149,171,255,.17),transparent 36%),
+  linear-gradient(180deg,#dff5ff 0%,#edf9ff 34%,#f8fcff 68%,#e6f5ff 100%)!important;
+ color:#17364d!important;
+}
+
+/* Main identity, header and owner dashboard: saturated cyan-blue like the recording. */
+#appView .topbar{
+ background:linear-gradient(105deg,#0872b8 0%,#079bd0 52%,#45c9e8 100%)!important;
+ border-color:#55c5e5!important;
+}
+#appView .top-title,#appView .top-title *{color:#fff!important}
+#appView .top-actions button,#appView .hf-menu-toggle,#appView .hf-back-button{
+ color:#fff!important;border-color:#a7e6f5!important;
+ background:rgba(255,255,255,.16)!important;
+}
+#appView .online-pill{
+ color:#eaffff!important;background:rgba(2,69,116,.32)!important;
+ border-color:rgba(197,244,255,.48)!important;
+}
+#appView .fzh-owner-dashboard{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(104,229,255,.38),transparent 40%),
+  radial-gradient(ellipse at 92% 100%,rgba(139,177,255,.25),transparent 43%),
+  linear-gradient(130deg,#0879bd 0%,#079ed0 53%,#36c6e5 100%)!important;
+ border-color:rgba(176,239,255,.55)!important;
+}
+#appView .fzh-owner-dashboard,
+#appView .fzh-owner-dashboard *{color:#f4fdff}
+#appView .fzh-owner-dashboard .fzh-owner-stats>div{
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(221,248,255,.10))!important;
+ border-color:rgba(220,249,255,.34)!important;
+}
+#appView .fzh-owner-dashboard .fzh-owner-mark{
+ background:linear-gradient(145deg,#e5fbff,#bcecff)!important;
+ border-color:#fff!important;
+}
+
+/* Section headings, pills and labels receive clear blue/cyan accents. */
+#appView .fzh-section-heading,#appView .fzh-module-title,
+#appView .fzh-latest-section h2,#appView .fzh-quick-section h2,
+#appView .hf-section-label,#appView .hf-card-heading{
+ color:#167eae!important;
+}
+#appView .fzh-section-pill,#appView .fzh-update-spark{
+ color:#087db5!important;background:linear-gradient(135deg,#e3faff,#c8f1ff)!important;
+ border-color:#a9e6f6!important;
+}
+
+/* Quick Actions: deliberately varied pastel cards, not a single flat color. */
+#appView .fzh-action-card{
+ border:1px solid rgba(255,255,255,.82)!important;
+ color:#fff!important;
+ box-shadow:0 10px 25px rgba(71,117,184,.17),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+#appView .fzh-action-blue{background:linear-gradient(135deg,#80c9f4 0%,#829cf0 100%)!important}
+#appView .fzh-action-cyan{background:linear-gradient(135deg,#8de8ef 0%,#70bce9 100%)!important}
+#appView .fzh-action-green{background:linear-gradient(135deg,#9be8d0 0%,#62cbbd 100%)!important}
+#appView .fzh-action-orange{background:linear-gradient(135deg,#ffd99a 0%,#f5a9a8 100%)!important}
+#appView .fzh-action-purple{background:linear-gradient(135deg,#c5b9ff 0%,#9da9f4 100%)!important}
+#appView .fzh-action-card .fzh-action-icon{
+ background:rgba(255,255,255,.28)!important;border-color:rgba(255,255,255,.4)!important;
+}
+#appView .fzh-action-card .fzh-action-watermark{color:rgba(255,255,255,.19)!important}
+#appView .fzh-action-card *{text-shadow:0 1px 7px rgba(47,77,132,.14)}
+
+/* White content surfaces with cool-blue borders and gentle depth. */
+#appView .fzhgram-card,#appView .fzh-updates-empty,#appView .fzh-hadith-card,
+#appView .fzh-latest-section,#appView .fzh-feature-card,
+#appView .hf-card,#appView .hf-global-card,#appView .hf-quick-card,
+#appView .hf-game-card,#appView .hf-music-card,#appView .hf-bug-card,
+#appView .hf-maint-card,#appView .hf-session-card,#appView .hf-redeem-card,
+#appView .hf-owner-control-card,#appView .hf-floating-setting-card,
+#appView .hf-floating-status-card,#appView .hf-special-card,
+#appView .hf-wallet-card,#appView .fzh-package-card,
+#appView .badge-card,#appView .product-card,#appView .friend-card,
+#appView .post-card,#appView .chat-card,#appView .content-card,
+#appView .dashboard-card,#appView .feature-card,#appView .profile-card,
+#appView .owner-profile-card,#appView .public-profile-card{
+ background:linear-gradient(150deg,#fff 0%,#f4fbff 100%)!important;
+ border-color:#d0e8f5!important;
+ box-shadow:0 9px 24px rgba(49,112,153,.12),inset 0 1px 0 #fff!important;
+ color:#24465d!important;
+}
+#appView .fzhgram-card *,#appView .fzh-updates-empty *,
+#appView .fzh-hadith-card *,#appView .hf-card *,
+#appView .hf-global-card *,#appView .hf-quick-card *,
+#appView .badge-card *,#appView .product-card *,
+#appView .friend-card *,#appView .post-card *,
+#appView .content-card *,#appView .dashboard-card *{
+ border-color:inherit;
+}
+#appView .fzh-module-title,#appView .fzh-hadith-head,
+#appView .fzh-hadith-foot{color:#147ca9!important}
+
+/* Story rail and story creation: soft periwinkle + aqua, compact plus remains unchanged. */
+#appView .fzhgram-stories .fzh-story-item,
+#appView .fzhgram-stories .status-item,
+#appView .hf-video-story-item,#appView .hf-inbox-story{
+ background:linear-gradient(145deg,#e4f5ff,#d9e2ff)!important;
+ border-color:#c4e2f5!important;
+}
+#appView .fzhgram-stories .fzh-story-ring,
+#appView .hf-video-story-ring,#appView .hf-inbox-story-ring{
+ background:linear-gradient(135deg,#29bde3,#8a9df2)!important;
+}
+#appView .fzhgram-stories .fzh-story-add .fzh-story-ring{
+ background:linear-gradient(135deg,#e2f8ff,#d9e6ff)!important;
+ border-color:#a9dff2!important;color:#087bb5!important;
+}
+
+/* Updates, hadith and quote content. Keep the dark inner reading panels from the reference. */
+#appView .fzh-updates-empty{
+ background:linear-gradient(145deg,#fff,#f0f9ff)!important;color:#7894a7!important;
+}
+#appView .fzh-hadith-icon{
+ background:linear-gradient(135deg,#d9f5ff,#d9e3ff)!important;color:#1687b8!important;
+}
+#appView .fzh-hadith-arabic,#appView .fzh-hadith-translation{
+ background:linear-gradient(145deg,#20232d,#111722)!important;
+ border-color:#343e52!important;color:#f5f7ff!important;
+}
+#appView .fzh-hadith-arabic *,#appView .fzh-hadith-translation *{color:#f5f7ff!important}
+
+/* Prayer module intentionally stays charcoal, with cool violet-blue time tiles. */
+#appView .fzh-prayer-card{
+ background:linear-gradient(145deg,#222633 0%,#111722 100%)!important;
+ border-color:#343e53!important;color:#f5f8ff!important;
+}
+#appView .fzh-prayer-card *{color:inherit}
+#appView .fzh-prayer-times>div{
+ background:linear-gradient(145deg,#3b4058 0%,#292f45 100%)!important;
+ border-color:#4c5573!important;color:#f5f7ff!important;
+}
+#appView .fzh-prayer-times>div .time,
+#appView .fzh-prayer-times>div strong{color:#fff!important}
+
+/* Inputs, search boxes, text areas and dropdown controls. */
+#appView input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+#appView textarea,#appView select,
+#appView .fzh-wa-input,#appView .auth-input-shell{
+ background:linear-gradient(180deg,#fff,#f2faff)!important;
+ color:#24445b!important;border-color:#c5e1f0!important;
+ box-shadow:inset 0 1px 3px rgba(42,115,157,.06)!important;
+}
+#appView input::placeholder,#appView textarea::placeholder{color:#8ba7b8!important}
+#appView button:not(.nav-btn):not(.fzh-story-add):not(.fzh-bottom-icon){
+ border-color:rgba(112,183,216,.38);
+}
+#appView .fzh-main-action,#appView .fzh-buy-action,
+#appView .fzh-enter-action,#appView .fzh-support-action,
+#appView .fzh-wa-action,#appView .action-btn,
+#appView .buy-badge,#appView .buy-limited-badge{
+ background:linear-gradient(135deg,#078ac7,#35bde0)!important;
+ color:#fff!important;border-color:#7bd8ed!important;
+ box-shadow:0 5px 14px rgba(13,139,191,.2)!important;
+}
+#appView .badge-chip,#appView .badge-row,
+#appView .fzh-owner-package-row,#appView .fzh-owner-role{
+ background:linear-gradient(135deg,#edf8ff,#e4eaff)!important;
+ border-color:#d0e5f4!important;color:#28617f!important;
+}
+
+/* Navigation, drawers, popups and modals: frosted white/blue instead of legacy purple-black. */
+#appView .fzh-bottom-nav{
+ background:rgba(255,255,255,.94)!important;border-color:#fff!important;
+ box-shadow:0 10px 30px rgba(49,111,158,.2),inset 0 1px 0 #fff!important;
+}
+#appView .fzh-bottom-nav button{color:#7296ae!important}
+#appView .fzh-bottom-nav button.active{
+ color:#087fbd!important;background:linear-gradient(135deg,#dff8ff,#dce6ff)!important;
+}
+#appView .fzh-bottom-nav button.active .fzh-bottom-icon{
+ color:#087fbd!important;background:linear-gradient(135deg,#b9efff,#cbd8ff)!important;
+}
+#appView .hf-drawer-backdrop{background:rgba(17,54,83,.36)!important}
+#appView .sidebar,#appView .drawer,#appView .mobile-menu,
+#appView .menu-popup,#appView .dropdown-menu,
+#appView .notification-panel,#appView .modal-card,
+#appView .modal-content,#appView .fzh-prayer-modal-card,
+#appView .fzhai-history-box,#appView .avatar-choice-modal,
+#appView .hf-comment-modal,#appView .hf-people-modal,
+#appView .hf-post-modal,#appView .hf-profile-video-modal{
+ background:linear-gradient(150deg,#fff 0%,#edf8ff 100%)!important;
+ border-color:#cce5f3!important;color:#24465d!important;
+ box-shadow:0 18px 45px rgba(32,91,133,.2)!important;
+}
+#appView .sidebar *,#appView .drawer *,#appView .mobile-menu *,
+#appView .menu-popup *,#appView .dropdown-menu *,
+#appView .notification-panel *,#appView .modal-card *,
+#appView .modal-content *{color:inherit}
+#appView .notification-badge{background:linear-gradient(135deg,#ff8e9c,#f04f77)!important;color:#fff!important}
+
+/* Profile, social and library surfaces get distinct blue, aqua and lavender accents. */
+#appView .hf-new-profile-cover,#appView .hf-profile-social-cover,
+#appView .profile-cover{
+ background:linear-gradient(125deg,#0785c4 0%,#42c7e5 55%,#9ba9f3 100%)!important;
+}
+#appView .hf-new-profile-pills span,#appView .hf-profile-tags span,
+#appView .hf-new-profile-tabs button{
+ background:linear-gradient(135deg,#e5f8ff,#e7eaff)!important;
+ border-color:#cde5f3!important;color:#28617f!important;
+}
+#appView .hf-wallet-card{background:linear-gradient(135deg,#087fc0,#21b6d9 62%,#829df0)!important;color:#fff!important}
+#appView .hf-wallet-card *{color:#fff!important}
+#appView .hf-owner-event-banner,#appView .hf-owner-event-panel{
+ background:linear-gradient(120deg,#087dbb,#20b6d9 55%,#8999ef)!important;
+ border-color:#a7e8f5!important;color:#fff!important;
+}
+#appView .hf-owner-event-banner *,#appView .hf-owner-event-panel *{color:#fff!important}
+
+/* Text contrast defaults for light surfaces, without touching image/video assets. */
+#appView .fzh-module-title,#appView .hf-card-heading,
+#appView .hf-section-label,#appView .fzh-section-heading{font-weight:800}
+#appView .fzh-module-subtitle,#appView .hf-quick-label,
+#appView .fzh-owner-dashboard small{color:#6f91a7}
+</style>
+
 </head>
 <body>
 <section id="loginView" class="login-wrap">
